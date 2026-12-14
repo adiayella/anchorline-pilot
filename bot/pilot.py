@@ -41,6 +41,41 @@ UNIVERSE = [s.strip().upper() for s in os.environ.get(
     "JPM,GS,XOM,CVX,PFE,MRNA,LLY,UNH,WMT,COST,DIS,NKE",
 ).split(",") if s.strip()]
 
+# Hard limits. An emailed change can move a parameter inside these bounds and never
+# outside them: the brief's rules (paper only, 10% cap, cash buffer, 3-day exit, long
+# only) are not negotiable by email.
+DEFAULT_UNIVERSE = list(UNIVERSE)
+HARD_LIMITS = {
+    "max_position_pct": (0.5, 10.0),
+    "cash_buffer_pct": (0.0, 50.0),
+    "max_hold_days": (1, 3),
+    "max_trades_per_day": (0, 10),
+    "stop_loss_pct": (0.5, 10.0),
+}
+
+
+def check_change(field: str, value):
+    """A parsed change is only accepted inside the hard limits."""
+    if field == "halt":
+        return True, ""
+    if field == "universe":
+        tickers = [t for t in value if t in DEFAULT_UNIVERSE]
+        if not tickers:
+            return False, "no ticker from the traded universe"
+        return True, ""
+    limits = HARD_LIMITS.get(field)
+    if not limits:
+        return False, f"unknown parameter {field}"
+    lo, hi = limits
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return False, "not a number"
+    if v < lo or v > hi:
+        return False, f"{v} is outside the hard limits {lo}-{hi}"
+    return True, ""
+
+
 MAX_POSITION_PCT = float(os.environ.get("MAX_POSITION_PCT", "10"))
 CASH_BUFFER_PCT = float(os.environ.get("CASH_BUFFER_PCT", "5"))
 MAX_HOLD_TRADING_DAYS = int(os.environ.get("MAX_HOLD_TRADING_DAYS", "3"))
@@ -563,7 +598,7 @@ def parse_change(body: str) -> list[dict]:
     """
     text = " ".join(body.split())
     low = text.lower()
-    found: dict[str, dict] = {}
+    found: list[dict] = []
 
     def context(start: int, end: int) -> str:
         return low[max(0, start - 100):min(len(low), end + 100)]
@@ -578,29 +613,29 @@ def parse_change(body: str) -> list[dict]:
             field = "max_position_pct"
         else:
             continue
-        found[field] = {"field": field, "value": float(m.group(1)), "quote": ctx.strip()[:160]}
+        found.append({"field": field, "value": float(m.group(1)), "quote": ctx.strip()[:160]})
 
     for m in re.finditer(r"(\d+)\s*(?:trading\s+)?days?", low):
         ctx = context(m.start(), m.end())
         if any(k in ctx for k in ("hold", "held", "close", "exit", "sell", "keep")):
-            found["max_hold_days"] = {"field": "max_hold_days", "value": int(m.group(1)), "quote": ctx.strip()[:160]}
+            found.append({"field": "max_hold_days", "value": int(m.group(1)), "quote": ctx.strip()[:160]})
 
     for m in re.finditer(r"(\d+)\s*(?:new\s+)?(?:trades?|positions?)\s*(?:a|per|each)\s*day", low):
-        found["max_trades_per_day"] = {"field": "max_trades_per_day", "value": int(m.group(1)),
-                                      "quote": context(m.start(), m.end()).strip()[:160]}
+        found.append({"field": "max_trades_per_day", "value": int(m.group(1)),
+                      "quote": context(m.start(), m.end()).strip()[:160]})
 
     if re.search(r"\b(pause|halt|stop trading|do not trade|no new (?:trades|positions))\b", low):
-        found["halt"] = {"field": "halt", "value": True, "quote": "pause/halt instruction"}
+        found.append({"field": "halt", "value": True, "quote": "pause/halt instruction"})
     if re.search(r"\b(resume|start trading again|carry on trading|can trade again)\b", low):
-        found["halt"] = {"field": "halt", "value": False, "quote": "resume instruction"}
+        found.append({"field": "halt", "value": False, "quote": "resume instruction"})
 
     m = re.search(r"(?:only (?:trade|buy)|restrict(?:ed)? to|universe(?: to)?|limit(?:ed)? to)[:\s]+([A-Za-z ,.&]{5,160})", text)
     if m:
         tickers = [t for t in re.findall(r"\b[A-Z]{2,5}\b", m.group(1)) if t not in {"US", "AI", "OK"}]
         if tickers:
-            found["universe"] = {"field": "universe", "value": tickers, "quote": m.group(0).strip()[:160]}
+            found.append({"field": "universe", "value": tickers, "quote": m.group(0).strip()[:160]})
 
-    return list(found.values())
+    return found
 
 
 def cmd_emails() -> None:
@@ -608,7 +643,7 @@ def cmd_emails() -> None:
     if not SMTP_USER:
         log("no mailbox credentials; skipping inbox read")
         return
-    applied = 0
+    processed = 0
     try:
         m = imaplib.IMAP4_SSL(IMAP_HOST)
         m.login(SMTP_USER, SMTP_PASS)
@@ -626,48 +661,86 @@ def cmd_emails() -> None:
             else:
                 body = msg.get_payload(decode=True).decode(errors="ignore")
             changes = parse_change(body)
-            summary = "; ".join(f"{c['field']}={c['value']}" for c in changes) or "no machine-readable change found"
+            applied, rejected = [], []
+            for c in changes:
+                ok, why = check_change(c["field"], c["value"])
+                if ok:
+                    applied.append(c)
+                else:
+                    rejected.append(f"{c['field']}={c['value']} ({why})")
+            summary = "; ".join(f"{c['field']}={c['value']}" for c in applied) or "no machine-readable change found"
+            if rejected:
+                summary += " | rejected: " + "; ".join(rejected)
             state["config_log"].append({
                 "at": now_ist().isoformat(),
                 "from": msg.get("From", ""),
                 "subject": msg.get("Subject", ""),
                 "summary": summary,
+                "applied": [{"field": c["field"], "value": c["value"], "quote": c["quote"]} for c in applied],
+                "rejected": rejected,
                 "body": body[:2000],
             })
-            for c in changes:
-                if c["field"] == "halt":
-                    state["halt"] = bool(c["value"])
-                elif c["field"] == "max_position_pct":
-                    state["override_max_position_pct"] = c["value"]
-                elif c["field"] == "cash_buffer_pct":
-                    state["override_cash_buffer_pct"] = c["value"]
-                elif c["field"] == "max_hold_days":
-                    state["override_max_hold_days"] = int(c["value"])
-                elif c["field"] == "max_trades_per_day":
-                    state["override_max_trades_per_day"] = int(c["value"])
-                elif c["field"] == "stop_loss_pct":
-                    state["override_stop_loss_pct"] = c["value"]
-                elif c["field"] == "universe":
-                    state["override_universe"] = c["value"]
+            latest = {}
+            for c in applied:
+                latest[c["field"]] = c["value"]
+            for field, value in latest.items():
+                if field == "halt":
+                    state["halt"] = bool(value)
+                elif field == "max_position_pct":
+                    state["override_max_position_pct"] = value
+                elif field == "cash_buffer_pct":
+                    state["override_cash_buffer_pct"] = value
+                elif field == "max_hold_days":
+                    state["override_max_hold_days"] = int(value)
+                elif field == "max_trades_per_day":
+                    state["override_max_trades_per_day"] = int(value)
+                elif field == "stop_loss_pct":
+                    state["override_stop_loss_pct"] = value
+                elif field == "universe":
+                    state["override_universe"] = value
             m.store(num, "+FLAGS", "\\Seen")
-            applied += 1
+            processed += 1
         m.logout()
     except Exception as e:  # noqa: BLE001
         log(f"inbox read failed: {e}")
     save_state(state)
-    log(f"processed {applied} evaluator emails")
+    log(f"processed {processed} evaluator emails")
 
 
 def apply_overrides() -> None:
+    """Load emailed changes, re-checking every one against the hard limits."""
     global MAX_POSITION_PCT, CASH_BUFFER_PCT, MAX_HOLD_TRADING_DAYS, MAX_NEW_TRADES_PER_DAY, STOP_LOSS_PCT, UNIVERSE
     state = load_state()
-    MAX_POSITION_PCT = state.get("override_max_position_pct", MAX_POSITION_PCT)
-    CASH_BUFFER_PCT = state.get("override_cash_buffer_pct", CASH_BUFFER_PCT)
-    MAX_HOLD_TRADING_DAYS = state.get("override_max_hold_days", MAX_HOLD_TRADING_DAYS)
-    MAX_NEW_TRADES_PER_DAY = state.get("override_max_trades_per_day", MAX_NEW_TRADES_PER_DAY)
-    STOP_LOSS_PCT = state.get("override_stop_loss_pct", STOP_LOSS_PCT)
+    stored = {
+        "max_position_pct": ("override_max_position_pct", MAX_POSITION_PCT),
+        "cash_buffer_pct": ("override_cash_buffer_pct", CASH_BUFFER_PCT),
+        "max_hold_days": ("override_max_hold_days", MAX_HOLD_TRADING_DAYS),
+        "max_trades_per_day": ("override_max_trades_per_day", MAX_NEW_TRADES_PER_DAY),
+        "stop_loss_pct": ("override_stop_loss_pct", STOP_LOSS_PCT),
+    }
+    accepted = {}
+    for field, (key, current) in stored.items():
+        if key not in state:
+            continue
+        ok, why = check_change(field, state[key])
+        if not ok:
+            log(f"ignoring stored {field}={state[key]}: {why}")
+            continue
+        accepted[field] = state[key]
+
+    MAX_POSITION_PCT = accepted.get("max_position_pct", MAX_POSITION_PCT)
+    CASH_BUFFER_PCT = accepted.get("cash_buffer_pct", CASH_BUFFER_PCT)
+    MAX_HOLD_TRADING_DAYS = int(accepted.get("max_hold_days", MAX_HOLD_TRADING_DAYS))
+    MAX_NEW_TRADES_PER_DAY = int(accepted.get("max_trades_per_day", MAX_NEW_TRADES_PER_DAY))
+    STOP_LOSS_PCT = accepted.get("stop_loss_pct", STOP_LOSS_PCT)
     if state.get("override_universe"):
-        UNIVERSE = [s for s in state["override_universe"] if s]
+        ok, why = check_change("universe", state["override_universe"])
+        if ok:
+            UNIVERSE = [s for s in state["override_universe"] if s in DEFAULT_UNIVERSE]
+        else:
+            log(f"ignoring stored universe override: {why}")
+    if MAX_POSITION_PCT > 10:
+        MAX_POSITION_PCT = 10.0
 
 
 def main() -> None:
