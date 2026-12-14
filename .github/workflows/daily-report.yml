@@ -1,0 +1,39 @@
+name: daily-report
+
+# 14:20 UTC = 7:50 pm IST, about ten minutes before the US open,
+# which is when Karthik expects the evening report.
+on:
+  schedule:
+    - cron: "20 14 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send the evening report
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
+          EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
+          COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
+        run: |
+          python bot/pilot.py emails
+          python bot/pilot.py report
+      - name: Commit state
+        run: |
+          git config user.name "anchorline-pilot"
+          git config user.email "pilot@users.noreply.github.com"
+          git add state.json
+          git diff --quiet --cached || git commit -m "pilot state $(date -u +%FT%TZ)"
+          git push

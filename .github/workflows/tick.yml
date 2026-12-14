@@ -1,0 +1,43 @@
+name: pilot-tick
+
+# Every 20 minutes through the US session plus a pre-open pass.
+# GitHub's scheduler can lag a few minutes; that is fine for this pilot.
+on:
+  schedule:
+    - cron: "*/20 13-21 * * 1-5"   # 13:00-21:59 UTC = 6:30 pm - 3:30 am IST
+  workflow_dispatch:
+
+concurrency:
+  group: pilot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Read evaluator emails, then run one cycle
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
+          EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
+          COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
+        run: |
+          python bot/pilot.py emails
+          python bot/pilot.py tick
+      - name: Commit state
+        run: |
+          git config user.name "anchorline-pilot"
+          git config user.email "pilot@users.noreply.github.com"
+          git add state.json
+          git diff --quiet --cached || git commit -m "pilot state $(date -u +%FT%TZ)"
+          git push

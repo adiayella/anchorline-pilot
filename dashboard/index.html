@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anchorline Capital - pilot dashboard</title>
+<style>
+  :root {
+    --ink: #12161f;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --up: #0f7b45;
+    --down: #b42318;
+    --accent: #1f3b73;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+  .brand span { color: var(--muted); font-size: 13px; }
+  .roles { display: flex; gap: 6px; }
+  .roles button {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .roles button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .card h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  .big { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  section { margin-top: 24px; }
+  section > h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    font-weight: 650;
+  }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+  th { background: #fafbfc; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  a { color: var(--accent); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #eef1f6; color: var(--accent); }
+  .empty { padding: 18px; color: var(--muted); }
+  footer { max-width: 1080px; margin: 8px auto 40px; padding: 0 24px; color: var(--muted); font-size: 12px; }
+  select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Anchorline Capital</h1>
+    <span>news-driven pilot &middot; paper trading</span>
+  </div>
+  <div class="roles" role="group" aria-label="Choose a view">
+    <button data-role="karthik" aria-pressed="true">Karthik &middot; investment head</button>
+    <button data-role="family" aria-pressed="false">Client family</button>
+    <button data-role="anand" aria-pressed="false">Mr Anand &middot; owner</button>
+  </div>
+</header>
+
+<main>
+  <div id="status" class="sub">Loading the latest snapshot&hellip;</div>
+
+  <!-- Karthik -->
+  <div id="view-karthik" class="view">
+    <div class="grid">
+      <div class="card"><h2>Portfolio</h2><div class="big" id="k-equity">&mdash;</div><div class="sub" id="k-return">&mdash;</div></div>
+      <div class="card"><h2>Cash</h2><div class="big" id="k-cash">&mdash;</div><div class="sub">never allowed to run out</div></div>
+      <div class="card"><h2>Trades completed</h2><div class="big" id="k-trades">&mdash;</div><div class="sub">target 20 for the pilot</div></div>
+      <div class="card"><h2>Cost of running it</h2><div class="big" id="k-cost">&mdash;</div><div class="sub">hosting, data and email per day</div></div>
+    </div>
+
+    <section>
+      <h2>Open positions, and why each one was opened</h2>
+      <table>
+        <thead><tr><th>Stock</th><th>Size</th><th>Unrealised</th><th>Opened on this news</th><th>Source</th></tr></thead>
+        <tbody id="k-open"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Closed trades</h2>
+      <table>
+        <thead><tr><th>Stock</th><th>Held</th><th>Result</th><th>Closed because</th><th>Opened on</th></tr></thead>
+        <tbody id="k-closed"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Client family -->
+  <div id="view-family" class="view hide">
+    <div class="card" style="margin-bottom:14px">
+      <label class="sub" for="family">Point of contact for</label><br />
+      <select id="family"></select>
+      <span class="sub">One representative family view is enough for this pilot; every family holds an equal share.</span>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Your share of the portfolio</h2><div class="big" id="f-value">&mdash;</div><div class="sub" id="f-share">&mdash;</div></div>
+      <div class="card"><h2>Since the pilot began</h2><div class="big" id="f-pnl">&mdash;</div><div class="sub">your share of every trade</div></div>
+      <div class="card"><h2>Cash held for you</h2><div class="big" id="f-cash">&mdash;</div><div class="sub">kept back so the account never runs dry</div></div>
+    </div>
+    <section>
+      <h2>What your share is invested in</h2>
+      <table>
+        <thead><tr><th>Stock</th><th>Your share</th><th>Unrealised</th><th>Why it was bought</th></tr></thead>
+        <tbody id="f-positions"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Anand -->
+  <div id="view-anand" class="view hide">
+    <div class="grid">
+      <div class="card"><h2>Portfolio today</h2><div class="big" id="a-equity">&mdash;</div><div class="sub" id="a-return">&mdash;</div></div>
+      <div class="card"><h2>Trades done</h2><div class="big" id="a-trades">&mdash;</div><div class="sub" id="a-winrate">&mdash;</div></div>
+      <div class="card"><h2>Biggest single holding</h2><div class="big" id="a-biggest">&mdash;</div><div class="sub">the committee's cap is 10% per stock</div></div>
+      <div class="card"><h2>Is it behaving?</h2><div class="big" id="a-behaviour">&mdash;</div><div class="sub">rules checked on every trade</div></div>
+    </div>
+    <section>
+      <h2>Which sources are earning their keep</h2>
+      <table>
+        <thead><tr><th>Source</th><th>Trades closed</th><th>Winners</th><th>Average result</th><th>Trust weight now</th></tr></thead>
+        <tbody id="a-sources"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Paper trading only: pretend money at real prices, no real money anywhere. Nothing here is investment advice.
+  Reports are sent daily to <span id="eval-email">squad_1@pg27.mesaschool.co</span>.
+</footer>
+
+<script>
+const srcWeight = (r) => {
+  if (!r || (r.closed || 0) < 2) return 0.9;
+  return Math.max(0.4, Math.min(1.6, 1 + (r.avg_return_pct || 0) / 10));
+};
+
+const money = (n) => "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
+const money2 = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (n) => (Number(n) >= 0 ? "+" : "") + Number(n || 0).toFixed(2) + "%";
+const cls = (n) => (Number(n) >= 0 ? "up" : "down");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const days = (iso, until) => {
+  if (!iso) return 0;
+  const start = new Date(iso);
+  const now = until ? new Date(until) : new Date();
+  let n = 0;
+  const d = new Date(start);
+  while (d.toDateString() !== now.toDateString() && n < 30) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0 && d.getDay() !== 6) n++;
+  }
+  return n + 1;
+};
+
+let DATA = null;
+
+// A sample snapshot so the layout can be checked before the live account exists.
+const DEMO = {
+  as_of: new Date().toISOString(),
+  account: { equity: 102340.55, cash: 41200.1, last_equity: 101880.2, buying_power: 82400.2 },
+  positions: [
+    { symbol: "NVDA", qty: "52.4", market_value: "10210", unrealized_pl: "210", unrealized_plpc: "0.021" },
+    { symbol: "AMD", qty: "61.0", market_value: "10040", unrealized_pl: "-160", unrealized_plpc: "-0.0157" },
+    { symbol: "UBER", qty: "120.5", market_value: "10090", unrealized_pl: "90", unrealized_plpc: "0.009" }
+  ],
+  cost_per_day_usd: 0,
+  evaluator_email: "squad_1@pg27.mesaschool.co",
+  state: {
+    starting_equity: 100000,
+    trades: {
+      NVDA: { opened_at: "2026-12-15T10:05:00+05:30", notional: 10000, article: { headline: "Nvidia beats quarterly estimates and raises guidance on data-centre demand", source: "reuters", url: "https://example.com/news/nvda", published: "2026-12-15T03:40:00Z" } },
+      AMD: { opened_at: "2026-12-15T10:05:00+05:30", notional: 10000, article: { headline: "AMD wins a large server contract with a cloud provider", source: "benzinga", url: "https://example.com/news/amd", published: "2026-12-15T02:55:00Z" } },
+      UBER: { opened_at: "2026-12-16T10:05:00+05:30", notional: 10000, article: { headline: "Uber announces a buyback and raises full-year outlook", source: "cnbc", url: "https://example.com/news/uber", published: "2026-12-16T01:20:00Z" } }
+    },
+    closed: [
+      { symbol: "MU", opened_at: "2026-12-14T10:05:00+05:30", closed_at: "2026-12-16T10:05:00+05:30", return_pct: 3.4, close_reason: "take profit at 3.4%", source: "reuters", article: { headline: "Micron lifts guidance as memory prices recover", url: "https://example.com/news/mu" } },
+      { symbol: "NKE", opened_at: "2026-12-14T10:05:00+05:30", closed_at: "2026-12-16T10:05:00+05:30", return_pct: -1.8, close_reason: "held 3 trading days (rule: close within 3)", source: "marketwatch", article: { headline: "Nike names a new regional president", url: "https://example.com/news/nke" } }
+    ],
+    sources: {
+      reuters: { closed: 3, wins: 2, avg_return_pct: 1.8 },
+      benzinga: { closed: 2, wins: 1, avg_return_pct: 0.4 },
+      marketwatch: { closed: 2, wins: 0, avg_return_pct: -1.1 }
+    }
+  }
+};
+
+function render() {
+  const d = DATA;
+  if (!d || !d.account) return;
+  const equity = d.account.equity;
+  const state = d.state || {};
+  const start = state.starting_equity || equity;
+  const ret = start ? ((equity / start - 1) * 100) : 0;
+  const closed = state.closed || [];
+  const trades = state.trades || {};
+  const open = d.positions || [];
+
+  // Karthik
+  document.getElementById("k-equity").textContent = money2(equity);
+  document.getElementById("k-return").innerHTML =
+    `<span class="${cls(ret)}">${pct(ret)}</span> since the pilot began (${money(start)})`;
+  document.getElementById("k-cash").textContent = money2(d.account.cash);
+  document.getElementById("k-trades").textContent = String(closed.length);
+  document.getElementById("k-cost").textContent = money2(d.cost_per_day_usd);
+
+  document.getElementById("k-open").innerHTML = open.length
+    ? open.map((p) => {
+        const t = trades[p.symbol] || {};
+        const a = t.article || {};
+        return `<tr>
+          <td><strong>${esc(p.symbol)}</strong><div class="sub">${Number(p.qty).toFixed(2)} shares</div></td>
+          <td>${money(p.market_value)}</td>
+          <td class="${cls(p.unrealized_pl)}">${pct(Number(p.unrealized_plpc) * 100)}</td>
+          <td>${a.headline ? esc(a.headline) : "&mdash;"}<div class="sub">${a.published ? esc(String(a.published).slice(0, 16).replace("T", " ")) : ""}</div></td>
+          <td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source || "source")}</a>` : esc(a.source || "&mdash;")}</td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="5" class="empty">No open positions right now.</td></tr>`;
+
+  document.getElementById("k-closed").innerHTML = closed.length
+    ? closed.slice().reverse().map((c) => `<tr>
+        <td><strong>${esc(c.symbol)}</strong></td>
+        <td>${days(c.opened_at, c.closed_at)} days</td>
+        <td class="${cls(c.return_pct)}">${pct(c.return_pct)}</td>
+        <td>${esc(c.close_reason)}</td>
+        <td>${c.article && c.article.url ? `<a href="${esc(c.article.url)}" target="_blank" rel="noopener">${esc(c.article.headline)}</a>` : esc((c.article || {}).headline || "")}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="5" class="empty">No trades have closed yet.</td></tr>`;
+
+  // Family
+  const share = 1 / 14;
+  document.getElementById("f-value").textContent = money2(equity * share);
+  document.getElementById("f-share").textContent = "one fourteenth of " + money(equity);
+  const famPnl = (equity - start) * share;
+  document.getElementById("f-pnl").innerHTML = `<span class="${cls(famPnl)}">${money2(famPnl)}</span>`;
+  document.getElementById("f-cash").textContent = money2(d.account.cash * share);
+  document.getElementById("f-positions").innerHTML = open.length
+    ? open.map((p) => {
+        const t = trades[p.symbol] || {};
+        const a = t.article || {};
+        return `<tr>
+          <td><strong>${esc(p.symbol)}</strong></td>
+          <td>${money(p.market_value * share)}</td>
+          <td class="${cls(p.unrealized_pl)}">${pct(Number(p.unrealized_plpc) * 100)}</td>
+          <td>${a.headline ? esc(a.headline) : "&mdash;"}</td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="4" class="empty">Your share is in cash right now.</td></tr>`;
+
+  // Anand
+  document.getElementById("a-equity").textContent = money2(equity);
+  document.getElementById("a-return").innerHTML = `<span class="${cls(ret)}">${pct(ret)}</span> since the pilot began`;
+  document.getElementById("a-trades").textContent = String(closed.length);
+  const wins = closed.filter((c) => c.return_pct > 0).length;
+  document.getElementById("a-winrate").textContent = closed.length
+    ? `${wins} of ${closed.length} trades made money`
+    : "no completed trades yet";
+  const biggest = open.reduce((m, p) => Math.max(m, (Number(p.market_value) / equity) * 100), 0);
+  document.getElementById("a-biggest").textContent = biggest ? biggest.toFixed(1) + "%" : "&mdash;";
+  document.getElementById("a-behaviour").innerHTML = biggest <= 10.01
+    ? `<span class="up">Within the rules</span>`
+    : `<span class="down">Over the 10% cap</span>`;
+
+  const sources = Object.entries(state.sources || {});
+  document.getElementById("a-sources").innerHTML = sources.length
+    ? sources.sort((a, b) => b[1].closed - a[1].closed).map(([src, r]) => `<tr>
+        <td>${esc(src)}</td>
+        <td>${r.closed}</td>
+        <td>${r.wins}</td>
+        <td class="${cls(r.avg_return_pct)}">${pct(r.avg_return_pct)}</td>
+        <td>${srcWeight(r).toFixed(2)}x</td>
+      </tr>`).join("")
+    : `<tr><td colspan="5" class="empty">No trades have closed yet, so no source has earned or lost trust.</td></tr>`;
+
+  document.getElementById("eval-email").textContent = d.evaluator_email || "squad_1@pg27.mesaschool.co";
+  document.getElementById("status").textContent =
+    "Snapshot taken " + new Date(d.as_of).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST";
+}
+
+async function load() {
+  if (new URLSearchParams(location.search).has("demo")) {
+    DATA = DEMO;
+    render();
+    document.getElementById("status").textContent = "Sample data, for checking the layout only.";
+    return;
+  }
+  try {
+    const r = await fetch("/api/data", { cache: "no-store" });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    DATA = j;
+    render();
+  } catch (e) {
+    document.getElementById("status").textContent = "Could not load the latest snapshot: " + e.message;
+  }
+}
+
+document.querySelectorAll(".roles button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".roles button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    document.querySelectorAll(".view").forEach((v) => v.classList.add("hide"));
+    document.getElementById("view-" + b.dataset.role).classList.remove("hide");
+  });
+});
+
+const fam = document.getElementById("family");
+for (let i = 1; i <= 14; i++) {
+  const o = document.createElement("option");
+  o.textContent = "Family " + String(i).padStart(2, "0");
+  fam.appendChild(o);
+}
+
+const wantedRole = new URLSearchParams(location.search).get("role");
+if (wantedRole) {
+  const btn = document.querySelector(`.roles button[data-role="${wantedRole}"]`);
+  if (btn) btn.click();
+}
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
