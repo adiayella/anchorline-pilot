@@ -51,7 +51,7 @@ ever starts working the two never run at the same time.
    the session it was bought in: the planned exit is the first cycle of the next US session
    (`PLANNED_EXIT_AT=next_open`, `TARGET_HOLD_DAYS=1`).
 6. Entries: whole-share market buys with a bracket held at Alpaca (stop -5%, target +8%, GTC),
-   5% of equity each, up to 8 a day, one position per stock, each order subtracted from cash
+   5% of equity each, up to 12 a session, one position per stock, each order subtracted from cash
    before the next is sized.
 7. Limit check (end), replies to instruction emails, and any due report that was never written or
    never sent (sent marked "late"). Every check is logged in state.json, passes included.
@@ -114,7 +114,7 @@ Evening reports are saved to `reports/YYYY-MM-DD.txt` before any send is tried.
 - cash buffer 5% of equity; cash never negative
 - planned exit at the first cycle of the next US session (never sold the same session);
   must close before the close of day 3, counted on New York dates
-- up to 8 new positions a day; everything closed at 15:45 ET on Friday 18 December
+- up to 12 new positions a session; everything closed at 15:45 ET on Friday 18 December
 - paper account only: calls are refused unless the base URL is `paper-api.alpaca.markets`
 
 This is a learning exercise. Nothing here is investment advice.

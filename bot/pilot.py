@@ -103,7 +103,7 @@ DEFAULT_CONDITIONS = {
     "cash_buffer_pct": float(os.environ.get("CASH_BUFFER_PCT", "5")),
     "max_hold_days": int(os.environ.get("MAX_HOLD_TRADING_DAYS", "3")),
     "target_hold_days": int(os.environ.get("TARGET_HOLD_DAYS", "1")),
-    "max_trades_per_day": int(os.environ.get("MAX_NEW_TRADES_PER_DAY", "8")),
+    "max_trades_per_day": int(os.environ.get("MAX_NEW_TRADES_PER_DAY", "12")),
     "stop_loss_pct": float(os.environ.get("STOP_LOSS_PCT", "5")),
     "take_profit_pct": float(os.environ.get("TAKE_PROFIT_PCT", "8")),
 }
@@ -114,7 +114,7 @@ INT_FIELDS = {"max_hold_days", "target_hold_days", "max_trades_per_day"}
 #   session_end - at the end of session target_hold_days (from SESSION_END_ET)
 PLANNED_EXIT_AT = os.environ.get("PLANNED_EXIT_AT", "next_open")
 TRIM_MARGIN_PCT = 0.5   # trim back to cap - 0.5 points so price drift does not re-trigger every cycle
-MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.9"))
+MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.65"))
 MIN_ORDER_USD = 500.0
 
 C: dict = dict(DEFAULT_CONDITIONS)   # the conditions in force for this run
