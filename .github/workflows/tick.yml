@@ -29,6 +29,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
           COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
         run: |
