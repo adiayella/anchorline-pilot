@@ -14,7 +14,7 @@ async function alpaca(path, keyId, secret) {
   return r.json();
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const keyId = process.env.ALPACA_KEY_ID;
   const secret = process.env.ALPACA_SECRET;
   const stateUrl = process.env.STATE_URL;
