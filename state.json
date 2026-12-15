@@ -3,10 +3,61 @@
   "config_log": [],
   "created_at": "2026-12-14T00:00:00+05:30",
   "halt": false,
-  "last_tick": "2026-12-15T20:27:57.894971+05:30",
+  "last_tick": "2026-12-15T20:28:51.268841+05:30",
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
   ],
+  "snapshot": {
+    "as_of": "2026-12-15T20:28:51.268849+05:30",
+    "buying_power": 140084.69,
+    "cash": 40000.06,
+    "equity": 100084.63,
+    "last_equity": 100000.0,
+    "positions": [
+      {
+        "market_value": 9811.111107,
+        "qty": "44.130582524",
+        "symbol": "MRNA",
+        "unrealized_pl": -188.878893,
+        "unrealized_plpc": -0.01889
+      },
+      {
+        "market_value": 10098.769952,
+        "qty": "31.385545202",
+        "symbol": "NET",
+        "unrealized_pl": 98.779978,
+        "unrealized_plpc": 0.00988
+      },
+      {
+        "market_value": 10071.638673,
+        "qty": "23.52994188",
+        "symbol": "PANW",
+        "unrealized_pl": 71.648673,
+        "unrealized_plpc": 0.00716
+      },
+      {
+        "market_value": 10098.612901,
+        "qty": "372.161890584",
+        "symbol": "PFE",
+        "unrealized_pl": 98.622901,
+        "unrealized_plpc": 0.00986
+      },
+      {
+        "market_value": 10039.196479,
+        "qty": "56.549295774",
+        "symbol": "PLTR",
+        "unrealized_pl": 39.206475,
+        "unrealized_plpc": 0.00392
+      },
+      {
+        "market_value": 9969.420722,
+        "qty": "26.508043604",
+        "symbol": "TSLA",
+        "unrealized_pl": -30.569288,
+        "unrealized_plpc": -0.00306
+      }
+    ]
+  },
   "sources": {},
   "starting_equity": 100000.0,
   "trades": {
@@ -119,7 +170,7 @@
       "sector": null
     }
   },
-  "updated_at": "2026-12-15T20:27:57.894978+05:30",
+  "updated_at": "2026-12-15T20:28:51.268871+05:30",
   "used_articles": [
     "144435493",
     "144345167",
