@@ -21,7 +21,11 @@ async function alpaca(path, keyId, secret) {
 module.exports = async function handler(req, res) {
   const keyId = process.env.ALPACA_KEY_ID;
   const secret = process.env.ALPACA_SECRET;
-  const stateUrl = process.env.STATE_URL;
+  // Default to the pilot's own state file: the repo is public and holds no secrets,
+  // so the dashboard works with no configuration at all.
+  const stateUrl =
+    process.env.STATE_URL ||
+    "https://raw.githubusercontent.com/adiayella/anchorline-pilot/main/state.json";
 
   let state = {};
   if (stateUrl) {
