@@ -30,7 +30,10 @@ module.exports = async function handler(req, res) {
   let state = {};
   if (stateUrl) {
     try {
-      const r = await fetch(stateUrl, { cache: "no-store" });
+      // raw.githubusercontent caches for five minutes; a per-request query string is a
+      // different URL, so the dashboard always reads the snapshot the last tick wrote.
+      const sep = stateUrl.includes("?") ? "&" : "?";
+      const r = await fetch(stateUrl + sep + "t=" + Date.now(), { cache: "no-store" });
       if (r.ok) state = await r.json();
     } catch (e) {
       state = {};
