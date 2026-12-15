@@ -121,9 +121,14 @@ IMPACT_WORDS = {
 }
 
 NEGATIVE_WORDS = {
-    "misses", "cuts", "downgrade", "downgraded", "recall", "lawsuit",
-    "investigation", "bankruptcy", "outage", "layoffs", "probe", "falls",
-    "plunge", "slump", "warns", "weak",
+    "misses", "miss", "cuts", "cut", "downgrade", "downgraded", "recall", "recalls",
+    "lawsuit", "sued", "investigation", "bankruptcy", "outage", "layoffs", "probe",
+    "falls", "fall", "plunge", "slump", "warns", "warning", "weak", "halts", "halt",
+    "fined", "fine", "penalty", "antitrust", "fraud", "breach", "delays", "delay",
+    "slashes", "slash", "drops", "sinks", "tumbles", "selloff", "strike", "ban",
+    "blocked", "prohibited", "restricted", "cancels", "cancelled", "withdraws",
+    "shortfall", "disappoints", "disappointing", "cuts jobs", "shuts", "resigns",
+    "stepping down", "class action", "subpoena", "default", "downgrades",
 }
 
 
@@ -457,6 +462,9 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
         coid = f"art-{art['id'][:32]}"[:48]
         if DRY_RUN:
             log(f"DRY_RUN would buy {sym} ${notional:.0f} on {art['headline'][:60]}")
+            held.add(sym)
+            cash -= notional
+            slots -= 1
             continue
         if not place_buy(sym, notional, coid):
             continue
