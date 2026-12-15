@@ -1,0 +1,182 @@
+{
+  "closed": [],
+  "config_log": [],
+  "created_at": "2026-12-14T00:00:00+05:30",
+  "halt": false,
+  "last_tick": "2026-12-15T20:28:51.268841+05:30",
+  "notes": [
+    "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
+  ],
+  "snapshot": {
+    "as_of": "2026-12-15T20:28:51.268849+05:30",
+    "buying_power": 140084.69,
+    "cash": 40000.06,
+    "equity": 100084.63,
+    "last_equity": 100000.0,
+    "positions": [
+      {
+        "market_value": 9811.111107,
+        "qty": "44.130582524",
+        "symbol": "MRNA",
+        "unrealized_pl": -188.878893,
+        "unrealized_plpc": -0.01889
+      },
+      {
+        "market_value": 10098.769952,
+        "qty": "31.385545202",
+        "symbol": "NET",
+        "unrealized_pl": 98.779978,
+        "unrealized_plpc": 0.00988
+      },
+      {
+        "market_value": 10071.638673,
+        "qty": "23.52994188",
+        "symbol": "PANW",
+        "unrealized_pl": 71.648673,
+        "unrealized_plpc": 0.00716
+      },
+      {
+        "market_value": 10098.612901,
+        "qty": "372.161890584",
+        "symbol": "PFE",
+        "unrealized_pl": 98.622901,
+        "unrealized_plpc": 0.00986
+      },
+      {
+        "market_value": 10039.196479,
+        "qty": "56.549295774",
+        "symbol": "PLTR",
+        "unrealized_pl": 39.206475,
+        "unrealized_plpc": 0.00392
+      },
+      {
+        "market_value": 9969.420722,
+        "qty": "26.508043604",
+        "symbol": "TSLA",
+        "unrealized_pl": -30.569288,
+        "unrealized_plpc": -0.00306
+      }
+    ]
+  },
+  "sources": {},
+  "starting_equity": 100000.0,
+  "trades": {
+    "MRNA": {
+      "article": {
+        "headline": "BofA Securities Adjusts Moderna Price Target to $254 From $260",
+        "id": "144435444",
+        "published": "2026-12-15T14:32:12Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-moderna-price-target-to-254-from-260-maintains-neutral-rating-ce7850dfd98df02d"
+      },
+      "client_order_id": "art-144435444",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:22.978701+05:30",
+      "rationale": "fiscal.ai reported \"BofA Securities Adjusts Moderna Price Target to $254 From $260\" (score 1.447, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.447,
+      "sector": null
+    },
+    "NET": {
+      "article": {
+        "headline": "RBC Capital Markets Raises Cloudflare Price Target to $371",
+        "id": "144435493",
+        "published": "2026-12-15T14:32:40Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/rbc-raises-price-target-on-cloudflare-to-371-from-350-keeps-outperform-rating-ce7850ded081f223"
+      },
+      "client_order_id": "art-144435493",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:21.562231+05:30",
+      "rationale": "fiscal.ai reported \"RBC Capital Markets Raises Cloudflare Price Target to $371\" (score 1.71, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.71,
+      "sector": null
+    },
+    "PANW": {
+      "article": {
+        "headline": "Palo Alto Networks Joins Akrites Community as General Member",
+        "id": "144434295",
+        "published": "2026-12-15T14:31:51Z",
+        "source": "fiscal.ai",
+        "url": "https://www.prnewswire.com/news-releases/akrites-expands-open-source-defense-as-ai-accelerates-vulnerability-discovery-302967445.html"
+      },
+      "client_order_id": "art-144434295",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:25.116835+05:30",
+      "rationale": "fiscal.ai reported \"Palo Alto Networks Joins Akrites Community as General Member\" (score 1.315, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.315,
+      "sector": null
+    },
+    "PFE": {
+      "article": {
+        "headline": "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook",
+        "id": "144345167",
+        "published": "2026-12-15T12:31:50Z",
+        "source": "fiscal.ai",
+        "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+      },
+      "client_order_id": "art-144345167",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:22.274519+05:30",
+      "rationale": "fiscal.ai reported \"Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook\" (score 1.622, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.622,
+      "sector": null
+    },
+    "PLTR": {
+      "article": {
+        "headline": "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure",
+        "id": "144435436",
+        "published": "2026-12-15T14:32:10Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/zeta-global-palantir-expand-partnership-to-include-tealium-s-data-infrastructure-ce7850dfd888f526"
+      },
+      "client_order_id": "art-144435436",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:23.700189+05:30",
+      "rationale": "fiscal.ai reported \"Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure\" (score 1.447, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.447,
+      "sector": null
+    },
+    "TSLA": {
+      "article": {
+        "headline": "Tesla Assisted Driving Receives EU-Wide Approval",
+        "id": "144321556",
+        "published": "2026-12-15T11:33:07Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/tesla-says-eu-countries-approve-assisted-driving-shares-up-pre-bell-ce7850ded181ff22"
+      },
+      "client_order_id": "art-144321556",
+      "confidence": null,
+      "model": null,
+      "notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:24.408241+05:30",
+      "rationale": "fiscal.ai reported \"Tesla Assisted Driving Receives EU-Wide Approval\" (score 1.406, source weight 0.9).",
+      "reason_source": "template",
+      "score": 1.406,
+      "sector": null
+    }
+  },
+  "updated_at": "2026-12-15T20:28:51.268871+05:30",
+  "used_articles": [
+    "144435493",
+    "144345167",
+    "144435444",
+    "144435436",
+    "144321556",
+    "144434295"
+  ]
+}

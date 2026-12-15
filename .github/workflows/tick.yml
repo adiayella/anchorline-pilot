@@ -1,12 +1,16 @@
 name: pilot-tick
 
-# Every 20 minutes through the US session plus a pre-open pass.
-# GitHub's scheduler can lag a few minutes; that is fine for this pilot.
+# Every 20 minutes through the US session plus pre-open and after-close passes.
+# 13:00-21:59 UTC = 6:30 pm - 3:30 am IST = 8:00 am - 4:59 pm ET (EST, December).
+# Two extra runs on Friday at 15:45 and 15:52 ET close everything for the window end.
 on:
   schedule:
-    - cron: "*/20 13-21 * * 1-5"   # 13:00-21:59 UTC = 6:30 pm - 3:30 am IST
+    - cron: "*/20 13-21 * * 1-5"
+    - cron: "45 20 * * 5"
+    - cron: "52 20 * * 5"
   workflow_dispatch:
 
+# One run at a time across tick and report: they share state.json.
 concurrency:
   group: pilot
   cancel-in-progress: false
@@ -17,12 +21,14 @@ permissions:
 jobs:
   tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Read evaluator emails, then run one cycle
+      - run: pip install -q -r requirements.txt
+      - name: One cycle (reads the inbox first; a mail failure never fails the cycle)
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
@@ -30,15 +36,20 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REPORT_CC: ${{ vars.REPORT_CC || 'ayella.adwaith@gmail.com' }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
           EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
+          INSTRUCTION_SENDERS: ${{ vars.INSTRUCTION_SENDERS }}
           COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
-        run: |
-          python bot/pilot.py emails
-          python bot/pilot.py tick
-      - name: Commit state
+          TICK_SOURCE: ${{ github.event_name }}
+        run: python bot/pilot.py tick
+      - name: Commit state and reports
+        if: always()
         run: |
           git config user.name "adiayella"
           git config user.email "149750748+adiayella@users.noreply.github.com"
-          git add state.json
+          git add state.json reports 2>/dev/null || git add state.json
           git diff --quiet --cached || git commit -m "pilot state $(date -u +%FT%TZ)"
+          git pull --rebase -X theirs origin main || true
           git push

@@ -34,6 +34,11 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REPORT_CC: ${{ vars.REPORT_CC || 'ayella.adwaith@gmail.com' }}
+          INSTRUCTION_SENDERS: ${{ vars.INSTRUCTION_SENDERS }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          TICK_SOURCE: driver
           EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
           COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
         run: |
@@ -45,8 +50,11 @@ jobs:
             git pull -q --rebase --autostash || true
             market_open=$(PYTHONPATH=bot python -c "import pilot; print(1 if pilot.alpaca('/v2/clock').get('is_open') else 0)" 2>/dev/null || echo 0)
             if [ "$market_open" = "1" ]; then
-              python bot/pilot.py emails || true
+              # the tick reads the inbox first, then trims/exits for any new condition, then replies
               python bot/pilot.py tick || true
+            else
+              # market closed: still read squad_1's mail every pass and reply at once
+              python bot/pilot.py emails || true
             fi
             ist=$(TZ=Asia/Kolkata date +%H%M)
             dow=$(date -u +%u)
@@ -55,8 +63,8 @@ jobs:
               python bot/pilot.py report || true
               reported=1
             fi
-            if ! git diff --quiet -- state.json; then
-              git add state.json
+            if ! git diff --quiet -- state.json || [ -n "$(git status --porcelain reports 2>/dev/null)" ]; then
+              git add state.json reports 2>/dev/null || git add state.json
               git commit -q -m "pilot state $(date -u +%FT%TZ)" || true
               git pull --rebase --autostash -q || true
               git push -q || true

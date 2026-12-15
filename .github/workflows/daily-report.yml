@@ -1,11 +1,16 @@
 name: daily-report
 
-# 14:20 UTC = 7:50 pm IST, about ten minutes before the US open,
-# which is when Karthik expects the evening report.
+# 14:20 UTC = 7:50 pm IST, about ten minutes before the US open, when Karthik expects
+# the evening report. The report is saved to reports/YYYY-MM-DD.txt before any send is
+# tried; a report that could not be sent is retried, marked late, by the next tick.
 on:
   schedule:
     - cron: "20 14 * * 1-5"
   workflow_dispatch:
+
+concurrency:
+  group: pilot
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -13,12 +18,14 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Send the evening report
+      - run: pip install -q -r requirements.txt
+      - name: Write and send the evening report
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
@@ -26,15 +33,20 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REPORT_CC: ${{ vars.REPORT_CC || 'ayella.adwaith@gmail.com' }}
           EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
+          INSTRUCTION_SENDERS: ${{ vars.INSTRUCTION_SENDERS }}
           COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
         run: |
-          python bot/pilot.py emails
+          python bot/pilot.py emails || echo "inbox read failed; the report still goes out"
           python bot/pilot.py report
-      - name: Commit state
+      - name: Commit state and reports
+        if: always()
         run: |
           git config user.name "adiayella"
           git config user.email "149750748+adiayella@users.noreply.github.com"
-          git add state.json
-          git diff --quiet --cached || git commit -m "pilot state $(date -u +%FT%TZ)"
+          git add state.json reports 2>/dev/null || git add state.json
+          git diff --quiet --cached || git commit -m "pilot report $(date -u +%FT%TZ)"
+          git pull --rebase -X theirs origin main || true
           git push

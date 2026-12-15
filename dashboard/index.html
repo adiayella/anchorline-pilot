@@ -156,7 +156,7 @@
     <div class="grid">
       <div class="card"><h2>Portfolio today</h2><div class="big" id="a-equity">&mdash;</div><div class="sub" id="a-return">&mdash;</div></div>
       <div class="card"><h2>Trades done</h2><div class="big" id="a-trades">&mdash;</div><div class="sub" id="a-winrate">&mdash;</div></div>
-      <div class="card"><h2>Biggest single holding</h2><div class="big" id="a-biggest">&mdash;</div><div class="sub">the committee's cap is 10% per stock</div></div>
+      <div class="card"><h2>Biggest single holding</h2><div class="big" id="a-biggest">&mdash;</div><div class="sub" id="a-cap">the committee's cap is 10% per stock</div></div>
       <div class="card"><h2>Is it behaving?</h2><div class="big" id="a-behaviour">&mdash;</div><div class="sub">rules checked on every trade</div></div>
     </div>
     <section>
@@ -176,6 +176,7 @@
 
 <script>
 const srcWeight = (r) => {
+  if (r && typeof r.weight === "number") return r.weight;   // written by the bot (prior + shrinkage)
   if (!r || (r.closed || 0) < 2) return 0.9;
   return Math.max(0.4, Math.min(1.6, 1 + (r.avg_return_pct || 0) / 10));
 };
@@ -303,9 +304,11 @@ function render() {
     : "no completed trades yet";
   const biggest = open.reduce((m, p) => Math.max(m, (Number(p.market_value) / equity) * 100), 0);
   document.getElementById("a-biggest").textContent = biggest ? biggest.toFixed(1) + "%" : "&mdash;";
-  document.getElementById("a-behaviour").innerHTML = biggest <= 10.01
+  const cap = Number((state.conditions_in_force || {}).max_position_pct || 10);
+  document.getElementById("a-cap").textContent = `the committee's cap is ${cap}% per stock, trimmed every cycle`;
+  document.getElementById("a-behaviour").innerHTML = biggest <= cap + 0.01
     ? `<span class="up">Within the rules</span>`
-    : `<span class="down">Over the 10% cap</span>`;
+    : `<span class="down">Over the ${cap}% cap (trimmed at the next cycle)</span>`;
 
   const sources = Object.entries(state.sources || {});
   document.getElementById("a-sources").innerHTML = sources.length

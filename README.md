@@ -10,7 +10,9 @@ Everything here runs on free tiers. No real money is involved anywhere.
 ## How it is put together
 
 ```
-bot/pilot.py                     one program, three commands: tick, report, emails
+bot/pilot.py                     one program: tick, report, emails, project
+bot/db.py                        mirrors state into Neon Postgres (DATABASE_URL)
+bot/healthcheck.py               checks Alpaca, Gemini, Neon, Gmail, SEC, wires, dashboard
 state.json                       the pilot's memory: open trades, closed trades, reasons,
                                  source scoreboard, emailed condition changes
 .github/workflows/tick.yml       every 20 minutes through the US session: read email, then tick
@@ -36,33 +38,50 @@ ever starts working the two never run at the same time.
 
 ## What the system does on every tick
 
-1. Reads the evaluator inbox. Only mail from the evaluator address is treated as an
-   instruction; anything else that arrives that week is ignored.
-2. Checks the clock. Outside market hours it only manages exits.
-3. Closes anything that has held a full US session, plus anything that has hit the stop or
-   the target. A position is never closed in the session it was opened in, so every buy and
-   its sell land in two different sessions; the close reason records both timestamps.
-4. Fetches news for the universe from Alpaca's news feed, falling back to Google News RSS.
-   Each article is scored by source weight, impact words, recency and breadth.
-5. Opens a position for the best few articles: at most 10% of equity per stock, always
-   leaving a cash buffer, never more than eight new trades in a session, long only.
-6. Writes the headline, source, link and a one-line rationale into `state.json` so the trade
-   can be explained later, and shows it on the dashboard and in the evening email.
+1. Records whether the cycle is late (>10 min after its :00/:20/:40 slot) or follows missed ones.
+2. Reads the inbox (seen or unseen mail from the evaluator address). Each Message-ID is stored,
+   so no email is applied twice. A mailbox failure is logged and the cycle carries on.
+3. Matches state.json to Alpaca's positions and orders. Alpaca wins: a stop or target that
+   filled at Alpaca between runs is recorded as a close; an unknown position is adopted.
+4. Limit check (start): cash minus open buy orders against the buffer (never buying power), and
+   each stock's share of equity against the cap. Anything over the cap is trimmed back to cap - 0.5.
+5. Exits: everything from 15:35 ET Friday 18 Dec ("window end"); the planned exit at the first cycle of the
+   next session; the day-3 deadline at the first cycle of day 3 (entry day = day 1, US Eastern dates);
+   the software stop/target for positions without broker-side legs. A position is never sold in
+   the session it was bought in: the planned exit is the first cycle of the next US session
+   (`PLANNED_EXIT_AT=next_open`, `TARGET_HOLD_DAYS=1`).
+6. Entries: whole-share market buys with a bracket held at Alpaca (stop -5%, target +8%, GTC),
+   5% of equity each, up to 8 a day, one position per stock, each order subtracted from cash
+   before the next is sized.
+7. Limit check (end), replies to instruction emails, and any due report that was never written or
+   never sent (sent marked "late"). Every check is logged in state.json, passes included.
 
 ## How a source earns or loses trust
 
-Every closed trade is attributed to the source that triggered it. A source whose trades
-average +2% carries a weight of about 1.2x, one averaging -2% about 0.8x, clamped between
-0.4x and 1.6x. The weight feeds straight back into scoring, so the same source counts for less
-the next time. The scoreboard is on the dashboard and in every email.
+Sources: SEC 8-K filings (EDGAR), the press wires (Business Wire, GlobeNewswire, PR Newswire, by
+link domain), and Alpaca's Benzinga feed split into analyst notes and other coverage. Each starts
+at a written prior (`SOURCE_PRIORS` in `bot/pilot.py`). Learning uses each trade's return minus
+SPY's return over the same hold, shrunk toward the prior:
 
-## How an emailed change of conditions is applied
+    raw    = clamp(1 + avg_excess_pct / 10, 0.4, 1.6)
+    weight = prior + n / (n + 4) * (raw - prior)
 
-`bot/pilot.py emails` reads unread mail from the evaluator address and parses the change:
-position cap, cash buffer, holding period, trades per day, stop loss, a restricted universe, or
-a pause/resume instruction. Each change is logged with the sender, subject and the exact
-sentence it came from, applied to the running configuration, and reported in that evening's
-email. A change it cannot parse is logged and reported rather than silently ignored.
+## How an emailed change is applied
+
+Fixed safety rules, never changeable by email: paper account only, cash never negative, long only.
+Pilot conditions can move within wider ranges (cap up to 20%, hold up to 5 days, see
+`CONDITION_RANGES`); only what is unsafe or out of range is refused. A change takes effect in the
+cycle that reads it, open positions are trimmed or closed in that same cycle, and the log entry
+records the received time, applied time and order IDs. Every instruction email gets a reply saying
+what was applied, refused and not understood, and from when.
+
+Every email to the evaluator is copied to REPORT_CC. Replies from squad_1 are found in any
+Gmail folder (inbox, archived, spam) and through group headers (Sender, Reply-To, List-Id).
+
+Evening reports are saved to `reports/YYYY-MM-DD.txt` before any send is tried.
+
+`python bot/pilot.py project` prints the projected completed-trade count by the window end.
+`python -m unittest discover -s tests` runs the offline tests (fake Alpaca, fake mailbox).
 
 ## Setting it up (once the accounts exist)
 
@@ -91,12 +110,11 @@ email. A change it cannot parse is logged and reported rather than silently igno
 ## Rules the code enforces
 
 - one news event per position, recorded with its link
-- position cap 10% of equity
-- cash buffer 5% of equity, never zero
-- closed within 3 trading days of opening: the pilot exits in the next session, measured
-  on New York dates so a buy at 8 pm IST and a sell at midnight IST are not two days
-- at least 20 completed trades by the end of the pilot: up to 8 new positions a session,
-  which keeps every entry under the 10% cap and leaves the cash floor intact
-- paper account only: the base URL is hard-coded to `paper-api.alpaca.markets`
+- new positions 5% of equity; cap 10% per stock, checked and trimmed every cycle
+- cash buffer 5% of equity; cash never negative
+- planned exit at the first cycle of the next US session (never sold the same session);
+  must close before the close of day 3, counted on New York dates
+- up to 8 new positions a day; everything closed at 15:45 ET on Friday 18 December
+- paper account only: calls are refused unless the base URL is `paper-api.alpaca.markets`
 
 This is a learning exercise. Nothing here is investment advice.
