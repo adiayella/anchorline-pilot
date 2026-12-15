@@ -14,6 +14,7 @@ bot/pilot.py                     one program, three commands: tick, report, emai
 state.json                       the pilot's memory: open trades, closed trades, reasons,
                                  source scoreboard, emailed condition changes
 .github/workflows/tick.yml       every 20 minutes through the US session: read email, then tick
+.github/workflows/driver.yml     keeps the pilot ticking when GitHub's own scheduler does not
 .github/workflows/daily-report.yml  about 7:50 pm IST: read email, then send the evening report
 dashboard/                       the live dashboard, deployed on Vercel
 dashboard/api/data.js            server-side snapshot: Alpaca account, positions, orders, state
@@ -23,13 +24,24 @@ The trading loop runs on GitHub Actions rather than a server, so nothing has to 
 Each run commits `state.json` back to the repo, which means the whole pilot can be audited
 trade by trade from the commit history.
 
+## Why the pilot drives itself
+
+GitHub's scheduled triggers never fired once for this repository: three runs, all manual,
+with the workflow active and the cron valid. Rather than trust a scheduler that had not
+run, `driver.yml` does the scheduling itself. One manual dispatch starts a job that ticks
+every 20 minutes while the US market is open, sends the 7:50 pm IST report once, commits
+`state.json`, and then starts the next job; the chain stops on its own after 18 December.
+`tick.yml` keeps its cron and shares the same concurrency group, so if GitHub's scheduler
+ever starts working the two never run at the same time.
+
 ## What the system does on every tick
 
 1. Reads the evaluator inbox. Only mail from the evaluator address is treated as an
    instruction; anything else that arrives that week is ignored.
 2. Checks the clock. Outside market hours it only manages exits.
-3. Closes anything that has been held three trading days, hit the stop, or hit the target.
-   The close reason is written down.
+3. Closes anything held into the next trading day, anything that has hit the stop or the
+   target, and, in the last half hour of a session, anything opened that day while the
+   twenty-trade target is still out of reach. The close reason is written down.
 4. Fetches news for the universe from Alpaca's news feed, falling back to Google News RSS.
    Each article is scored by source weight, impact words, recency and breadth.
 5. Opens a position for the best few articles: at most 10% of equity per stock, always
@@ -81,8 +93,10 @@ email. A change it cannot parse is logged and reported rather than silently igno
 - one news event per position, recorded with its link
 - position cap 10% of equity
 - cash buffer 5% of equity, never zero
-- close within 3 trading days
-- at least 20 completed trades by the end of the pilot, so up to 6 new positions a day
+- closed within 3 trading days of opening: the pilot exits on the next trading day
+- at least 20 completed trades by the end of the pilot: up to 6 new positions a day, and
+  anything still open from that day is closed at the session's final tick while the count
+  is short of 20, so a session that is missed cannot leave the pilot short
 - paper account only: the base URL is hard-coded to `paper-api.alpaca.markets`
 
 This is a learning exercise. Nothing here is investment advice.
