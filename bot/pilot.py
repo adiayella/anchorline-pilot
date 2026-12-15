@@ -770,6 +770,10 @@ def apply_overrides() -> None:
 
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "tick"
+    if not KEY_ID or not SECRET:
+        # No keys yet: exit quietly instead of failing every scheduled run.
+        log(f"no Alpaca keys in the environment; skipping {cmd}")
+        return
     apply_overrides()
     if cmd == "tick":
         cmd_tick()
