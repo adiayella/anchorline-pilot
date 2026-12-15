@@ -1,0 +1,15 @@
+name: mailcheck
+
+# Temporary: prove the mailbox credentials stored as repo secrets work from a runner.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          python3 -c "import imaplib,smtplib,os,ssl;u=os.environ['SMTP_USER'];p=os.environ['SMTP_PASS'].replace(' ','');m=imaplib.IMAP4_SSL('imap.gmail.com',timeout=30);m.login(u,p);m.select('INBOX');print('IMAP_LOGIN_OK',m.state);m.logout();s=smtplib.SMTP('smtp.gmail.com',587,timeout=30);s.starttls(context=ssl.create_default_context());s.login(u,p);print('SMTP_LOGIN_OK');s.quit()"
