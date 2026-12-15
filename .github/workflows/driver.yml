@@ -1,0 +1,70 @@
+name: pilot-driver
+
+# GitHub's scheduler has never fired a run for this repository (three runs, all manual),
+# so the pilot does not wait for it. One dispatch starts a chain: each job ticks through
+# the session, sends that evening's report, then starts the next job, until the pilot
+# window closes on 18 December 2026.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: pilot
+  cancel-in-progress: false
+
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Tick every 20 minutes and send the evening report once
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          AGENT_EMAIL: ${{ secrets.AGENT_EMAIL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
+          COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
+        run: |
+          set -u
+          reported=0
+          for i in $(seq 1 17); do
+            market_open=$(PYTHONPATH=bot python -c "import pilot; print(1 if pilot.alpaca('/v2/clock').get('is_open') else 0)" 2>/dev/null || echo 0)
+            if [ "$market_open" = "1" ]; then
+              python bot/pilot.py emails || true
+              python bot/pilot.py tick || true
+            fi
+            ist=$(TZ=Asia/Kolkata date +%H%M)
+            dow=$(date -u +%u)
+            if [ "$reported" = "0" ] && [ "$dow" -le 5 ] && [ "$ist" -ge 1945 ] && [ "$ist" -le 2010 ]; then
+              python bot/pilot.py emails || true
+              python bot/pilot.py report || true
+              reported=1
+            fi
+            if ! git diff --quiet -- state.json; then
+              git add state.json
+              git commit -q -m "pilot state $(date -u +%FT%TZ)"
+              git pull --rebase --autostash -q || true
+              git push -q || true
+            fi
+            if [ "$i" -lt 17 ]; then sleep 1200; fi
+          done
+      - name: Start the next driver job
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%Y%m%d)" -le 20261218 ]; then
+            gh workflow run driver.yml --ref main || echo "next job not started"
+          fi
