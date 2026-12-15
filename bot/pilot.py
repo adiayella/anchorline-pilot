@@ -23,11 +23,16 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import llm
 from email.message import EmailMessage
 
 IST = timezone(timedelta(hours=5, minutes=30))
+# The exchange's own clock decides what counts as a session: a buy at 8:07 pm IST and a
+# sell at 12:05 am IST are the same US session, so the hold rule has to be measured in
+# New York dates, not Indian ones.
+US_EAST = ZoneInfo("America/New_York")
 
 ALPACA_BASE = os.environ.get("ALPACA_BASE", "https://paper-api.alpaca.markets")
 DATA_BASE = os.environ.get("ALPACA_DATA_BASE", "https://data.alpaca.markets")
@@ -81,16 +86,13 @@ def check_change(field: str, value):
 MAX_POSITION_PCT = float(os.environ.get("MAX_POSITION_PCT", "10"))
 CASH_BUFFER_PCT = float(os.environ.get("CASH_BUFFER_PCT", "5"))
 MAX_HOLD_TRADING_DAYS = int(os.environ.get("MAX_HOLD_TRADING_DAYS", "1"))
-MAX_NEW_TRADES_PER_DAY = int(os.environ.get("MAX_NEW_TRADES_PER_DAY", "6"))
+MAX_NEW_TRADES_PER_DAY = int(os.environ.get("MAX_NEW_TRADES_PER_DAY", "8"))
 STOP_LOSS_PCT = float(os.environ.get("STOP_LOSS_PCT", "5"))
 TAKE_PROFIT_PCT = float(os.environ.get("TAKE_PROFIT_PCT", "8"))
 MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.9"))
 
 # The pilot has to complete at least this many round trips before it ends on 18 Dec.
 TRADE_TARGET = int(os.environ.get("TRADE_TARGET", "20"))
-# In the last half hour of a session, anything opened today is closed if the target is
-# still out of reach, so a missed session cannot leave the count short.
-SESSION_FINAL_MINUTES = int(os.environ.get("SESSION_FINAL_MINUTES", "30"))
 
 SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
@@ -343,13 +345,30 @@ def trading_days_between(start: datetime, end: datetime) -> int:
     return n
 
 
-def minutes_to_close(clock: dict) -> float:
-    """Minutes until the session's close, or a large number if the clock has no close."""
+def us_session_date(ts: datetime) -> "date":
+    """The New York calendar date of a timestamp: which US session it belongs to."""
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=IST)
+    return ts.astimezone(US_EAST).date()
+
+
+def sessions_held(opened_at: str, now: datetime) -> int:
+    """Whole US trading sessions between the open and now. Zero means the same session.
+
+    Weekends do not count, and a position opened on Friday is one session old on Monday.
+    """
     try:
-        close_at = datetime.fromisoformat(str(clock["next_close"]).replace("Z", "+00:00"))
-        return (close_at - datetime.now(timezone.utc)).total_seconds() / 60.0
-    except Exception:  # noqa: BLE001
-        return 10_000.0
+        start = us_session_date(datetime.fromisoformat(opened_at))
+    except (TypeError, ValueError):
+        return 0
+    end = us_session_date(now)
+    held = 0
+    day = start
+    while day < end:
+        day += timedelta(days=1)
+        if day.weekday() < 5:
+            held += 1
+    return held
 
 
 def position_pnl_pct(pos: dict) -> float:
@@ -406,28 +425,29 @@ def place_buy(symbol: str, notional: float, client_order_id: str) -> bool:
 
 
 def reconcile(state: dict, positions: list[dict], clock: dict) -> None:
-    """Close positions that hit the 3-day rule, the stop, or the target."""
+    """Close positions that have held a full session, hit the stop, or hit the target.
+
+    A position is never closed in the session it was opened in. It has to survive at
+    least one full US session, so the buy and the sell always land in two different
+    sessions. The stop and the target still fire in any session; those are risk and
+    opportunity exits, not the holding rule.
+    """
+    now = now_ist()
     for pos in positions:
         sym = pos["symbol"]
         entry = state["trades"].get(sym)
-        held = trading_days_between(
-            datetime.fromisoformat(entry["opened_at"]), now_ist()
-        ) if entry else 0
+        held = sessions_held(entry["opened_at"], now) if entry else 0
         pnl = position_pnl_pct(pos)
         reason = None
-        if entry and held >= MAX_HOLD_TRADING_DAYS:
-            days = "day" if held == 1 else "days"
-            reason = f"held {held} trading {days} (exit rule: close within {MAX_HOLD_TRADING_DAYS})"
-        elif pnl <= -STOP_LOSS_PCT:
+        if pnl <= -STOP_LOSS_PCT:
             reason = f"stop loss at {pnl:.1f}%"
         elif pnl >= TAKE_PROFIT_PCT:
             reason = f"take profit at {pnl:.1f}%"
-        elif (entry
-              and entry["opened_at"][:10] == now_ist().date().isoformat()
-              and len(state["closed"]) < TRADE_TARGET
-              and 0 <= minutes_to_close(clock) <= SESSION_FINAL_MINUTES):
-            reason = (f"closed at the session's final tick with {len(state['closed'])} of "
-                      f"{TRADE_TARGET} completed trades, so the pilot's target stays in reach")
+        elif entry and held >= MAX_HOLD_TRADING_DAYS:
+            opened = datetime.fromisoformat(entry["opened_at"]).strftime("%d %b %H:%M IST")
+            reason = (f"closed in the next session: opened {opened}, "
+                      f"closed {now.strftime('%d %b %H:%M IST')} "
+                      f"({held} full session{'' if held == 1 else 's'} held)")
         if not reason:
             continue
         if DRY_RUN:
@@ -477,14 +497,17 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
     per_name = equity * MAX_POSITION_PCT / 100.0
     floor_cash = equity * CASH_BUFFER_PCT / 100.0
 
-    today = now_ist().date().isoformat()
-    entries_by_day = state.setdefault("entries_by_day", {})
-    if today not in entries_by_day:
-        # first tick of the day: count whatever was already opened before this run
-        entries_by_day[today] = sum(
-            1 for t in state["trades"].values() if t["opened_at"][:10] == today
-        )
-    slots = max(0, MAX_NEW_TRADES_PER_DAY - entries_by_day[today])
+    # Count entries per US session, from the record itself: what is still open plus what
+    # was already closed, so closing a batch never frees a fresh slot in the same session.
+    session = us_session_date(now_ist()).isoformat()
+    entries_this_session = sum(
+        1 for t in state["trades"].values()
+        if us_session_date(datetime.fromisoformat(t["opened_at"])).isoformat() == session
+    ) + sum(
+        1 for c in state["closed"]
+        if us_session_date(datetime.fromisoformat(c["opened_at"])).isoformat() == session
+    )
+    slots = max(0, MAX_NEW_TRADES_PER_DAY - entries_this_session)
     if slots == 0:
         log("daily entry limit reached")
         return
@@ -521,7 +544,6 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
             held.add(sym)
             cash -= notional
             slots -= 1
-            entries_by_day[today] = entries_by_day.get(today, 0) + 1
             continue
         if not place_buy(sym, notional, coid):
             continue
@@ -546,7 +568,6 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
             "client_order_id": coid,
         }
         state["used_articles"].append(art["id"])
-        entries_by_day[today] = entries_by_day.get(today, 0) + 1
         held.add(sym)
         cash -= notional
         slots -= 1

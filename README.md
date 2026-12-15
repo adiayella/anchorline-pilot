@@ -39,13 +39,13 @@ ever starts working the two never run at the same time.
 1. Reads the evaluator inbox. Only mail from the evaluator address is treated as an
    instruction; anything else that arrives that week is ignored.
 2. Checks the clock. Outside market hours it only manages exits.
-3. Closes anything held into the next trading day, anything that has hit the stop or the
-   target, and, in the last half hour of a session, anything opened that day while the
-   twenty-trade target is still out of reach. The close reason is written down.
+3. Closes anything that has held a full US session, plus anything that has hit the stop or
+   the target. A position is never closed in the session it was opened in, so every buy and
+   its sell land in two different sessions; the close reason records both timestamps.
 4. Fetches news for the universe from Alpaca's news feed, falling back to Google News RSS.
    Each article is scored by source weight, impact words, recency and breadth.
 5. Opens a position for the best few articles: at most 10% of equity per stock, always
-   leaving a cash buffer, never more than six new trades a day, long only.
+   leaving a cash buffer, never more than eight new trades in a session, long only.
 6. Writes the headline, source, link and a one-line rationale into `state.json` so the trade
    can be explained later, and shows it on the dashboard and in the evening email.
 
@@ -93,10 +93,10 @@ email. A change it cannot parse is logged and reported rather than silently igno
 - one news event per position, recorded with its link
 - position cap 10% of equity
 - cash buffer 5% of equity, never zero
-- closed within 3 trading days of opening: the pilot exits on the next trading day
-- at least 20 completed trades by the end of the pilot: up to 6 new positions a day, and
-  anything still open from that day is closed at the session's final tick while the count
-  is short of 20, so a session that is missed cannot leave the pilot short
+- closed within 3 trading days of opening: the pilot exits in the next session, measured
+  on New York dates so a buy at 8 pm IST and a sell at midnight IST are not two days
+- at least 20 completed trades by the end of the pilot: up to 8 new positions a session,
+  which keeps every entry under the 10% cap and leaves the cash floor intact
 - paper account only: the base URL is hard-coded to `paper-api.alpaca.markets`
 
 This is a learning exercise. Nothing here is investment advice.
