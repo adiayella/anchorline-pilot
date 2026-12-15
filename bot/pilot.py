@@ -23,6 +23,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+
+import llm
 from email.message import EmailMessage
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -458,6 +460,11 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
             continue
         if not place_buy(sym, notional, coid):
             continue
+        template_reason = (
+            f"{art['source']} reported \"{art['headline']}\" "
+            f"(score {score}, source weight {source_weight(state, art['source'])})."
+        )
+        written = llm.reason_for(art, sym) if llm.enabled() else None
         state["trades"][sym] = {
             "opened_at": now_ist().isoformat(),
             "notional": round(notional, 2),
@@ -466,10 +473,11 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
                 "id": art["id"], "headline": art["headline"], "source": art["source"],
                 "url": art["url"], "published": art["published"],
             },
-            "rationale": (
-                f"{art['source']} reported \"{art['headline']}\" "
-                f"(score {score}, source weight {source_weight(state, art['source'])})."
-            ),
+            "rationale": written["reason"] if written else template_reason,
+            "reason_source": "model" if written else "template",
+            "confidence": written["confidence"] if written else None,
+            "sector": written["sector"] if written else None,
+            "model": written["model"] if written else None,
             "client_order_id": coid,
         }
         state["used_articles"].append(art["id"])
@@ -533,6 +541,23 @@ def cmd_report() -> None:
     lines.append(f"Cash: ${float(account['cash']):,.2f}   Positions: {len(positions)}")
     lines.append(f"Running cost: ${COST_PER_DAY_USD:.2f}/day (hosting and data on free tiers)")
     lines.append("")
+
+    opened_count = sum(1 for t in state["trades"].values() if t["opened_at"][:10] == today)
+    closed_count = sum(1 for c in state["closed"] if c["closed_at"][:10] == today)
+    if llm.enabled():
+        paragraph = llm.draft_report({
+            "date": now_ist().strftime("%d %B %Y"),
+            "equity": f"${equity:,.2f}",
+            "start": f"${start_equity:,.2f}",
+            "change": f"{equity - start_equity:+,.2f}",
+            "opened": opened_count,
+            "closed": closed_count,
+            "open_count": len(positions),
+            "completed": len(state["closed"]),
+        })
+        if paragraph:
+            lines.append(paragraph)
+            lines.append("")
 
     todays = [(s, t) for s, t in state["trades"].items() if t["opened_at"][:10] == today]
     closed_today = [c for c in state["closed"] if c["closed_at"][:10] == today]
