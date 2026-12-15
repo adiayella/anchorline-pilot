@@ -88,6 +88,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-16T01:06:26.235877+05:30",
+      "biggest": "DIS",
+      "biggest_pct": 9.98,
+      "buffer": 5055.11,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 52637.33,
+      "cash_after_orders": 52637.33,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101102.25,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-16T01:06:27.303865+05:30",
+      "biggest": "DIS",
+      "biggest_pct": 9.98,
+      "buffer": 5054.97,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 52637.33,
+      "cash_after_orders": 52637.33,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101099.4,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -396,6 +432,13 @@
       "late": true,
       "late_min": 15.9,
       "source": "schedule"
+    },
+    {
+      "at": "2026-12-16T01:06:22.154041+05:30",
+      "gap_min": 20.1,
+      "late": true,
+      "late_min": 16.4,
+      "source": "schedule"
     }
   ],
   "entries_by_day": {
@@ -403,7 +446,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T00:46:16.407904+05:30",
+  "last_tick": "2026-12-16T01:06:27.303949+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -424,58 +467,65 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-16T00:46:16.407908+05:30",
-    "buying_power": 153627.62,
-    "cash": 56667.92,
-    "equity": 100990.3,
+    "as_of": "2026-12-16T01:06:27.303954+05:30",
+    "buying_power": 153736.73,
+    "cash": 52637.33,
+    "equity": 101099.4,
     "last_equity": 100000.0,
     "open_orders": [
       {
-        "id": "1073a017-4ef9-4cec-a736-25e5f90da0b8",
-        "limit_price": null,
+        "id": "c2f109f9-bcae-405c-91a4-980cf05ed2c2",
+        "limit_price": "1451.31",
         "order_class": "bracket",
         "qty": "3",
-        "side": "buy",
+        "side": "sell",
         "stop_price": null,
         "symbol": "LLY",
-        "type": "market"
+        "type": "limit"
       }
     ],
     "positions": [
       {
-        "market_value": 9595.730222,
+        "market_value": 9615.83484,
         "qty": "29.137127567",
         "symbol": "AAPL",
-        "unrealized_pl": 29.153503,
-        "unrealized_plpc": 0.00305
+        "unrealized_pl": 49.258121,
+        "unrealized_plpc": 0.00515
       },
       {
-        "market_value": 5454.940264,
+        "market_value": 5468.797991,
         "qty": "15.39747446",
         "symbol": "AVGO",
-        "unrealized_pl": 29.050261,
-        "unrealized_plpc": 0.00535
+        "unrealized_pl": 42.907988,
+        "unrealized_plpc": 0.00791
       },
       {
-        "market_value": 9594.556363,
+        "market_value": 9607.194555,
         "qty": "9.431485971",
         "symbol": "COST",
-        "unrealized_pl": 28.105828,
-        "unrealized_plpc": 0.00294
+        "unrealized_pl": 40.74402,
+        "unrealized_plpc": 0.00426
       },
       {
-        "market_value": 10085.161032,
+        "market_value": 10087.470258,
         "qty": "76.974210285",
         "symbol": "DIS",
-        "unrealized_pl": -3.078968,
-        "unrealized_plpc": -0.00031
+        "unrealized_pl": -0.769742,
+        "unrealized_plpc": -8e-05
       },
       {
-        "market_value": 9592.575133,
+        "market_value": 4041.09,
+        "qty": "3",
+        "symbol": "LLY",
+        "unrealized_pl": 10.5,
+        "unrealized_plpc": 0.00261
+      },
+      {
+        "market_value": 9640.915562,
         "qty": "22.641887182",
         "symbol": "MSFT",
-        "unrealized_pl": 32.03827,
-        "unrealized_plpc": 0.00335
+        "unrealized_pl": 80.378699,
+        "unrealized_plpc": 0.00841
       }
     ]
   },
@@ -602,11 +652,11 @@
       "client_order_id": "art-144550110",
       "confidence": null,
       "entry_price": 328.329438,
-      "last_pnl_pct": 0.29,
+      "last_pnl_pct": 0.52,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:40.477507+05:30",
-      "qty": "30.725968567",
+      "qty": "29.137127567",
       "rationale": "fiscal.ai reported \"Apple Begins Shipping Mac Mini Assembled in Houston\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
       "score": 1.43,
@@ -623,7 +673,7 @@
       "client_order_id": "art-144434280",
       "confidence": null,
       "entry_price": 352.38831,
-      "last_pnl_pct": 0.55,
+      "last_pnl_pct": 0.8,
       "model": null,
       "notional": 5425.9,
       "opened_at": "2026-12-16T00:05:41.109998+05:30",
@@ -644,11 +694,11 @@
       "client_order_id": "art-144551452",
       "confidence": null,
       "entry_price": 1014.31,
-      "last_pnl_pct": 0.29,
+      "last_pnl_pct": 0.43,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.168761+05:30",
-      "qty": "9.945913971",
+      "qty": "9.431485971",
       "rationale": "fiscal.ai reported \"Daiwa Securities Raises Costco Wholesale Price Target\" (score 1.86, source weight 1.148).",
       "reason_source": "template",
       "score": 1.86,
@@ -665,7 +715,7 @@
       "client_order_id": "art-144552825",
       "confidence": null,
       "entry_price": 131.06,
-      "last_pnl_pct": -0.04,
+      "last_pnl_pct": 0.0,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:38.546671+05:30",
@@ -690,11 +740,12 @@
       "client_order_id": "art-144817589-62174",
       "confidence": null,
       "entry_price": 1343.805,
+      "last_pnl_pct": 0.26,
       "model": null,
       "notional": 4031.41,
       "opened_at": "2026-12-16T00:46:15.004435+05:30",
       "order_id": "1073a017-4ef9-4cec-a736-25e5f90da0b8",
-      "qty": 3,
+      "qty": "3",
       "rationale": "benzinga analyst reported \"Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596\" (score 1.674, source weight 1.05).",
       "reason_source": "template",
       "score": 1.674,
@@ -713,18 +764,18 @@
       "client_order_id": "art-144550114",
       "confidence": null,
       "entry_price": 422.25,
-      "last_pnl_pct": 0.35,
+      "last_pnl_pct": 0.84,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.825252+05:30",
-      "qty": "23.891628182",
+      "qty": "22.641887182",
       "rationale": "fiscal.ai reported \"Microsoft Recognizes KPI Partners as Fabric Featured Partner\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
       "score": 1.43,
       "sector": null
     }
   },
-  "updated_at": "2026-12-16T00:46:16.409948+05:30",
+  "updated_at": "2026-12-16T01:06:27.306271+05:30",
   "used_articles": [
     "144435493",
     "144345167",
