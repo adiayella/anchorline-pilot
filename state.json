@@ -1,4 +1,95 @@
 {
+  "actions": [
+    {
+      "at": "2026-12-16T00:46:00.032944+05:30",
+      "detail": "10.02% of equity is over the 10% cap; sold 1.588841 to bring it to 9.5%",
+      "kind": "trim",
+      "order_id": "5c4977ed-c964-4af8-a5ff-568dabd237e8",
+      "symbol": "AAPL"
+    },
+    {
+      "at": "2026-12-16T00:46:00.185910+05:30",
+      "detail": "10.02% of equity is over the 10% cap; sold 0.514428 to bring it to 9.5%",
+      "kind": "trim",
+      "order_id": "ec73ba54-eb8f-4045-b230-ec3c5b2a4a38",
+      "symbol": "COST"
+    },
+    {
+      "at": "2026-12-16T00:46:00.476610+05:30",
+      "detail": "10.02% of equity is over the 10% cap; sold 1.249741 to bring it to 9.5%",
+      "kind": "trim",
+      "order_id": "aa4f1015-1659-4ea6-b5d0-a5c1392a5982",
+      "symbol": "MSFT"
+    },
+    {
+      "at": "2026-12-16T00:46:15.004480+05:30",
+      "detail": "3 shares ~$4,031 (4.0% of equity) on [benzinga analyst] Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596; cash left $52,107.08",
+      "kind": "open",
+      "order_id": "1073a017-4ef9-4cec-a736-25e5f90da0b8",
+      "symbol": "LLY"
+    }
+  ],
+  "checks": [
+    {
+      "at": "2026-12-16T00:46:00.476672+05:30",
+      "biggest": "MSFT",
+      "biggest_pct": 10.02,
+      "buffer": 5049.62,
+      "cap_ok": false,
+      "cap_pct": 10.0,
+      "cash": 55092.14,
+      "cash_after_orders": 55092.14,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 100992.35,
+      "open_buy_orders": 0,
+      "over_cap": {
+        "AAPL": 10.02,
+        "COST": 10.02,
+        "MSFT": 10.02
+      },
+      "phase": "start",
+      "result": "action",
+      "trims": [
+        {
+          "order_id": "5c4977ed-c964-4af8-a5ff-568dabd237e8",
+          "pct": 10.02,
+          "qty": 1.588841,
+          "symbol": "AAPL"
+        },
+        {
+          "order_id": "ec73ba54-eb8f-4045-b230-ec3c5b2a4a38",
+          "pct": 10.02,
+          "qty": 0.514428,
+          "symbol": "COST"
+        },
+        {
+          "order_id": "aa4f1015-1659-4ea6-b5d0-a5c1392a5982",
+          "pct": 10.02,
+          "qty": 1.249741,
+          "symbol": "MSFT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T00:46:16.407812+05:30",
+      "biggest": "DIS",
+      "biggest_pct": 9.99,
+      "buffer": 5049.52,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 56667.92,
+      "cash_after_orders": 52636.5,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 100990.3,
+      "open_buy_orders": 4031.41,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
+    }
+  ],
   "closed": [
     {
       "article": {
@@ -97,6 +188,51 @@
       "symbol": "TSLA"
     }
   ],
+  "condition_ranges": {
+    "cash_buffer_pct": [
+      0.0,
+      50.0
+    ],
+    "max_hold_days": [
+      1,
+      5
+    ],
+    "max_position_pct": [
+      1.0,
+      20.0
+    ],
+    "max_trades_per_day": [
+      0,
+      20
+    ],
+    "position_size_pct": [
+      0.5,
+      20.0
+    ],
+    "stop_loss_pct": [
+      0.5,
+      20.0
+    ],
+    "take_profit_pct": [
+      1.0,
+      50.0
+    ],
+    "target_hold_days": [
+      1,
+      5
+    ]
+  },
+  "conditions": {},
+  "conditions_in_force": {
+    "cash_buffer_pct": 5.0,
+    "max_hold_days": 3,
+    "max_position_pct": 10.0,
+    "max_trades_per_day": 12,
+    "position_size_pct": 5.0,
+    "stop_loss_pct": 5.0,
+    "take_profit_pct": 8.0,
+    "target_hold_days": 1
+  },
   "config_log": [
     {
       "applied": [],
@@ -253,65 +389,204 @@
     }
   ],
   "created_at": "2026-12-14T00:00:00+05:30",
+  "cycles": [
+    {
+      "at": "2026-12-16T00:45:53.451516+05:30",
+      "gap_min": 20.1,
+      "late": true,
+      "late_min": 15.9,
+      "source": "schedule"
+    }
+  ],
   "entries_by_day": {
     "2026-12-15": 6,
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T00:25:46.236969+05:30",
+  "last_tick": "2026-12-16T00:46:16.407904+05:30",
+  "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
   ],
+  "pending_replies": [],
+  "processed_emails": [],
+  "reports": {
+    "2026-12-15": {
+      "late": true,
+      "path": "reports/2026-12-15.txt",
+      "sent_at": null,
+      "written_at": "2026-12-16T00:46:16.409902+05:30"
+    }
+  },
+  "safety_rules": [
+    "paper account only (paper-api.alpaca.markets)",
+    "cash never negative: buys are sized from cash minus open buy orders, never buying power",
+    "long only: no short selling, no margin"
+  ],
   "snapshot": {
-    "as_of": "2026-12-16T00:25:46.236976+05:30",
-    "buying_power": 155958.67,
-    "cash": 55092.14,
-    "equity": 100866.53,
+    "as_of": "2026-12-16T00:46:16.407908+05:30",
+    "buying_power": 153627.62,
+    "cash": 56667.92,
+    "equity": 100990.3,
     "last_equity": 100000.0,
+    "open_orders": [
+      {
+        "id": "1073a017-4ef9-4cec-a736-25e5f90da0b8",
+        "limit_price": null,
+        "order_class": "bracket",
+        "qty": "3",
+        "side": "buy",
+        "stop_price": null,
+        "symbol": "LLY",
+        "type": "market"
+      }
+    ],
     "positions": [
       {
-        "market_value": 10093.173415,
-        "qty": "30.725968567",
+        "market_value": 9595.730222,
+        "qty": "29.137127567",
         "symbol": "AAPL",
-        "unrealized_pl": 4.933423,
-        "unrealized_plpc": 0.00049
+        "unrealized_pl": 29.153503,
+        "unrealized_plpc": 0.00305
       },
       {
-        "market_value": 5429.919368,
+        "market_value": 5454.940264,
         "qty": "15.39747446",
         "symbol": "AVGO",
-        "unrealized_pl": 4.029365,
-        "unrealized_plpc": 0.00074
+        "unrealized_pl": 29.050261,
+        "unrealized_plpc": 0.00535
       },
       {
-        "market_value": 10104.054003,
-        "qty": "9.945913971",
+        "market_value": 9594.556363,
+        "qty": "9.431485971",
         "symbol": "COST",
-        "unrealized_pl": 15.814003,
-        "unrealized_plpc": 0.00157
+        "unrealized_pl": 28.105828,
+        "unrealized_plpc": 0.00294
       },
       {
-        "market_value": 10071.305674,
+        "market_value": 10085.161032,
         "qty": "76.974210285",
         "symbol": "DIS",
-        "unrealized_pl": -16.934326,
-        "unrealized_plpc": -0.00168
+        "unrealized_pl": -3.078968,
+        "unrealized_plpc": -0.00031
       },
       {
-        "market_value": 10075.637166,
-        "qty": "23.891628182",
+        "market_value": 9592.575133,
+        "qty": "22.641887182",
         "symbol": "MSFT",
-        "unrealized_pl": -12.602834,
-        "unrealized_plpc": -0.00125
+        "unrealized_pl": 32.03827,
+        "unrealized_plpc": 0.00335
       }
     ]
   },
   "sources": {
+    "benzinga analyst": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 1.05,
+      "prior_reason": "Analyst rating and price-target changes via Alpaca's Benzinga feed: specific, dated, and known to move a stock on the day.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 1.05,
+      "wins": 0
+    },
+    "benzinga other": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 0.85,
+      "prior_reason": "General Benzinga coverage, recaps and movers lists: often repeats news already in the price.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 0.85,
+      "wins": 0
+    },
+    "business wire": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 1.0,
+      "prior_reason": "Company-written press release on a paid wire: first to print, but written to flatter. Neutral until it has a record.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 1.0,
+      "wins": 0
+    },
     "fiscal.ai": {
       "avg_return_pct": 1.48,
       "closed": 6,
+      "prior": 0.9,
+      "prior_reason": "Unrated source: starts slightly below neutral until it has a record.",
       "total_return_pct": 8.88,
+      "weight": 0.96,
       "wins": 3
+    },
+    "globenewswire": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 0.95,
+      "prior_reason": "Company-written press release; carries more small and routine issuers than the other wires, so slightly below neutral.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 0.95,
+      "wins": 0
+    },
+    "google news": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 0.7,
+      "prior_reason": "RSS fallback: an aggregator of mixed quality, used only if Alpaca fails.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 0.7,
+      "wins": 0
+    },
+    "pr newswire": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 1.0,
+      "prior_reason": "Company-written press release on a paid wire, same as Business Wire.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 1.0,
+      "wins": 0
+    },
+    "reuters": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 1.1,
+      "prior_reason": "Wire service with its own reporting and corrections policy.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 1.1,
+      "wins": 0
+    },
+    "sec 8-k": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 1.2,
+      "prior_reason": "The company's own legal filing: primary, dated to the minute, no spin. Many filings are routine, so it starts high but not at the top.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 1.2,
+      "wins": 0
+    },
+    "yahoo finance": {
+      "avg_excess_pct": 0.0,
+      "avg_return_pct": 0.0,
+      "closed": 0,
+      "prior": 0.8,
+      "prior_reason": "RSS fallback that mostly syndicates other outlets.",
+      "total_excess_pct": 0.0,
+      "total_return_pct": 0.0,
+      "weight": 0.8,
+      "wins": 0
     }
   },
   "starting_equity": 100000.0,
@@ -326,9 +601,12 @@
       },
       "client_order_id": "art-144550110",
       "confidence": null,
+      "entry_price": 328.329438,
+      "last_pnl_pct": 0.29,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:40.477507+05:30",
+      "qty": "30.725968567",
       "rationale": "fiscal.ai reported \"Apple Begins Shipping Mac Mini Assembled in Houston\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
       "score": 1.43,
@@ -344,9 +622,12 @@
       },
       "client_order_id": "art-144434280",
       "confidence": null,
+      "entry_price": 352.38831,
+      "last_pnl_pct": 0.55,
       "model": null,
       "notional": 5425.9,
       "opened_at": "2026-12-16T00:05:41.109998+05:30",
+      "qty": "15.39747446",
       "rationale": "fiscal.ai reported \"New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released\" (score 1.279, source weight 1.148).",
       "reason_source": "template",
       "score": 1.279,
@@ -362,9 +643,12 @@
       },
       "client_order_id": "art-144551452",
       "confidence": null,
+      "entry_price": 1014.31,
+      "last_pnl_pct": 0.29,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.168761+05:30",
+      "qty": "9.945913971",
       "rationale": "fiscal.ai reported \"Daiwa Securities Raises Costco Wholesale Price Target\" (score 1.86, source weight 1.148).",
       "reason_source": "template",
       "score": 1.86,
@@ -380,13 +664,43 @@
       },
       "client_order_id": "art-144552825",
       "confidence": null,
+      "entry_price": 131.06,
+      "last_pnl_pct": -0.04,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:38.546671+05:30",
+      "qty": "76.974210285",
       "rationale": "fiscal.ai reported \"BofA Securities Raises Price Target on The Walt Disney Company\" (score 1.862, source weight 1.148).",
       "reason_source": "template",
       "score": 1.862,
       "sector": null
+    },
+    "LLY": {
+      "article": {
+        "headline": "Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596",
+        "id": "144817589",
+        "published": "2026-12-15T19:02:15Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-eli-lilly-to-1-795-from-1-596-ce7850dfd881f62d"
+      },
+      "bracket": {
+        "stop": 1276.61,
+        "target": 1451.31
+      },
+      "client_order_id": "art-144817589-62174",
+      "confidence": null,
+      "entry_price": 1343.805,
+      "model": null,
+      "notional": 4031.41,
+      "opened_at": "2026-12-16T00:46:15.004435+05:30",
+      "order_id": "1073a017-4ef9-4cec-a736-25e5f90da0b8",
+      "qty": 3,
+      "rationale": "benzinga analyst reported \"Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596\" (score 1.674, source weight 1.05).",
+      "reason_source": "template",
+      "score": 1.674,
+      "sector": null,
+      "source_class": "benzinga analyst",
+      "spy_entry": 692.59
     },
     "MSFT": {
       "article": {
@@ -398,16 +712,19 @@
       },
       "client_order_id": "art-144550114",
       "confidence": null,
+      "entry_price": 422.25,
+      "last_pnl_pct": 0.35,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.825252+05:30",
+      "qty": "23.891628182",
       "rationale": "fiscal.ai reported \"Microsoft Recognizes KPI Partners as Fabric Featured Partner\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
       "score": 1.43,
       "sector": null
     }
   },
-  "updated_at": "2026-12-16T00:25:46.236992+05:30",
+  "updated_at": "2026-12-16T00:46:16.409948+05:30",
   "used_articles": [
     "144435493",
     "144345167",
@@ -419,6 +736,7 @@
     "144551452",
     "144550114",
     "144550110",
-    "144434280"
+    "144434280",
+    "144817589"
   ]
 }
