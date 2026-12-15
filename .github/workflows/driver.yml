@@ -38,6 +38,8 @@ jobs:
           COST_PER_DAY_USD: ${{ vars.COST_PER_DAY_USD }}
         run: |
           set -u
+          git config user.name "adiayella"
+          git config user.email "149750748+adiayella@users.noreply.github.com"
           reported=0
           for i in $(seq 1 17); do
             market_open=$(PYTHONPATH=bot python -c "import pilot; print(1 if pilot.alpaca('/v2/clock').get('is_open') else 0)" 2>/dev/null || echo 0)
@@ -54,7 +56,7 @@ jobs:
             fi
             if ! git diff --quiet -- state.json; then
               git add state.json
-              git commit -q -m "pilot state $(date -u +%FT%TZ)"
+              git commit -q -m "pilot state $(date -u +%FT%TZ)" || true
               git pull --rebase --autostash -q || true
               git push -q || true
             fi
