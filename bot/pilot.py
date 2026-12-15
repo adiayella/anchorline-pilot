@@ -1437,13 +1437,23 @@ def try_send_report(state: dict, d: date) -> None:
     state["reports"][d.isoformat()] = rec
 
 
+# Catch-up sends for a report that missed its slot are held until the owner approves sending
+# to the evaluator. The report is still written and kept; only the email waits.
+CATCH_UP_SENDS = os.environ.get("CATCH_UP_REPORT_SENDS", "0") == "1"
+
+
 def catch_up_reports(state: dict, account: dict, positions: list[dict]) -> None:
     """Any report that is due: write it if it was never written, send it if it was never sent."""
+    today = now_ist().date()
     for d in report_dates_due(now_ist()):
         rec = state["reports"].get(d.isoformat())
         if not rec or not os.path.exists(report_path(d)):
             write_report(state, account, positions, d, late=True)
         if not state["reports"][d.isoformat()].get("sent_at"):
+            if d < today and not CATCH_UP_SENDS:
+                log(f"report for {d.isoformat()} is written but not sent: catch-up sends are "
+                    f"held until the evaluator send is approved")
+                continue
             try_send_report(state, d)
 
 

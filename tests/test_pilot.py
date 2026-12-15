@@ -506,14 +506,20 @@ class Reports(Base):
         self.assertTrue(s["reports"]["2026-12-15"]["late"])
         with open(path) as f:
             self.assertIn("CHECKS", f.read())
-        # next cycle, mail works: both go out, marked late
+        # next cycle, mail works: today's report goes out, but a catch-up for an earlier
+        # day is held until sending to the evaluator has been approved
         self.smtp_ok = True
         self.at(2026, 12, 16, 21, 0, tz=IST)
         pilot.cmd_tick()
         subjects = [m["subject"] for m in self.sent]
         self.assertTrue(any("[LATE]" in x and "16 Dec" in x for x in subjects))
-        self.assertTrue(any("[LATE]" in x and "15 Dec" in x for x in subjects))
-        self.assertTrue(self.state()["reports"]["2026-12-15"]["sent_at"])
+        self.assertFalse(any("[LATE]" in x and "15 Dec" in x for x in subjects))
+        self.assertIsNone(self.state()["reports"]["2026-12-15"]["sent_at"])
+        # and it stays held on every later cycle until the flag is turned on
+        self.at(2026, 12, 16, 21, 20, tz=IST)
+        pilot.cmd_tick()
+        self.assertFalse(any("[LATE]" in x and "15 Dec" in x for x in self.sent))
+        self.assertIsNone(self.state()["reports"]["2026-12-15"]["sent_at"])
 
 
 class Projection(Base):
