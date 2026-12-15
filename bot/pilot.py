@@ -496,6 +496,27 @@ def open_entries(state: dict, account: dict, positions: list[dict], clock: dict)
         time.sleep(0.5)
 
 
+def build_snapshot(account: dict, positions: list[dict]) -> dict:
+    """The account as the dashboard needs it, so the dashboard never needs the keys."""
+    return {
+        "as_of": now_ist().isoformat(),
+        "equity": float(account.get("equity", 0)),
+        "cash": float(account.get("cash", 0)),
+        "last_equity": float(account.get("last_equity", 0) or 0),
+        "buying_power": float(account.get("buying_power", 0) or 0),
+        "positions": [
+            {
+                "symbol": p.get("symbol"),
+                "qty": p.get("qty"),
+                "market_value": float(p.get("market_value", 0) or 0),
+                "unrealized_pl": float(p.get("unrealized_pl", 0) or 0),
+                "unrealized_plpc": float(p.get("unrealized_plpc", 0) or 0),
+            }
+            for p in positions
+        ],
+    }
+
+
 def cmd_tick() -> None:
     state = load_state()
     clock = alpaca("/v2/clock")
@@ -513,6 +534,7 @@ def cmd_tick() -> None:
     else:
         log("market closed; exits checked only")
     state["last_tick"] = now_ist().isoformat()
+    state["snapshot"] = build_snapshot(account, positions)
     save_state(state)
 
 
