@@ -195,6 +195,31 @@ def log(msg: str) -> None:
 
 # ---------------------------------------------------------------- news
 
+SECTION_TAILS = {
+    "pharmaceutical", "health", "industry", "newsroom", "news", "press-releases",
+    "markets", "business", "technology", "latest", "topics", "category", "companies",
+}
+
+
+def is_article_url(url: str) -> bool:
+    """True only for a link that points at one story, not at a publisher's section index.
+
+    The news feed sometimes hands back a channel page instead of the story itself
+    (Business Wire's Pharmaceutical News index, for example). A trade recorded against
+    that link cannot be checked later, so those items are dropped.
+    """
+    try:
+        p = urllib.parse.urlparse(url)
+    except ValueError:
+        return False
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return False
+    path = p.path.rstrip("/")
+    if len(path) < 12:
+        return False
+    return path.rsplit("/", 1)[-1].lower() not in SECTION_TAILS
+
+
 def fetch_alpaca_news(symbols: list[str], hours: int = 18) -> list[dict]:
     start = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     qs = urllib.parse.urlencode({
@@ -212,12 +237,16 @@ def fetch_alpaca_news(symbols: list[str], hours: int = 18) -> list[dict]:
         items = []
     parsed = []
     for n in items:
+        url = n.get("url", "")
+        if not is_article_url(url):
+            log(f"dropped a story whose link is a section index: {url[:90]}")
+            continue
         parsed.append({
             "id": str(n.get("id")),
             "headline": n.get("headline", ""),
             "summary": (n.get("summary") or "")[:600],
             "source": (n.get("source") or "unknown").lower(),
-            "url": n.get("url", ""),
+            "url": url,
             "published": n.get("created_at") or n.get("updated_at"),
             "symbols": [s for s in (n.get("symbols") or []) if s in UNIVERSE],
         })
