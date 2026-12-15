@@ -124,6 +124,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-16T01:26:53.623136+05:30",
+      "biggest": "DIS",
+      "biggest_pct": 9.99,
+      "buffer": 5053.38,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 52637.33,
+      "cash_after_orders": 52637.33,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101067.68,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-16T01:26:54.695559+05:30",
+      "biggest": "DIS",
+      "biggest_pct": 9.99,
+      "buffer": 5053.38,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 52637.33,
+      "cash_after_orders": 52637.33,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101067.68,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -439,6 +475,13 @@
       "late": true,
       "late_min": 16.4,
       "source": "schedule"
+    },
+    {
+      "at": "2026-12-16T01:26:42.056726+05:30",
+      "gap_min": 20.2,
+      "late": true,
+      "late_min": 16.7,
+      "source": "schedule"
     }
   ],
   "entries_by_day": {
@@ -446,7 +489,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T01:06:27.303949+05:30",
+  "last_tick": "2026-12-16T01:26:54.695642+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -467,10 +510,10 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-16T01:06:27.303954+05:30",
-    "buying_power": 153736.73,
+    "as_of": "2026-12-16T01:26:54.695647+05:30",
+    "buying_power": 153705.01,
     "cash": 52637.33,
-    "equity": 101099.4,
+    "equity": 101067.68,
     "last_equity": 100000.0,
     "open_orders": [
       {
@@ -486,46 +529,46 @@
     ],
     "positions": [
       {
-        "market_value": 9615.83484,
+        "market_value": 9604.908417,
         "qty": "29.137127567",
         "symbol": "AAPL",
-        "unrealized_pl": 49.258121,
-        "unrealized_plpc": 0.00515
+        "unrealized_pl": 38.331698,
+        "unrealized_plpc": 0.00401
       },
       {
-        "market_value": 5468.797991,
+        "market_value": 5469.182928,
         "qty": "15.39747446",
         "symbol": "AVGO",
-        "unrealized_pl": 42.907988,
-        "unrealized_plpc": 0.00791
+        "unrealized_pl": 43.292925,
+        "unrealized_plpc": 0.00798
       },
       {
-        "market_value": 9607.194555,
+        "market_value": 9599.319264,
         "qty": "9.431485971",
         "symbol": "COST",
-        "unrealized_pl": 40.74402,
-        "unrealized_plpc": 0.00426
+        "unrealized_pl": 32.868729,
+        "unrealized_plpc": 0.00344
       },
       {
-        "market_value": 10087.470258,
+        "market_value": 10094.397937,
         "qty": "76.974210285",
         "symbol": "DIS",
-        "unrealized_pl": -0.769742,
-        "unrealized_plpc": -8e-05
+        "unrealized_pl": 6.157937,
+        "unrealized_plpc": 0.00061
       },
       {
-        "market_value": 4041.09,
+        "market_value": 4035.66,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": 10.5,
-        "unrealized_plpc": 0.00261
+        "unrealized_pl": 5.07,
+        "unrealized_plpc": 0.00126
       },
       {
-        "market_value": 9640.915562,
+        "market_value": 9626.877592,
         "qty": "22.641887182",
         "symbol": "MSFT",
-        "unrealized_pl": 80.378699,
-        "unrealized_plpc": 0.00841
+        "unrealized_pl": 66.340729,
+        "unrealized_plpc": 0.00694
       }
     ]
   },
@@ -652,7 +695,7 @@
       "client_order_id": "art-144550110",
       "confidence": null,
       "entry_price": 328.329438,
-      "last_pnl_pct": 0.52,
+      "last_pnl_pct": 0.4,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:40.477507+05:30",
@@ -694,7 +737,7 @@
       "client_order_id": "art-144551452",
       "confidence": null,
       "entry_price": 1014.31,
-      "last_pnl_pct": 0.43,
+      "last_pnl_pct": 0.34,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.168761+05:30",
@@ -715,7 +758,7 @@
       "client_order_id": "art-144552825",
       "confidence": null,
       "entry_price": 131.06,
-      "last_pnl_pct": 0.0,
+      "last_pnl_pct": 0.06,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:38.546671+05:30",
@@ -740,7 +783,7 @@
       "client_order_id": "art-144817589-62174",
       "confidence": null,
       "entry_price": 1343.805,
-      "last_pnl_pct": 0.26,
+      "last_pnl_pct": 0.13,
       "model": null,
       "notional": 4031.41,
       "opened_at": "2026-12-16T00:46:15.004435+05:30",
@@ -764,7 +807,7 @@
       "client_order_id": "art-144550114",
       "confidence": null,
       "entry_price": 422.25,
-      "last_pnl_pct": 0.84,
+      "last_pnl_pct": 0.69,
       "model": null,
       "notional": 10088.25,
       "opened_at": "2026-12-16T00:05:39.825252+05:30",
@@ -775,7 +818,7 @@
       "sector": null
     }
   },
-  "updated_at": "2026-12-16T01:06:27.306271+05:30",
+  "updated_at": "2026-12-16T01:26:54.697316+05:30",
   "used_articles": [
     "144435493",
     "144345167",
