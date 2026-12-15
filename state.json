@@ -177,51 +177,51 @@
     "2026-12-15": 6
   },
   "halt": false,
-  "last_tick": "2026-12-15T23:25:28.951521+05:30",
+  "last_tick": "2026-12-15T23:45:32.896090+05:30",
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
   ],
   "snapshot": {
-    "as_of": "2026-12-15T23:25:28.951528+05:30",
-    "buying_power": 151939.15,
+    "as_of": "2026-12-15T23:45:32.896098+05:30",
+    "buying_power": 151940.82,
     "cash": 50823.05,
-    "equity": 101116.1,
+    "equity": 101117.77,
     "last_equity": 100000.0,
     "positions": [
       {
-        "market_value": 9877.311394,
+        "market_value": 9833.176398,
         "qty": "44.130582524",
         "symbol": "MRNA",
-        "unrealized_pl": -122.678606,
-        "unrealized_plpc": -0.01227
+        "unrealized_pl": -166.813602,
+        "unrealized_plpc": -0.01668
       },
       {
-        "market_value": 10440.235212,
+        "market_value": 10434.115074,
         "qty": "23.52994188",
         "symbol": "PANW",
-        "unrealized_pl": 440.245212,
-        "unrealized_plpc": 0.04402
+        "unrealized_pl": 434.125074,
+        "unrealized_plpc": 0.04341
       },
       {
-        "market_value": 9957.191383,
+        "market_value": 9986.964334,
         "qty": "372.161890584",
         "symbol": "PFE",
-        "unrealized_pl": -42.798617,
-        "unrealized_plpc": -0.00428
+        "unrealized_pl": -13.025666,
+        "unrealized_plpc": -0.0013
       },
       {
-        "market_value": 10243.339437,
+        "market_value": 10256.345775,
         "qty": "56.549295774",
         "symbol": "PLTR",
-        "unrealized_pl": 243.349433,
-        "unrealized_plpc": 0.02433
+        "unrealized_pl": 256.355771,
+        "unrealized_plpc": 0.02564
       },
       {
-        "market_value": 9770.536173,
+        "market_value": 9784.118894,
         "qty": "26.508043604",
         "symbol": "TSLA",
-        "unrealized_pl": -229.453837,
-        "unrealized_plpc": -0.02295
+        "unrealized_pl": -215.871116,
+        "unrealized_plpc": -0.02159
       }
     ]
   },
@@ -326,7 +326,7 @@
       "sector": null
     }
   },
-  "updated_at": "2026-12-15T23:25:28.951562+05:30",
+  "updated_at": "2026-12-15T23:45:32.896114+05:30",
   "used_articles": [
     "144435493",
     "144345167",
