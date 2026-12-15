@@ -68,6 +68,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(date -u +%Y%m%d)" -le 20261218 ]; then
-            gh workflow run driver.yml --ref main || echo "next job not started"
+          if [ "$(date -u +%Y%m%d)" -gt 20261218 ]; then
+            echo "pilot window closed"
+            exit 0
           fi
+          # Only one chain: if another driver job is already queued or running, stop here
+          # rather than starting a second one that would double the tick rate.
+          others=$(gh run list --workflow driver.yml --limit 20 --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId' | grep -v "^${GITHUB_RUN_ID}$" | wc -l)
+          if [ "$others" -gt 0 ]; then
+            echo "another driver job is already active; not starting a second chain"
+            exit 0
+          fi
+          gh workflow run driver.yml --ref main || echo "next job not started"
