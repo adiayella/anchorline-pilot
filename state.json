@@ -160,58 +160,58 @@
     "2026-12-15": 6
   },
   "halt": false,
-  "last_tick": "2026-12-15T22:25:08.778919+05:30",
+  "last_tick": "2026-12-15T22:45:13.972698+05:30",
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
   ],
   "snapshot": {
-    "as_of": "2026-12-15T22:25:08.778927+05:30",
-    "buying_power": 140979.37,
+    "as_of": "2026-12-15T22:45:13.972705+05:30",
+    "buying_power": 140950.06,
     "cash": 40000.06,
-    "equity": 100979.31,
+    "equity": 100950.0,
     "last_equity": 100000.0,
     "positions": [
       {
-        "market_value": 9754.844614,
+        "market_value": 9763.670731,
         "qty": "44.130582524",
         "symbol": "MRNA",
-        "unrealized_pl": -245.145386,
-        "unrealized_plpc": -0.02451
+        "unrealized_pl": -236.319269,
+        "unrealized_plpc": -0.02363
       },
       {
-        "market_value": 10760.913938,
+        "market_value": 10760.220317,
         "qty": "31.385545202",
         "symbol": "NET",
-        "unrealized_pl": 760.923964,
-        "unrealized_plpc": 0.07609
+        "unrealized_pl": 760.230343,
+        "unrealized_plpc": 0.07602
       },
       {
-        "market_value": 10488.706892,
+        "market_value": 10469.52999,
         "qty": "23.52994188",
         "symbol": "PANW",
-        "unrealized_pl": 488.716892,
-        "unrealized_plpc": 0.04887
+        "unrealized_pl": 469.53999,
+        "unrealized_plpc": 0.04695
       },
       {
-        "market_value": 9953.767493,
+        "market_value": 9953.469764,
         "qty": "372.161890584",
         "symbol": "PFE",
-        "unrealized_pl": -46.222507,
-        "unrealized_plpc": -0.00462
+        "unrealized_pl": -46.520236,
+        "unrealized_plpc": -0.00465
       },
       {
-        "market_value": 10203.189437,
+        "market_value": 10217.609507,
         "qty": "56.549295774",
         "symbol": "PLTR",
-        "unrealized_pl": 203.199433,
-        "unrealized_plpc": 0.02032
+        "unrealized_pl": 217.619503,
+        "unrealized_plpc": 0.02176
       },
       {
-        "market_value": 9813.277742,
+        "market_value": 9785.444296,
         "qty": "26.508043604",
         "symbol": "TSLA",
-        "unrealized_pl": -186.712268,
-        "unrealized_plpc": -0.01867
+        "unrealized_pl": -214.545714,
+        "unrealized_plpc": -0.02145
       }
     ]
   },
@@ -327,7 +327,7 @@
       "sector": null
     }
   },
-  "updated_at": "2026-12-15T22:25:08.778946+05:30",
+  "updated_at": "2026-12-15T22:45:13.972722+05:30",
   "used_articles": [
     "144435493",
     "144345167",
