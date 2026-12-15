@@ -15,6 +15,86 @@
       "return_pct": 8.28,
       "source": "fiscal.ai",
       "symbol": "NET"
+    },
+    {
+      "article": {
+        "headline": "BofA Securities Adjusts Moderna Price Target to $254 From $260",
+        "id": "144435444",
+        "published": "2026-12-15T14:32:12Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-moderna-price-target-to-254-from-260-maintains-neutral-rating-ce7850dfd98df02d"
+      },
+      "close_reason": "held 1 trading day (exit rule: close within 1)",
+      "closed_at": "2026-12-16T00:05:37.164252+05:30",
+      "entry_notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:22.978701+05:30",
+      "return_pct": -2.1,
+      "source": "fiscal.ai",
+      "symbol": "MRNA"
+    },
+    {
+      "article": {
+        "headline": "Palo Alto Networks Joins Akrites Community as General Member",
+        "id": "144434295",
+        "published": "2026-12-15T14:31:51Z",
+        "source": "fiscal.ai",
+        "url": "https://www.prnewswire.com/news-releases/akrites-expands-open-source-defense-as-ai-accelerates-vulnerability-discovery-302967445.html"
+      },
+      "close_reason": "held 1 trading day (exit rule: close within 1)",
+      "closed_at": "2026-12-16T00:05:37.587094+05:30",
+      "entry_notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:25.116835+05:30",
+      "return_pct": 4.14,
+      "source": "fiscal.ai",
+      "symbol": "PANW"
+    },
+    {
+      "article": {
+        "headline": "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook",
+        "id": "144345167",
+        "published": "2026-12-15T12:31:50Z",
+        "source": "fiscal.ai",
+        "url": "https://www.businesswire.com/news/home/20261215485126/en/Pfizer-Reaffirms-Full-Year-2026-Guidance-and-Provides-Full-Year-2027-Guidance"
+      },
+      "close_reason": "held 1 trading day (exit rule: close within 1)",
+      "closed_at": "2026-12-16T00:05:37.758470+05:30",
+      "entry_notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:22.274519+05:30",
+      "return_pct": -0.26,
+      "source": "fiscal.ai",
+      "symbol": "PFE"
+    },
+    {
+      "article": {
+        "headline": "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure",
+        "id": "144435436",
+        "published": "2026-12-15T14:32:10Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/zeta-global-palantir-expand-partnership-to-include-tealium-s-data-infrastructure-ce7850dfd888f526"
+      },
+      "close_reason": "held 1 trading day (exit rule: close within 1)",
+      "closed_at": "2026-12-16T00:05:37.868256+05:30",
+      "entry_notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:23.700189+05:30",
+      "return_pct": 1.7,
+      "source": "fiscal.ai",
+      "symbol": "PLTR"
+    },
+    {
+      "article": {
+        "headline": "Tesla Assisted Driving Receives EU-Wide Approval",
+        "id": "144321556",
+        "published": "2026-12-15T11:33:07Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/tesla-says-eu-countries-approve-assisted-driving-shares-up-pre-bell-ce7850ded181ff22"
+      },
+      "close_reason": "held 1 trading day (exit rule: close within 1)",
+      "closed_at": "2026-12-16T00:05:37.959222+05:30",
+      "entry_notional": 10000.0,
+      "opened_at": "2026-12-15T20:07:24.408241+05:30",
+      "return_pct": -2.88,
+      "source": "fiscal.ai",
+      "symbol": "TSLA"
     }
   ],
   "config_log": [
@@ -174,165 +254,171 @@
   ],
   "created_at": "2026-12-14T00:00:00+05:30",
   "entries_by_day": {
-    "2026-12-15": 6
+    "2026-12-15": 6,
+    "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-15T23:45:32.896090+05:30",
+  "last_tick": "2026-12-16T00:05:41.610267+05:30",
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
   ],
   "snapshot": {
-    "as_of": "2026-12-15T23:45:32.896098+05:30",
-    "buying_power": 151940.82,
+    "as_of": "2026-12-16T00:05:41.610281+05:30",
+    "buying_power": 151705.6,
     "cash": 50823.05,
-    "equity": 101117.77,
+    "equity": 100882.55,
     "last_equity": 100000.0,
     "positions": [
       {
-        "market_value": 9833.176398,
+        "market_value": 9790.369733,
         "qty": "44.130582524",
         "symbol": "MRNA",
-        "unrealized_pl": -166.813602,
-        "unrealized_plpc": -0.01668
+        "unrealized_pl": -209.620267,
+        "unrealized_plpc": -0.02096
       },
       {
-        "market_value": 10434.115074,
+        "market_value": 10413.881677,
         "qty": "23.52994188",
         "symbol": "PANW",
-        "unrealized_pl": 434.125074,
-        "unrealized_plpc": 0.04341
+        "unrealized_pl": 413.891677,
+        "unrealized_plpc": 0.04139
       },
       {
-        "market_value": 9986.964334,
+        "market_value": 9975.799477,
         "qty": "372.161890584",
         "symbol": "PFE",
-        "unrealized_pl": -13.025666,
-        "unrealized_plpc": -0.0013
+        "unrealized_pl": -24.190523,
+        "unrealized_plpc": -0.00242
       },
       {
-        "market_value": 10256.345775,
+        "market_value": 10168.694366,
         "qty": "56.549295774",
         "symbol": "PLTR",
-        "unrealized_pl": 256.355771,
-        "unrealized_plpc": 0.02564
+        "unrealized_pl": 168.704362,
+        "unrealized_plpc": 0.01687
       },
       {
-        "market_value": 9784.118894,
+        "market_value": 9710.749931,
         "qty": "26.508043604",
         "symbol": "TSLA",
-        "unrealized_pl": -215.871116,
-        "unrealized_plpc": -0.02159
+        "unrealized_pl": -289.240079,
+        "unrealized_plpc": -0.02892
       }
     ]
   },
   "sources": {
     "fiscal.ai": {
-      "avg_return_pct": 8.28,
-      "closed": 1,
-      "total_return_pct": 8.28,
-      "wins": 1
+      "avg_return_pct": 1.48,
+      "closed": 6,
+      "total_return_pct": 8.88,
+      "wins": 3
     }
   },
   "starting_equity": 100000.0,
   "trades": {
-    "MRNA": {
+    "AAPL": {
       "article": {
-        "headline": "BofA Securities Adjusts Moderna Price Target to $254 From $260",
-        "id": "144435444",
-        "published": "2026-12-15T14:32:12Z",
+        "headline": "Apple Begins Shipping Mac Mini Assembled in Houston",
+        "id": "144550110",
+        "published": "2026-12-15T16:01:39Z",
         "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-moderna-price-target-to-254-from-260-maintains-neutral-rating-ce7850dfd98df02d"
+        "url": "https://www.barchart.com/press-releases/9287516/apple-begins-mac-mini-final-assembly-in-houston"
       },
-      "client_order_id": "art-144435444",
+      "client_order_id": "art-144550110",
       "confidence": null,
       "model": null,
-      "notional": 10000.0,
-      "opened_at": "2026-12-15T20:07:22.978701+05:30",
-      "rationale": "fiscal.ai reported \"BofA Securities Adjusts Moderna Price Target to $254 From $260\" (score 1.447, source weight 0.9).",
+      "notional": 10088.25,
+      "opened_at": "2026-12-16T00:05:40.477507+05:30",
+      "rationale": "fiscal.ai reported \"Apple Begins Shipping Mac Mini Assembled in Houston\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
-      "score": 1.447,
+      "score": 1.43,
       "sector": null
     },
-    "PANW": {
+    "AVGO": {
       "article": {
-        "headline": "Palo Alto Networks Joins Akrites Community as General Member",
-        "id": "144434295",
-        "published": "2026-12-15T14:31:51Z",
+        "headline": "New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released",
+        "id": "144434280",
+        "published": "2026-12-15T14:31:38Z",
         "source": "fiscal.ai",
-        "url": "https://www.prnewswire.com/news-releases/akrites-expands-open-source-defense-as-ai-accelerates-vulnerability-discovery-302967445.html"
+        "url": "https://lxer.com/module/newswire/view/370243/index.html"
       },
-      "client_order_id": "art-144434295",
+      "client_order_id": "art-144434280",
       "confidence": null,
       "model": null,
-      "notional": 10000.0,
-      "opened_at": "2026-12-15T20:07:25.116835+05:30",
-      "rationale": "fiscal.ai reported \"Palo Alto Networks Joins Akrites Community as General Member\" (score 1.315, source weight 0.9).",
+      "notional": 5425.9,
+      "opened_at": "2026-12-16T00:05:41.109998+05:30",
+      "rationale": "fiscal.ai reported \"New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released\" (score 1.279, source weight 1.148).",
       "reason_source": "template",
-      "score": 1.315,
+      "score": 1.279,
       "sector": null
     },
-    "PFE": {
+    "COST": {
       "article": {
-        "headline": "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook",
-        "id": "144345167",
-        "published": "2026-12-15T12:31:50Z",
+        "headline": "Daiwa Securities Raises Costco Wholesale Price Target",
+        "id": "144551452",
+        "published": "2026-12-15T16:02:15Z",
         "source": "fiscal.ai",
-        "url": "https://www.businesswire.com/news/home/20261215485126/en/Pfizer-Reaffirms-Full-Year-2026-Guidance-and-Provides-Full-Year-2027-Guidance"
+        "url": "https://www.marketscreener.com/news/daiwa-securities-adjusts-costco-wholesale-price-target-to-1-010-from-950-ce7850dfdb89f225"
       },
-      "client_order_id": "art-144345167",
+      "client_order_id": "art-144551452",
       "confidence": null,
       "model": null,
-      "notional": 10000.0,
-      "opened_at": "2026-12-15T20:07:22.274519+05:30",
-      "rationale": "fiscal.ai reported \"Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook\" (score 1.622, source weight 0.9).",
+      "notional": 10088.25,
+      "opened_at": "2026-12-16T00:05:39.168761+05:30",
+      "rationale": "fiscal.ai reported \"Daiwa Securities Raises Costco Wholesale Price Target\" (score 1.86, source weight 1.148).",
       "reason_source": "template",
-      "score": 1.622,
+      "score": 1.86,
       "sector": null
     },
-    "PLTR": {
+    "DIS": {
       "article": {
-        "headline": "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure",
-        "id": "144435436",
-        "published": "2026-12-15T14:32:10Z",
+        "headline": "BofA Securities Raises Price Target on The Walt Disney Company",
+        "id": "144552825",
+        "published": "2026-12-15T16:03:12Z",
         "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/zeta-global-palantir-expand-partnership-to-include-tealium-s-data-infrastructure-ce7850dfd888f526"
+        "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-walt-disney-to-195-from-135-maintains-buy-rating-ce7850dfdb8bff21"
       },
-      "client_order_id": "art-144435436",
+      "client_order_id": "art-144552825",
       "confidence": null,
       "model": null,
-      "notional": 10000.0,
-      "opened_at": "2026-12-15T20:07:23.700189+05:30",
-      "rationale": "fiscal.ai reported \"Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure\" (score 1.447, source weight 0.9).",
+      "notional": 10088.25,
+      "opened_at": "2026-12-16T00:05:38.546671+05:30",
+      "rationale": "fiscal.ai reported \"BofA Securities Raises Price Target on The Walt Disney Company\" (score 1.862, source weight 1.148).",
       "reason_source": "template",
-      "score": 1.447,
+      "score": 1.862,
       "sector": null
     },
-    "TSLA": {
+    "MSFT": {
       "article": {
-        "headline": "Tesla Assisted Driving Receives EU-Wide Approval",
-        "id": "144321556",
-        "published": "2026-12-15T11:33:07Z",
+        "headline": "Microsoft Recognizes KPI Partners as Fabric Featured Partner",
+        "id": "144550114",
+        "published": "2026-12-15T16:01:48Z",
         "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/tesla-says-eu-countries-approve-assisted-driving-shares-up-pre-bell-ce7850ded181ff22"
+        "url": "https://natlawreview.com/press-releases/kpi-partners-earns-microsoft-fabric-featured-partner-status-and-analytics"
       },
-      "client_order_id": "art-144321556",
+      "client_order_id": "art-144550114",
       "confidence": null,
       "model": null,
-      "notional": 10000.0,
-      "opened_at": "2026-12-15T20:07:24.408241+05:30",
-      "rationale": "fiscal.ai reported \"Tesla Assisted Driving Receives EU-Wide Approval\" (score 1.406, source weight 0.9).",
+      "notional": 10088.25,
+      "opened_at": "2026-12-16T00:05:39.825252+05:30",
+      "rationale": "fiscal.ai reported \"Microsoft Recognizes KPI Partners as Fabric Featured Partner\" (score 1.43, source weight 1.148).",
       "reason_source": "template",
-      "score": 1.406,
+      "score": 1.43,
       "sector": null
     }
   },
-  "updated_at": "2026-12-15T23:45:32.896114+05:30",
+  "updated_at": "2026-12-16T00:05:41.610344+05:30",
   "used_articles": [
     "144435493",
     "144345167",
     "144435444",
     "144435436",
     "144321556",
-    "144434295"
+    "144434295",
+    "144552825",
+    "144551452",
+    "144550114",
+    "144550110",
+    "144434280"
   ]
 }
