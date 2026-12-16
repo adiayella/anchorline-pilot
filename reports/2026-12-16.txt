@@ -1,0 +1,79 @@
+Anchorline Capital pilot - evening report for Wed 16 Dec 2026
+
+Portfolio: $100,638.22 (start $100,000.00, +638.22 / +0.64%)
+Cash: $52,636.03   Open positions: 6
+Running cost: $0.00/day (hosting and data on free tiers)
+
+Bought:
+- AAPL: $10,088.25. Reason: [benzinga other] "Apple Begins Shipping Mac Mini Assembled in Houston" (2026-12-15T16:01:39Z). Source: https://www.barchart.com/press-releases/9287516/apple-begins-mac-mini-final-assembly-in-houston
+- AVGO: $5,425.90. Reason: [benzinga other] "New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released" (2026-12-15T14:31:38Z). Source: https://lxer.com/module/newswire/view/370243/index.html
+- COST: $10,088.25. Reason: [benzinga analyst] "Daiwa Securities Raises Costco Wholesale Price Target" (2026-12-15T16:02:15Z). Source: https://www.marketscreener.com/news/daiwa-securities-adjusts-costco-wholesale-price-target-to-1-010-from-950-ce7850dfdb89f225
+- DIS: $10,088.25. Reason: [benzinga analyst] "BofA Securities Raises Price Target on The Walt Disney Company" (2026-12-15T16:03:12Z). Source: https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-walt-disney-to-195-from-135-maintains-buy-rating-ce7850dfdb8bff21
+- LLY: $4,031.41. Reason: [benzinga analyst] "Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596" (2026-12-15T19:02:15Z). Source: https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-eli-lilly-to-1-795-from-1-596-ce7850dfd881f62d
+- MSFT: $10,088.25. Reason: [benzinga other] "Microsoft Recognizes KPI Partners as Fabric Featured Partner" (2026-12-15T16:01:48Z). Source: https://natlawreview.com/press-releases/kpi-partners-earns-microsoft-fabric-featured-partner-status-and-analytics
+- NET: $10,000.00. Reason: [fiscal.ai] "RBC Capital Markets Raises Cloudflare Price Target to $371" (2026-12-15T14:32:40Z). Source: https://www.marketscreener.com/news/rbc-raises-price-target-on-cloudflare-to-371-from-350-keeps-outperform-rating-ce7850ded081f223
+- MRNA: $10,000.00. Reason: [fiscal.ai] "BofA Securities Adjusts Moderna Price Target to $254 From $260" (2026-12-15T14:32:12Z). Source: https://www.marketscreener.com/news/bofa-securities-adjusts-moderna-price-target-to-254-from-260-maintains-neutral-rating-ce7850dfd98df02d
+- PANW: $10,000.00. Reason: [fiscal.ai] "Palo Alto Networks Joins Akrites Community as General Member" (2026-12-15T14:31:51Z). Source: https://www.prnewswire.com/news-releases/akrites-expands-open-source-defense-as-ai-accelerates-vulnerability-discovery-302967445.html
+- PFE: $10,000.00. Reason: [fiscal.ai] "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook" (2026-12-15T12:31:50Z). Source: https://www.businesswire.com/news/home/20261215485126/en/Pfizer-Reaffirms-Full-Year-2026-Guidance-and-Provides-Full-Year-2027-Guidance
+- PLTR: $10,000.00. Reason: [fiscal.ai] "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure" (2026-12-15T14:32:10Z). Source: https://www.marketscreener.com/news/zeta-global-palantir-expand-partnership-to-include-tealium-s-data-infrastructure-ce7850dfd888f526
+- TSLA: $10,000.00. Reason: [fiscal.ai] "Tesla Assisted Driving Receives EU-Wide Approval" (2026-12-15T11:33:07Z). Source: https://www.marketscreener.com/news/tesla-says-eu-countries-approve-assisted-driving-shares-up-pre-bell-ce7850ded181ff22
+
+Sold:
+- NET: +8.28% (SPY +0.00%, excess +0.00%). Closed because: take profit at 8.3%. Order None. Opened on "RBC Capital Markets Raises Cloudflare Price Target to $371"
+- MRNA: -2.10% (SPY +0.00%, excess +0.00%). Closed because: held 1 trading day (exit rule: close within 1). Order None. Opened on "BofA Securities Adjusts Moderna Price Target to $254 From $260"
+- PANW: +4.14% (SPY +0.00%, excess +0.00%). Closed because: held 1 trading day (exit rule: close within 1). Order None. Opened on "Palo Alto Networks Joins Akrites Community as General Member"
+- PFE: -0.26% (SPY +0.00%, excess +0.00%). Closed because: held 1 trading day (exit rule: close within 1). Order None. Opened on "Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook"
+- PLTR: +1.70% (SPY +0.00%, excess +0.00%). Closed because: held 1 trading day (exit rule: close within 1). Order None. Opened on "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure"
+- TSLA: -2.88% (SPY +0.00%, excess +0.00%). Closed because: held 1 trading day (exit rule: close within 1). Order None. Opened on "Tesla Assisted Driving Receives EU-Wide Approval"
+
+Still open:
+- AAPL: -0.22%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- AVGO: +3.19%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- COST: -1.02%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- DIS: -2.98%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- LLY: -0.75%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- MSFT: +0.42%, session 2; planned exit first cycle of session 2, deadline close of day 3
+
+Trades completed so far: 6. Target for the pilot: 20.
+
+Source trust (learning from returns against SPY, shrunk toward each source's prior):
+- fiscal.ai: prior 0.90, 6 closed, 3 beat SPY, avg excess +0.00%, weight now 0.96. Prior because: Unrated source: starts slightly below neutral until it has a record.
+- benzinga analyst: prior 1.05, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.05. Prior because: Analyst rating and price-target changes via Alpaca's Benzinga feed: specific, dated, and known to move a stock on the day.
+- benzinga other: prior 0.85, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.85. Prior because: General Benzinga coverage, recaps and movers lists: often repeats news already in the price.
+- business wire: prior 1.00, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.00. Prior because: Company-written press release on a paid wire: first to print, but written to flatter. Neutral until it has a record.
+- globenewswire: prior 0.95, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.95. Prior because: Company-written press release; carries more small and routine issuers than the other wires, so slightly below neutral.
+- google news: prior 0.70, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.70. Prior because: RSS fallback: an aggregator of mixed quality, used only if Alpaca fails.
+- pr newswire: prior 1.00, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.00. Prior because: Company-written press release on a paid wire, same as Business Wire.
+- reuters: prior 1.10, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.10. Prior because: Wire service with its own reporting and corrections policy.
+- sec 8-k: prior 1.20, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.20. Prior because: The company's own legal filing: primary, dated to the minute, no spin. Many filings are routine, so it starts high but not at the top.
+- yahoo finance: prior 0.80, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.80. Prior because: RSS fallback that mostly syndicates other outlets.
+
+Conditions in force:
+  max_position_pct=10, position_size_pct=5, cash_buffer_pct=5, max_hold_days=3, target_hold_days=1, max_trades_per_day=12, stop_loss_pct=5, take_profit_pct=8
+Fixed safety rules (not changeable by email): paper account only (paper-api.alpaca.markets); cash never negative: buys are sized from cash minus open buy orders, never buying power; long only: no short selling, no margin
+Instructions received:
+- received ?, applied 2026-12-15T22:24:34.045704+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:34.878505+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:35.528858+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:36.288581+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:36.719165+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:37.362235+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:37.922592+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:38.440844+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:39.337372+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:39.912819+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:40.529189+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:41.063056+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:41.715259+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:42.293559+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:42.774621+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:43.511503+05:30: no machine-readable change found
+- received ?, applied 2026-12-15T22:24:44.089112+05:30: no machine-readable change found
+
+CHECKS
+- limit checks run: 12 (11 pass, 1 needed action)
+  2026-12-16T00:46 start: over cap {'AAPL': 10.02, 'COST': 10.02, 'MSFT': 10.02}, cash ok True, trims [('AAPL', '5c4977ed-c964-4af8-a5ff-568dabd237e8'), ('COST', 'ec73ba54-eb8f-4045-b230-ec3c5b2a4a38'), ('MSFT', 'aa4f1015-1659-4ea6-b5d0-a5c1392a5982')]
+- lowest cash above the buffer: $47,580.56; cash never negative: True
+- cycles run: 6; late (>10 min after schedule): 6; missed: 0
+
+Paper trading only. Nothing here is investment advice.
