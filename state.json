@@ -430,6 +430,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-16T20:30:45.992676+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.0,
+      "buffer": 5003.78,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 42552.98,
+      "cash_after_orders": 42552.98,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 100075.61,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-16T20:30:50.293930+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.0,
+      "buffer": 5002.79,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 42552.98,
+      "cash_after_orders": 42552.98,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 100055.76,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -917,6 +953,12 @@
       "gap_min": 1062.5,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-16T20:30:01.174136+05:30",
+      "gap_min": 19.4,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -924,7 +966,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T20:10:40.003933+05:30",
+  "last_tick": "2026-12-16T20:30:50.294001+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -952,12 +994,32 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-16T20:10:40.003937+05:30",
-    "buying_power": 142798.39,
-    "cash": 45436.96,
-    "equity": 100245.18,
+    "as_of": "2026-12-16T20:30:50.294005+05:30",
+    "buying_power": 142608.74,
+    "cash": 42552.98,
+    "equity": 100055.76,
     "last_equity": 100703.65264613423,
     "open_orders": [
+      {
+        "id": "644c87f8-dec8-4126-b806-480b4e983b2d",
+        "limit_price": "312.21",
+        "order_class": "bracket",
+        "qty": "17",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "JPM",
+        "type": "limit"
+      },
+      {
+        "id": "fc8dcbd4-78aa-4735-9c70-e39d985b0710",
+        "limit_price": "123.03",
+        "order_class": "bracket",
+        "qty": "44",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "ORCL",
+        "type": "limit"
+      },
       {
         "id": "7e312aee-89be-4014-ba54-9217a5c328a4",
         "limit_price": "375.88",
@@ -967,26 +1029,6 @@
         "stop_price": null,
         "symbol": "NET",
         "type": "limit"
-      },
-      {
-        "id": "4847e4a9-b1c6-4cbe-96b6-b60d4b1718ac",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "44",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "ORCL",
-        "type": "market"
-      },
-      {
-        "id": "cbea6896-8475-4459-b9f9-e0762000987d",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "17",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "JPM",
-        "type": "market"
       },
       {
         "id": "7785da2d-89c0-4a95-9bcb-5627367786fd",
@@ -1081,46 +1123,46 @@
     ],
     "positions": [
       {
-        "market_value": 4989.0,
+        "market_value": 4992.6,
         "qty": "60",
         "symbol": "BABA",
-        "unrealized_pl": 3.0,
-        "unrealized_plpc": 0.0006
+        "unrealized_pl": 6.6,
+        "unrealized_plpc": 0.00132
       },
       {
-        "market_value": 4927.02,
+        "market_value": 4905.39,
         "qty": "21",
         "symbol": "CRWD",
-        "unrealized_pl": 7.35,
-        "unrealized_plpc": 0.00149
+        "unrealized_pl": -14.28,
+        "unrealized_plpc": -0.0029
       },
       {
-        "market_value": 2601.27,
-        "qty": "9",
+        "market_value": 4909.94,
+        "qty": "17",
         "symbol": "JPM",
-        "unrealized_pl": -1.099998,
-        "unrealized_plpc": -0.00042
+        "unrealized_pl": -5.709994,
+        "unrealized_plpc": -0.00116
       },
       {
-        "market_value": 3997.95,
+        "market_value": 3998.61,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": -4.59,
-        "unrealized_plpc": -0.00115
+        "unrealized_pl": -3.93,
+        "unrealized_plpc": -0.00098
       },
       {
-        "market_value": 4635.125,
+        "market_value": 4624.84,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": 2.475,
-        "unrealized_plpc": 0.00053
+        "unrealized_pl": -7.81,
+        "unrealized_plpc": -0.00169
       },
       {
-        "market_value": 4759.2,
+        "market_value": 4722.0,
         "qty": "6",
         "symbol": "MU",
-        "unrealized_pl": -1.29,
-        "unrealized_plpc": -0.00027
+        "unrealized_pl": -38.49,
+        "unrealized_plpc": -0.00809
       },
       {
         "market_value": 4859.4,
@@ -1130,39 +1172,39 @@
         "unrealized_plpc": -0.00115
       },
       {
-        "market_value": 4925.0,
+        "market_value": 4855.6,
         "qty": "40",
         "symbol": "NVDA",
-        "unrealized_pl": 2.71,
-        "unrealized_plpc": 0.00055
+        "unrealized_pl": -66.69,
+        "unrealized_plpc": -0.01355
       },
       {
-        "market_value": 5018.64,
+        "market_value": 4930.2,
         "qty": "44",
         "symbol": "ORCL",
-        "unrealized_pl": -2.010008,
-        "unrealized_plpc": -0.0004
+        "unrealized_pl": -90.450008,
+        "unrealized_plpc": -0.01802
       },
       {
-        "market_value": 4953.74,
+        "market_value": 4955.17,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": -16.199997,
-        "unrealized_plpc": -0.00326
+        "unrealized_pl": -14.769997,
+        "unrealized_plpc": -0.00297
       },
       {
-        "market_value": 4991.25,
+        "market_value": 4999.83,
         "qty": "33",
         "symbol": "QCOM",
-        "unrealized_pl": -5.930001,
-        "unrealized_plpc": -0.00119
+        "unrealized_pl": 2.649999,
+        "unrealized_plpc": 0.00053
       },
       {
-        "market_value": 4716.635,
+        "market_value": 4751.285,
         "qty": "14",
         "symbol": "UNH",
-        "unrealized_pl": 5.945002,
-        "unrealized_plpc": 0.00126
+        "unrealized_pl": 40.595002,
+        "unrealized_plpc": 0.00862
       }
     ]
   },
@@ -1293,11 +1335,12 @@
       "client_order_id": "art-145496877-32031",
       "confidence": null,
       "entry_price": 83.06,
+      "last_pnl_pct": 0.13,
       "model": null,
       "notional": 4983.6,
       "opened_at": "2026-12-16T20:10:31.898818+05:30",
       "order_id": "97d1e297-ea06-470c-bb4b-5183996aa513",
-      "qty": 60,
+      "qty": "60",
       "rationale": "benzinga other reported \"Alibaba's AliExpress Wins EU Approval for Plan to Address Illegal Products\" (score 1.729, source weight 0.94).",
       "reason_source": "template",
       "score": 1.729,
@@ -1320,11 +1363,12 @@
       "client_order_id": "art-145521908-32035",
       "confidence": null,
       "entry_price": 234.275,
+      "last_pnl_pct": -0.29,
       "model": null,
       "notional": 4919.78,
       "opened_at": "2026-12-16T20:10:35.767885+05:30",
       "order_id": "912ed9e3-ad5f-4138-a62d-d7131468331c",
-      "qty": 21,
+      "qty": "21",
       "rationale": "benzinga other reported \"CrowdStrike to Integrate Falcon Platform Into Perplexity Computer\" (score 1.508, source weight 0.94).",
       "reason_source": "template",
       "score": 1.508,
@@ -1347,11 +1391,12 @@
       "client_order_id": "art-145521893-32036",
       "confidence": null,
       "entry_price": 289.08,
+      "last_pnl_pct": -0.06,
       "model": null,
       "notional": 4914.36,
       "opened_at": "2026-12-16T20:10:36.815586+05:30",
       "order_id": "cbea6896-8475-4459-b9f9-e0762000987d",
-      "qty": 17,
+      "qty": "17",
       "rationale": "benzinga analyst reported \"JPMorgan Chase Updates Analyst Rating for EssilorLuxottica\" (score 1.496, source weight 0.93).",
       "reason_source": "template",
       "score": 1.496,
@@ -1374,11 +1419,12 @@
       "client_order_id": "art-145520959-32030",
       "confidence": null,
       "entry_price": 1332.63,
+      "last_pnl_pct": -0.15,
       "model": null,
       "notional": 3997.89,
       "opened_at": "2026-12-16T20:10:30.935661+05:30",
       "order_id": "6879b8ea-cd26-4083-b4bb-0c3062927004",
-      "qty": 3,
+      "qty": "3",
       "rationale": "benzinga other reported \"Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo\" (score 1.781, source weight 0.94).",
       "reason_source": "template",
       "score": 1.781,
@@ -1401,11 +1447,12 @@
       "client_order_id": "art-145520957-32033",
       "confidence": null,
       "entry_price": 421.035,
+      "last_pnl_pct": -0.2,
       "model": null,
       "notional": 4631.39,
       "opened_at": "2026-12-16T20:10:33.887444+05:30",
       "order_id": "ba75e56f-99da-453d-bda5-a421b6bf78c9",
-      "qty": 11,
+      "qty": "11",
       "rationale": "pr newswire reported \"Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories\" (score 1.603, source weight 1.00).",
       "reason_source": "template",
       "score": 1.603,
@@ -1428,11 +1475,12 @@
       "client_order_id": "art-145520961-32034",
       "confidence": null,
       "entry_price": 793.075,
+      "last_pnl_pct": -0.86,
       "model": null,
       "notional": 4758.45,
       "opened_at": "2026-12-16T20:10:34.829047+05:30",
       "order_id": "e9d6d130-c0f9-40ab-b7e3-952bd5b4dfbc",
-      "qty": 6,
+      "qty": "6",
       "rationale": "globenewswire reported \"Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment\" (score 1.523, source weight 0.95).",
       "reason_source": "template",
       "score": 1.523,
@@ -1455,11 +1503,12 @@
       "client_order_id": "art-145520960-32038",
       "confidence": null,
       "entry_price": 348.04,
+      "last_pnl_pct": -0.01,
       "model": null,
       "notional": 4872.56,
       "opened_at": "2026-12-16T20:10:38.749392+05:30",
       "order_id": "701ea77a-b25a-483f-aded-d57011849374",
-      "qty": 14,
+      "qty": "14",
       "rationale": "business wire reported \"Cloudflare Publishes Annual 'Year in Review' Internet Trends Report\" (score 1.457, source weight 1.00).",
       "reason_source": "template",
       "score": 1.457,
@@ -1482,11 +1531,12 @@
       "client_order_id": "art-145520982-32028",
       "confidence": null,
       "entry_price": 123.015,
+      "last_pnl_pct": -1.38,
       "model": null,
       "notional": 4920.6,
       "opened_at": "2026-12-16T20:10:28.986429+05:30",
       "order_id": "ebcec547-781d-4453-bb57-bfc7b340d87f",
-      "qty": 40,
+      "qty": "40",
       "rationale": "benzinga other reported \"Tech Investor Dan Niles Liquidates NVIDIA Position\" (score 1.918, source weight 0.94).",
       "reason_source": "template",
       "score": 1.918,
@@ -1509,11 +1559,12 @@
       "client_order_id": "art-145520971-32037",
       "confidence": null,
       "entry_price": 113.915,
+      "last_pnl_pct": -1.78,
       "model": null,
       "notional": 5012.26,
       "opened_at": "2026-12-16T20:10:37.769599+05:30",
       "order_id": "4847e4a9-b1c6-4cbe-96b6-b60d4b1718ac",
-      "qty": 44,
+      "qty": "44",
       "rationale": "pr newswire reported \"Oracle Collaborates with ObvioHealth for Clinical Trial Solutions\" (score 1.457, source weight 1.00).",
       "reason_source": "template",
       "score": 1.457,
@@ -1536,11 +1587,12 @@
       "client_order_id": "art-145463571-32032",
       "confidence": null,
       "entry_price": 451.63,
+      "last_pnl_pct": -0.2,
       "model": null,
       "notional": 4967.93,
       "opened_at": "2026-12-16T20:10:32.929843+05:30",
       "order_id": "ec3ed3a2-5861-4339-b687-83d353459b1e",
-      "qty": 11,
+      "qty": "11",
       "rationale": "benzinga analyst reported \"Stifel Raises Palo Alto Networks Price Target to $510\" (score 1.608, source weight 0.93).",
       "reason_source": "template",
       "score": 1.608,
@@ -1563,11 +1615,12 @@
       "client_order_id": "art-145449878-32029",
       "confidence": null,
       "entry_price": 151.28,
+      "last_pnl_pct": 0.05,
       "model": null,
       "notional": 4992.24,
       "opened_at": "2026-12-16T20:10:29.931401+05:30",
       "order_id": "70accf98-c0fd-4b15-9834-3c614344f894",
-      "qty": 33,
+      "qty": "33",
       "rationale": "benzinga other reported \"Qualcomm Completes Acquisition of aiMotive\" (score 1.808, source weight 0.94).",
       "reason_source": "template",
       "score": 1.808,
@@ -1590,11 +1643,12 @@
       "client_order_id": "art-145521956-32027",
       "confidence": null,
       "entry_price": 336.08,
+      "last_pnl_pct": 0.84,
       "model": null,
       "notional": 4705.12,
       "opened_at": "2026-12-16T20:10:27.917908+05:30",
       "order_id": "8c136040-8aba-4e1a-ab9f-d784ddc20407",
-      "qty": 14,
+      "qty": "14",
       "rationale": "benzinga other reported \"UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services\" (score 1.919, source weight 0.94).",
       "reason_source": "template",
       "score": 1.919,
@@ -1603,7 +1657,7 @@
       "spy_entry": 691.76
     }
   },
-  "updated_at": "2026-12-16T20:10:40.005853+05:30",
+  "updated_at": "2026-12-16T20:30:50.295927+05:30",
   "used_articles": [
     "144435493",
     "144345167",
