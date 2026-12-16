@@ -598,3 +598,27 @@ class EmailRouting(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class InstructionSender(unittest.TestCase):
+    """Who counts as the evaluator. Real squad mail arrives from plus-addressed aliases."""
+
+    @staticmethod
+    def _msg(frm):
+        from email.message import EmailMessage
+        m = EmailMessage()
+        m["From"] = frm
+        return m
+
+    def test_squad_plus_alias_counts_as_the_squad(self):
+        got = pilot.instruction_sender(self._msg("Sahil Arora <squad_1+c07@pg27.mesaschool.co>"))
+        self.assertEqual(got, pilot.INSTRUCTION_SENDERS[0])
+
+    def test_plain_squad_address_still_counts(self):
+        self.assertEqual(pilot.instruction_sender(self._msg("squad_1@pg27.mesaschool.co")),
+                         pilot.INSTRUCTION_SENDERS[0])
+
+    def test_other_people_at_the_same_domain_are_ignored(self):
+        self.assertIsNone(pilot.instruction_sender(self._msg("Someone <other_student@pg27.mesaschool.co>")))
+
+    def test_our_own_mail_is_ignored(self):
+        self.assertIsNone(pilot.instruction_sender(self._msg(pilot.SMTP_USER or "agent@example.com")))

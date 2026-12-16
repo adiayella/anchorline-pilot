@@ -1612,8 +1612,11 @@ def _imap_list(m: imaplib.IMAP4_SSL) -> list[bytes]:
     uids: list[bytes] = []
     for sender in INSTRUCTION_SENDERS:
         list_id = sender.replace("@", ".")
-        for crit in (f'FROM "{sender}"', f'HEADER Sender "{sender}"', f'HEADER Reply-To "{sender}"',
-                     f'HEADER List-Id "{list_id}"'):
+        # The bare local part catches plus-addressed mail too: the squad's own replies
+        # arrive as squad_1+c07@..., and IMAP has no wildcard in a FROM search.
+        local = sender.split("@")[0]
+        for crit in (f'FROM "{sender}"', f'FROM "{local}"', f'HEADER Sender "{sender}"',
+                     f'HEADER Reply-To "{sender}"', f'HEADER List-Id "{list_id}"'):
             try:
                 typ, data = m.uid("search", None, f"({crit} SINCE {INBOX_SINCE})")
             except Exception:  # noqa: BLE001
@@ -1640,6 +1643,16 @@ def instruction_sender(msg) -> str | None:
     for a in INSTRUCTION_SENDERS:
         if a.replace("@", ".") in list_id:
             return a
+    # Plus-addressing: squad_1+c07@pg27.mesaschool.co is still the squad address, and the
+    # squad's own replies arrive from those aliases. Anything else at the same domain is
+    # a different person and is still ignored.
+    for ev in INSTRUCTION_SENDERS:
+        local, _, domain = ev.partition("@")
+        for _, addr in email.utils.getaddresses([msg.get("From", "")]):
+            addr = addr.lower().replace("mailto:", "")
+            a_local, _, a_domain = addr.partition("@")
+            if a_domain == domain and a_local.split("+")[0] == local:
+                return ev
     return None
 
 
