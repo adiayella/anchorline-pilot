@@ -1,6 +1,6 @@
 Anchorline Capital pilot - evening report for Wed 16 Dec 2026
 
-Portfolio: $100,638.22 (start $100,000.00, +638.22 / +0.64%)
+Portfolio: $100,632.57 (start $100,000.00, +632.57 / +0.63%)
 Cash: $52,636.03   Open positions: 6
 Running cost: $0.00/day (hosting and data on free tiers)
 
@@ -28,11 +28,11 @@ Sold:
 
 Still open:
 - AAPL: -0.22%, session 2; planned exit first cycle of session 2, deadline close of day 3
-- AVGO: +3.19%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- AVGO: +3.15%, session 2; planned exit first cycle of session 2, deadline close of day 3
 - COST: -1.02%, session 2; planned exit first cycle of session 2, deadline close of day 3
-- DIS: -2.98%, session 2; planned exit first cycle of session 2, deadline close of day 3
-- LLY: -0.75%, session 2; planned exit first cycle of session 2, deadline close of day 3
-- MSFT: +0.42%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- DIS: -3.10%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- LLY: -0.73%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- MSFT: +0.52%, session 2; planned exit first cycle of session 2, deadline close of day 3
 
 Trades completed so far: 6. Target for the pilot: 20.
 
