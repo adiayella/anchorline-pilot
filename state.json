@@ -153,6 +153,13 @@
       "kind": "open",
       "order_id": "701ea77a-b25a-483f-aded-d57011849374",
       "symbol": "NET"
+    },
+    {
+      "at": "2026-12-16T21:50:07.811443+05:30",
+      "detail": "stop loss at Alpaca (-5% stop); -5.04% vs SPY -0.29% = -4.76% excess; pr newswire weight 1.000 -> 0.905",
+      "kind": "close",
+      "order_id": "76aa6e9b-0b26-4be6-b532-5e44345974c9",
+      "symbol": "ORCL"
     }
   ],
   "checks": [
@@ -574,6 +581,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-16T21:50:07.811535+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.06,
+      "buffer": 4979.3,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 47312.46,
+      "cash_after_orders": 47312.46,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 99586.02,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-16T21:50:10.965698+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.06,
+      "buffer": 4979.21,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 47312.46,
+      "cash_after_orders": 47312.46,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 99584.15,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -810,6 +853,29 @@
       "symbol": "MSFT",
       "weight_after": 0.94,
       "weight_before": 0.934
+    },
+    {
+      "article": {
+        "headline": "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions",
+        "id": "145520971",
+        "published": "2026-12-16T14:31:45Z",
+        "source": "fiscal.ai",
+        "url": "https://www.prnewswire.com/news-releases/obviogo-brings-critical-decentralized-trial-capabilities-to-oracle-clinical-one-302967004.html"
+      },
+      "close_order_id": "76aa6e9b-0b26-4be6-b532-5e44345974c9",
+      "close_reason": "stop loss at Alpaca (-5% stop)",
+      "closed_at": "2026-12-16T21:50:07.811394+05:30",
+      "entry_notional": 5012.26,
+      "entry_price": 113.915,
+      "excess_return_pct": -4.76,
+      "exit_price": 108.17,
+      "opened_at": "2026-12-16T20:10:37.769599+05:30",
+      "return_pct": -5.04,
+      "source": "pr newswire",
+      "spy_return_pct": -0.29,
+      "symbol": "ORCL",
+      "weight_after": 0.905,
+      "weight_before": 1.0
     }
   ],
   "condition_ranges": {
@@ -1085,6 +1151,12 @@
       "gap_min": 19.8,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-16T21:50:00.944250+05:30",
+      "gap_min": 19.8,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -1092,7 +1164,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T21:30:15.592562+05:30",
+  "last_tick": "2026-12-16T21:50:10.965769+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -1120,10 +1192,10 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-16T21:30:15.592567+05:30",
-    "buying_power": 142481.3,
-    "cash": 42552.98,
-    "equity": 99928.32,
+    "as_of": "2026-12-16T21:50:10.965773+05:30",
+    "buying_power": 146896.61,
+    "cash": 47312.46,
+    "equity": 99584.15,
     "last_equity": 100703.65264613423,
     "open_orders": [
       {
@@ -1134,16 +1206,6 @@
         "side": "sell",
         "stop_price": null,
         "symbol": "JPM",
-        "type": "limit"
-      },
-      {
-        "id": "fc8dcbd4-78aa-4735-9c70-e39d985b0710",
-        "limit_price": "123.03",
-        "order_class": "bracket",
-        "qty": "44",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "ORCL",
         "type": "limit"
       },
       {
@@ -1249,88 +1311,81 @@
     ],
     "positions": [
       {
-        "market_value": 4964.4,
+        "market_value": 4948.8,
         "qty": "60",
         "symbol": "BABA",
-        "unrealized_pl": -21.6,
-        "unrealized_plpc": -0.00433
+        "unrealized_pl": -37.2,
+        "unrealized_plpc": -0.00746
       },
       {
-        "market_value": 4911.165,
+        "market_value": 4835.145,
         "qty": "21",
         "symbol": "CRWD",
-        "unrealized_pl": -8.505,
-        "unrealized_plpc": -0.00173
+        "unrealized_pl": -84.525,
+        "unrealized_plpc": -0.01718
       },
       {
-        "market_value": 4929.49,
+        "market_value": 4926.515,
         "qty": "17",
         "symbol": "JPM",
-        "unrealized_pl": 13.840006,
-        "unrealized_plpc": 0.00282
+        "unrealized_pl": 10.865006,
+        "unrealized_plpc": 0.00221
       },
       {
-        "market_value": 4010.295,
+        "market_value": 3997.575,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": 7.755,
-        "unrealized_plpc": 0.00194
+        "unrealized_pl": -4.965,
+        "unrealized_plpc": -0.00124
       },
       {
-        "market_value": 4623.08,
+        "market_value": 4630.67,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": -9.57,
-        "unrealized_plpc": -0.00207
+        "unrealized_pl": -1.98,
+        "unrealized_plpc": -0.00043
       },
       {
-        "market_value": 4727.16,
+        "market_value": 4704.6,
         "qty": "6",
         "symbol": "MU",
-        "unrealized_pl": -33.33,
-        "unrealized_plpc": -0.007
+        "unrealized_pl": -55.89,
+        "unrealized_plpc": -0.01174
       },
       {
-        "market_value": 4841.34,
+        "market_value": 4797.1392,
         "qty": "14",
         "symbol": "NET",
-        "unrealized_pl": -23.66,
-        "unrealized_plpc": -0.00486
+        "unrealized_pl": -67.8608,
+        "unrealized_plpc": -0.01395
       },
       {
-        "market_value": 4790.8,
+        "market_value": 4767.588,
         "qty": "40",
         "symbol": "NVDA",
-        "unrealized_pl": -131.49,
-        "unrealized_plpc": -0.02671
+        "unrealized_pl": -154.702,
+        "unrealized_plpc": -0.03143
       },
       {
-        "market_value": 4808.32,
-        "qty": "44",
-        "symbol": "ORCL",
-        "unrealized_pl": -212.330008,
-        "unrealized_plpc": -0.04229
-      },
-      {
-        "market_value": 4981.9,
+        "market_value": 4903.47,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": 11.960003,
-        "unrealized_plpc": 0.00241
+        "unrealized_pl": -66.469997,
+        "unrealized_plpc": -0.01337
       },
       {
-        "market_value": 5072.43,
+        "market_value": 5040.4926,
         "qty": "33",
         "symbol": "QCOM",
-        "unrealized_pl": 75.249999,
-        "unrealized_plpc": 0.01506
+        "unrealized_pl": 43.312599,
+        "unrealized_plpc": 0.00867
       },
       {
-        "market_value": 4711.28,
+        "market_value": 4722.62,
         "qty": "14",
         "symbol": "UNH",
-        "unrealized_pl": 0.590002,
-        "unrealized_plpc": 0.00013
+        "unrealized_pl": 11.930002,
+        "unrealized_plpc": 0.00253
       }
     ]
   },
@@ -1400,14 +1455,14 @@
       "wins": 0
     },
     "pr newswire": {
-      "avg_excess_pct": 0.0,
-      "avg_return_pct": 0.0,
-      "closed": 0,
+      "avg_excess_pct": -4.76,
+      "avg_return_pct": -5.04,
+      "closed": 1,
       "prior": 1.0,
       "prior_reason": "Company-written press release on a paid wire, same as Business Wire.",
-      "total_excess_pct": 0.0,
-      "total_return_pct": 0.0,
-      "weight": 1.0,
+      "total_excess_pct": -4.76,
+      "total_return_pct": -5.04,
+      "weight": 0.905,
       "wins": 0
     },
     "reuters": {
@@ -1461,7 +1516,7 @@
       "client_order_id": "art-145496877-32031",
       "confidence": null,
       "entry_price": 83.06,
-      "last_pnl_pct": -0.44,
+      "last_pnl_pct": -0.76,
       "model": null,
       "notional": 4983.6,
       "opened_at": "2026-12-16T20:10:31.898818+05:30",
@@ -1489,7 +1544,7 @@
       "client_order_id": "art-145521908-32035",
       "confidence": null,
       "entry_price": 234.275,
-      "last_pnl_pct": -0.05,
+      "last_pnl_pct": -1.72,
       "model": null,
       "notional": 4919.78,
       "opened_at": "2026-12-16T20:10:35.767885+05:30",
@@ -1517,7 +1572,7 @@
       "client_order_id": "art-145521893-32036",
       "confidence": null,
       "entry_price": 289.08,
-      "last_pnl_pct": 0.27,
+      "last_pnl_pct": 0.22,
       "model": null,
       "notional": 4914.36,
       "opened_at": "2026-12-16T20:10:36.815586+05:30",
@@ -1545,7 +1600,7 @@
       "client_order_id": "art-145520959-32030",
       "confidence": null,
       "entry_price": 1332.63,
-      "last_pnl_pct": 0.19,
+      "last_pnl_pct": -0.12,
       "model": null,
       "notional": 3997.89,
       "opened_at": "2026-12-16T20:10:30.935661+05:30",
@@ -1573,7 +1628,7 @@
       "client_order_id": "art-145520957-32033",
       "confidence": null,
       "entry_price": 421.035,
-      "last_pnl_pct": -0.2,
+      "last_pnl_pct": -0.04,
       "model": null,
       "notional": 4631.39,
       "opened_at": "2026-12-16T20:10:33.887444+05:30",
@@ -1601,7 +1656,7 @@
       "client_order_id": "art-145520961-32034",
       "confidence": null,
       "entry_price": 793.075,
-      "last_pnl_pct": -0.78,
+      "last_pnl_pct": -1.17,
       "model": null,
       "notional": 4758.45,
       "opened_at": "2026-12-16T20:10:34.829047+05:30",
@@ -1629,7 +1684,7 @@
       "client_order_id": "art-145520960-32038",
       "confidence": null,
       "entry_price": 348.04,
-      "last_pnl_pct": -0.49,
+      "last_pnl_pct": -1.4,
       "model": null,
       "notional": 4872.56,
       "opened_at": "2026-12-16T20:10:38.749392+05:30",
@@ -1657,7 +1712,7 @@
       "client_order_id": "art-145520982-32028",
       "confidence": null,
       "entry_price": 123.015,
-      "last_pnl_pct": -2.69,
+      "last_pnl_pct": -3.23,
       "model": null,
       "notional": 4920.6,
       "opened_at": "2026-12-16T20:10:28.986429+05:30",
@@ -1668,34 +1723,6 @@
       "score": 1.918,
       "sector": null,
       "source_class": "benzinga other",
-      "spy_entry": 691.76
-    },
-    "ORCL": {
-      "article": {
-        "headline": "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions",
-        "id": "145520971",
-        "published": "2026-12-16T14:31:45Z",
-        "source": "fiscal.ai",
-        "url": "https://www.prnewswire.com/news-releases/obviogo-brings-critical-decentralized-trial-capabilities-to-oracle-clinical-one-302967004.html"
-      },
-      "bracket": {
-        "stop": 108.22,
-        "target": 123.03
-      },
-      "client_order_id": "art-145520971-32037",
-      "confidence": null,
-      "entry_price": 113.915,
-      "last_pnl_pct": -4.2,
-      "model": null,
-      "notional": 5012.26,
-      "opened_at": "2026-12-16T20:10:37.769599+05:30",
-      "order_id": "4847e4a9-b1c6-4cbe-96b6-b60d4b1718ac",
-      "qty": "44",
-      "rationale": "pr newswire reported \"Oracle Collaborates with ObvioHealth for Clinical Trial Solutions\" (score 1.457, source weight 1.00).",
-      "reason_source": "template",
-      "score": 1.457,
-      "sector": null,
-      "source_class": "pr newswire",
       "spy_entry": 691.76
     },
     "PANW": {
@@ -1713,7 +1740,7 @@
       "client_order_id": "art-145463571-32032",
       "confidence": null,
       "entry_price": 451.63,
-      "last_pnl_pct": 0.29,
+      "last_pnl_pct": -1.34,
       "model": null,
       "notional": 4967.93,
       "opened_at": "2026-12-16T20:10:32.929843+05:30",
@@ -1741,7 +1768,7 @@
       "client_order_id": "art-145449878-32029",
       "confidence": null,
       "entry_price": 151.28,
-      "last_pnl_pct": 1.45,
+      "last_pnl_pct": 0.92,
       "model": null,
       "notional": 4992.24,
       "opened_at": "2026-12-16T20:10:29.931401+05:30",
@@ -1769,7 +1796,7 @@
       "client_order_id": "art-145521956-32027",
       "confidence": null,
       "entry_price": 336.08,
-      "last_pnl_pct": 0.01,
+      "last_pnl_pct": 0.24,
       "model": null,
       "notional": 4705.12,
       "opened_at": "2026-12-16T20:10:27.917908+05:30",
@@ -1783,7 +1810,7 @@
       "spy_entry": 691.76
     }
   },
-  "updated_at": "2026-12-16T21:30:15.594546+05:30",
+  "updated_at": "2026-12-16T21:50:10.967796+05:30",
   "used_articles": [
     "144435493",
     "144345167",
