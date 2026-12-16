@@ -33,8 +33,11 @@ with the workflow active and the cron valid. Rather than trust a scheduler that 
 run, `driver.yml` does the scheduling itself. One manual dispatch starts a job that ticks
 every 20 minutes while the US market is open, sends the 7:50 pm IST report once, commits
 `state.json`, and then starts the next job; the chain stops on its own after 18 December.
-`tick.yml` keeps its cron and shares the same concurrency group, so if GitHub's scheduler
-ever starts working the two never run at the same time.
+
+The driver is the only clock. `tick.yml` and `daily-report.yml` are manual-only now: their
+crons were removed once it was clear that a second scheduler bought nothing and queued runs
+behind the driver. All three workflows still share one concurrency group, so a manual run
+can never overlap a driver tick.
 
 ## What the system does on every tick
 

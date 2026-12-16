@@ -1,13 +1,9 @@
 name: pilot-tick
 
-# Every 20 minutes through the US session plus pre-open and after-close passes.
-# 13:00-21:59 UTC = 6:30 pm - 3:30 am IST = 8:00 am - 4:59 pm ET (EST, December).
-# Two extra runs on Friday at 15:45 and 15:52 ET close everything for the window end.
+# Manual runs only. pilot-driver.yml is the clock: it ticks every 20 minutes through the
+# US session and hands off to the next job, so there is exactly one scheduler. GitHub's
+# own cron never fired for this repository for a whole evening, which is why it is not used.
 on:
-  schedule:
-    - cron: "*/20 13-21 * * 1-5"
-    - cron: "45 20 * * 5"
-    - cron: "52 20 * * 5"
   workflow_dispatch:
 
 # One run at a time across tick and report: they share state.json.
