@@ -69,7 +69,12 @@ jobs:
               git pull --rebase --autostash -q || true
               git push -q || true
             fi
-            if [ "$i" -lt 17 ]; then sleep 1200; fi
+            # Sleep to the next :00/:20/:40 boundary rather than a flat 20 minutes, so the
+            # cycles land on the slots the code documents and are not recorded as late.
+            if [ "$i" -lt 17 ]; then
+              now=$(date -u +%s)
+              sleep $(( (now / 1200 + 1) * 1200 - now ))
+            fi
           done
       - name: Start the next driver job
         if: always()
