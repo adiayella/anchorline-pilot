@@ -617,6 +617,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-16T22:10:07.797950+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.07,
+      "buffer": 4982.22,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 47312.46,
+      "cash_after_orders": 47312.46,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 99644.3,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-16T22:10:11.735696+05:30",
+      "biggest": "QCOM",
+      "biggest_pct": 5.07,
+      "buffer": 4983.92,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 47312.46,
+      "cash_after_orders": 47312.46,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 99678.44,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -1157,6 +1193,12 @@
       "gap_min": 19.8,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-16T22:10:01.089588+05:30",
+      "gap_min": 19.8,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -1164,7 +1206,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-16T21:50:10.965769+05:30",
+  "last_tick": "2026-12-16T22:10:11.735771+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -1192,10 +1234,10 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-16T21:50:10.965773+05:30",
-    "buying_power": 146896.61,
+    "as_of": "2026-12-16T22:10:11.735777+05:30",
+    "buying_power": 146990.9,
     "cash": 47312.46,
-    "equity": 99584.15,
+    "equity": 99678.44,
     "last_equity": 100703.65264613423,
     "open_orders": [
       {
@@ -1311,81 +1353,81 @@
     ],
     "positions": [
       {
-        "market_value": 4948.8,
+        "market_value": 4954.2,
         "qty": "60",
         "symbol": "BABA",
-        "unrealized_pl": -37.2,
-        "unrealized_plpc": -0.00746
+        "unrealized_pl": -31.8,
+        "unrealized_plpc": -0.00638
       },
       {
-        "market_value": 4835.145,
+        "market_value": 4880.61,
         "qty": "21",
         "symbol": "CRWD",
-        "unrealized_pl": -84.525,
-        "unrealized_plpc": -0.01718
+        "unrealized_pl": -39.06,
+        "unrealized_plpc": -0.00794
       },
       {
-        "market_value": 4926.515,
+        "market_value": 4922.01,
         "qty": "17",
         "symbol": "JPM",
-        "unrealized_pl": 10.865006,
-        "unrealized_plpc": 0.00221
+        "unrealized_pl": 6.360006,
+        "unrealized_plpc": 0.00129
       },
       {
-        "market_value": 3997.575,
+        "market_value": 3999.5781,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": -4.965,
-        "unrealized_plpc": -0.00124
+        "unrealized_pl": -2.9619,
+        "unrealized_plpc": -0.00074
       },
       {
-        "market_value": 4630.67,
+        "market_value": 4654.705,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": -1.98,
-        "unrealized_plpc": -0.00043
+        "unrealized_pl": 22.055,
+        "unrealized_plpc": 0.00476
       },
       {
-        "market_value": 4704.6,
+        "market_value": 4696.89,
         "qty": "6",
         "symbol": "MU",
-        "unrealized_pl": -55.89,
-        "unrealized_plpc": -0.01174
+        "unrealized_pl": -63.6,
+        "unrealized_plpc": -0.01336
       },
       {
-        "market_value": 4797.1392,
+        "market_value": 4801.02,
         "qty": "14",
         "symbol": "NET",
-        "unrealized_pl": -67.8608,
-        "unrealized_plpc": -0.01395
+        "unrealized_pl": -63.98,
+        "unrealized_plpc": -0.01315
       },
       {
-        "market_value": 4767.588,
+        "market_value": 4758.8,
         "qty": "40",
         "symbol": "NVDA",
-        "unrealized_pl": -154.702,
-        "unrealized_plpc": -0.03143
+        "unrealized_pl": -163.49,
+        "unrealized_plpc": -0.03321
       },
       {
-        "market_value": 4903.47,
+        "market_value": 4912.655,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": -66.469997,
-        "unrealized_plpc": -0.01337
+        "unrealized_pl": -57.284997,
+        "unrealized_plpc": -0.01153
       },
       {
-        "market_value": 5040.4926,
+        "market_value": 5058.24,
         "qty": "33",
         "symbol": "QCOM",
-        "unrealized_pl": 43.312599,
-        "unrealized_plpc": 0.00867
+        "unrealized_pl": 61.059999,
+        "unrealized_plpc": 0.01222
       },
       {
-        "market_value": 4722.62,
+        "market_value": 4731.86,
         "qty": "14",
         "symbol": "UNH",
-        "unrealized_pl": 11.930002,
-        "unrealized_plpc": 0.00253
+        "unrealized_pl": 21.170002,
+        "unrealized_plpc": 0.00449
       }
     ]
   },
@@ -1516,7 +1558,7 @@
       "client_order_id": "art-145496877-32031",
       "confidence": null,
       "entry_price": 83.06,
-      "last_pnl_pct": -0.76,
+      "last_pnl_pct": -0.67,
       "model": null,
       "notional": 4983.6,
       "opened_at": "2026-12-16T20:10:31.898818+05:30",
@@ -1544,7 +1586,7 @@
       "client_order_id": "art-145521908-32035",
       "confidence": null,
       "entry_price": 234.275,
-      "last_pnl_pct": -1.72,
+      "last_pnl_pct": -0.91,
       "model": null,
       "notional": 4919.78,
       "opened_at": "2026-12-16T20:10:35.767885+05:30",
@@ -1572,7 +1614,7 @@
       "client_order_id": "art-145521893-32036",
       "confidence": null,
       "entry_price": 289.08,
-      "last_pnl_pct": 0.22,
+      "last_pnl_pct": 0.09,
       "model": null,
       "notional": 4914.36,
       "opened_at": "2026-12-16T20:10:36.815586+05:30",
@@ -1600,7 +1642,7 @@
       "client_order_id": "art-145520959-32030",
       "confidence": null,
       "entry_price": 1332.63,
-      "last_pnl_pct": -0.12,
+      "last_pnl_pct": -0.07,
       "model": null,
       "notional": 3997.89,
       "opened_at": "2026-12-16T20:10:30.935661+05:30",
@@ -1628,7 +1670,7 @@
       "client_order_id": "art-145520957-32033",
       "confidence": null,
       "entry_price": 421.035,
-      "last_pnl_pct": -0.04,
+      "last_pnl_pct": 0.46,
       "model": null,
       "notional": 4631.39,
       "opened_at": "2026-12-16T20:10:33.887444+05:30",
@@ -1656,7 +1698,7 @@
       "client_order_id": "art-145520961-32034",
       "confidence": null,
       "entry_price": 793.075,
-      "last_pnl_pct": -1.17,
+      "last_pnl_pct": -1.39,
       "model": null,
       "notional": 4758.45,
       "opened_at": "2026-12-16T20:10:34.829047+05:30",
@@ -1684,7 +1726,7 @@
       "client_order_id": "art-145520960-32038",
       "confidence": null,
       "entry_price": 348.04,
-      "last_pnl_pct": -1.4,
+      "last_pnl_pct": -1.36,
       "model": null,
       "notional": 4872.56,
       "opened_at": "2026-12-16T20:10:38.749392+05:30",
@@ -1712,7 +1754,7 @@
       "client_order_id": "art-145520982-32028",
       "confidence": null,
       "entry_price": 123.015,
-      "last_pnl_pct": -3.23,
+      "last_pnl_pct": -3.37,
       "model": null,
       "notional": 4920.6,
       "opened_at": "2026-12-16T20:10:28.986429+05:30",
@@ -1740,7 +1782,7 @@
       "client_order_id": "art-145463571-32032",
       "confidence": null,
       "entry_price": 451.63,
-      "last_pnl_pct": -1.34,
+      "last_pnl_pct": -1.38,
       "model": null,
       "notional": 4967.93,
       "opened_at": "2026-12-16T20:10:32.929843+05:30",
@@ -1768,7 +1810,7 @@
       "client_order_id": "art-145449878-32029",
       "confidence": null,
       "entry_price": 151.28,
-      "last_pnl_pct": 0.92,
+      "last_pnl_pct": 1.16,
       "model": null,
       "notional": 4992.24,
       "opened_at": "2026-12-16T20:10:29.931401+05:30",
@@ -1796,7 +1838,7 @@
       "client_order_id": "art-145521956-32027",
       "confidence": null,
       "entry_price": 336.08,
-      "last_pnl_pct": 0.24,
+      "last_pnl_pct": 0.47,
       "model": null,
       "notional": 4705.12,
       "opened_at": "2026-12-16T20:10:27.917908+05:30",
@@ -1810,7 +1852,7 @@
       "spy_entry": 691.76
     }
   },
-  "updated_at": "2026-12-16T21:50:10.967796+05:30",
+  "updated_at": "2026-12-16T22:10:11.737890+05:30",
   "used_articles": [
     "144435493",
     "144345167",
