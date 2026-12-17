@@ -321,6 +321,13 @@
       "kind": "close-submitted",
       "order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
       "symbol": "LLY"
+    },
+    {
+      "at": "2026-12-17T20:50:19.830831+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; -1.01% vs SPY +2.93% = -3.94% excess; benzinga other weight 1.026 -> 0.994",
+      "kind": "close",
+      "order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
+      "symbol": "LLY"
     }
   ],
   "checks": [
@@ -1354,6 +1361,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-17T20:50:19.830952+05:30",
+      "biggest": "COST",
+      "biggest_pct": 5.0,
+      "buffer": 5095.25,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 42006.52,
+      "cash_after_orders": 42006.52,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101904.94,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-17T20:50:21.921814+05:30",
+      "biggest": "COST",
+      "biggest_pct": 5.0,
+      "buffer": 5094.87,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 42006.52,
+      "cash_after_orders": 42006.52,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101897.39,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -1843,6 +1886,29 @@
       "symbol": "JPM",
       "weight_after": 0.921,
       "weight_before": 0.916
+    },
+    {
+      "article": {
+        "headline": "Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo",
+        "id": "145520959",
+        "published": "2026-12-16T14:31:34Z",
+        "source": "fiscal.ai",
+        "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70403236-d-i-s-r-e-g-a-r-d-eli-lilly-and-company-008.htm"
+      },
+      "close_order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:50:19.830769+05:30",
+      "entry_notional": 3997.89,
+      "entry_price": 1332.63,
+      "excess_return_pct": -3.94,
+      "exit_price": 1319.13,
+      "opened_at": "2026-12-16T20:10:30.935661+05:30",
+      "return_pct": -1.01,
+      "source": "benzinga other",
+      "spy_return_pct": 2.93,
+      "symbol": "LLY",
+      "weight_after": 0.994,
+      "weight_before": 1.026
     }
   ],
   "condition_ranges": {
@@ -2220,6 +2286,12 @@
       "gap_min": 18.8,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-17T20:50:01.616104+05:30",
+      "gap_min": 19.4,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -2227,7 +2299,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-17T20:30:38.206976+05:30",
+  "last_tick": "2026-12-17T20:50:21.921916+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -2262,10 +2334,10 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-17T20:30:38.206981+05:30",
-    "buying_power": 143663.99,
+    "as_of": "2026-12-17T20:50:21.921920+05:30",
+    "buying_power": 143903.91,
     "cash": 42006.52,
-    "equity": 101657.47,
+    "equity": 101897.39,
     "last_equity": 100388.29,
     "open_orders": [
       {
@@ -2391,88 +2463,88 @@
     ],
     "positions": [
       {
-        "market_value": 4825.75,
+        "market_value": 4894.7,
         "qty": "10",
         "symbol": "AMD",
-        "unrealized_pl": 34.55,
-        "unrealized_plpc": 0.00721
+        "unrealized_pl": 103.5,
+        "unrealized_plpc": 0.0216
       },
       {
-        "market_value": 4963.595,
+        "market_value": 4961.84,
         "qty": "13",
         "symbol": "AVGO",
-        "unrealized_pl": 128.505,
-        "unrealized_plpc": 0.02658
+        "unrealized_pl": 126.75,
+        "unrealized_plpc": 0.02621
       },
       {
-        "market_value": 5017.2,
+        "market_value": 5047.2,
         "qty": "60",
         "symbol": "BABA",
-        "unrealized_pl": -13.60002,
-        "unrealized_plpc": -0.0027
+        "unrealized_pl": 16.39998,
+        "unrealized_plpc": 0.00326
       },
       {
-        "market_value": 5070.575,
+        "market_value": 5094.6,
         "qty": "5",
         "symbol": "COST",
-        "unrealized_pl": 9.665,
-        "unrealized_plpc": 0.00191
+        "unrealized_pl": 33.69,
+        "unrealized_plpc": 0.00666
       },
       {
-        "market_value": 4879.75,
+        "market_value": 4899.625,
         "qty": "25",
         "symbol": "CVX",
-        "unrealized_pl": -4.75,
-        "unrealized_plpc": -0.00097
+        "unrealized_pl": 15.125,
+        "unrealized_plpc": 0.0031
       },
       {
-        "market_value": 4868.22,
+        "market_value": 4864.44,
         "qty": "6",
         "symbol": "GS",
-        "unrealized_pl": 25.14,
-        "unrealized_plpc": 0.00519
+        "unrealized_pl": 21.36,
+        "unrealized_plpc": 0.00441
       },
       {
-        "market_value": 4784.78,
+        "market_value": 4792.48,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": -5.020004,
-        "unrealized_plpc": -0.00105
+        "unrealized_pl": 2.679996,
+        "unrealized_plpc": 0.00056
       },
       {
-        "market_value": 5071.43,
+        "market_value": 5090.82,
         "qty": "14",
         "symbol": "NET",
-        "unrealized_pl": 60.41,
-        "unrealized_plpc": 0.01206
+        "unrealized_pl": 79.8,
+        "unrealized_plpc": 0.01592
       },
       {
-        "market_value": 5066.54,
+        "market_value": 5056.09,
         "qty": "38",
         "symbol": "NVDA",
-        "unrealized_pl": 19.38,
-        "unrealized_plpc": 0.00384
+        "unrealized_pl": 8.93,
+        "unrealized_plpc": 0.00177
       },
       {
-        "market_value": 5018.255,
+        "market_value": 5075.18,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": 16.995,
-        "unrealized_plpc": 0.0034
+        "unrealized_pl": 73.92,
+        "unrealized_plpc": 0.01478
       },
       {
-        "market_value": 5061.87,
+        "market_value": 5074.74,
         "qty": "198",
         "symbol": "PFE",
-        "unrealized_pl": -4.510044,
-        "unrealized_plpc": -0.00089
+        "unrealized_pl": 8.359956,
+        "unrealized_plpc": 0.00165
       },
       {
-        "market_value": 5023.86,
+        "market_value": 5040.6,
         "qty": "93",
         "symbol": "PYPL",
-        "unrealized_pl": -1.82001,
-        "unrealized_plpc": -0.00036
+        "unrealized_pl": 14.91999,
+        "unrealized_plpc": 0.00297
       }
     ]
   },
@@ -2489,14 +2561,14 @@
       "wins": 0
     },
     "benzinga other": {
-      "avg_excess_pct": 1.14,
-      "avg_return_pct": 2.57,
-      "closed": 8,
+      "avg_excess_pct": 0.58,
+      "avg_return_pct": 2.17,
+      "closed": 9,
       "prior": 0.85,
       "prior_reason": "General Benzinga coverage, recaps and movers lists: often repeats news already in the price.",
-      "total_excess_pct": 9.12,
-      "total_return_pct": 20.56,
-      "weight": 1.026,
+      "total_excess_pct": 5.18,
+      "total_return_pct": 19.55,
+      "weight": 0.994,
       "wins": 3
     },
     "business wire": {
@@ -2603,7 +2675,7 @@
       "client_order_id": "art-146454805-18469",
       "confidence": null,
       "entry_price": 478.265,
-      "last_pnl_pct": 1.07,
+      "last_pnl_pct": 2.13,
       "model": null,
       "notional": 4782.65,
       "opened_at": "2026-12-17T20:11:09.388346+05:30",
@@ -2631,7 +2703,7 @@
       "client_order_id": "art-146368017-18473",
       "confidence": null,
       "entry_price": 371.865,
-      "last_pnl_pct": 2.95,
+      "last_pnl_pct": 2.67,
       "model": null,
       "notional": 4834.24,
       "opened_at": "2026-12-17T20:11:13.277600+05:30",
@@ -2659,7 +2731,7 @@
       "client_order_id": "art-146423258-18472",
       "confidence": null,
       "entry_price": 83.81,
-      "last_pnl_pct": -0.24,
+      "last_pnl_pct": 0.33,
       "model": null,
       "notional": 5028.6,
       "opened_at": "2026-12-17T20:11:12.500521+05:30",
@@ -2687,7 +2759,7 @@
       "client_order_id": "art-146455988-18467",
       "confidence": null,
       "entry_price": 1011.23,
-      "last_pnl_pct": 0.21,
+      "last_pnl_pct": 0.67,
       "model": null,
       "notional": 5056.15,
       "opened_at": "2026-12-17T20:11:07.914474+05:30",
@@ -2715,7 +2787,7 @@
       "client_order_id": "art-146454810-18465",
       "confidence": null,
       "entry_price": 195.23,
-      "last_pnl_pct": -0.1,
+      "last_pnl_pct": 0.31,
       "model": null,
       "notional": 4880.75,
       "opened_at": "2026-12-17T20:11:05.440594+05:30",
@@ -2743,7 +2815,7 @@
       "client_order_id": "art-146342835-18469",
       "confidence": null,
       "entry_price": 806.71,
-      "last_pnl_pct": 0.66,
+      "last_pnl_pct": 0.44,
       "model": null,
       "notional": 4840.26,
       "opened_at": "2026-12-17T20:11:10.140972+05:30",
@@ -2755,36 +2827,6 @@
       "sector": null,
       "source_class": "benzinga other",
       "spy_entry": 707.885
-    },
-    "LLY": {
-      "article": {
-        "headline": "Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo",
-        "id": "145520959",
-        "published": "2026-12-16T14:31:34Z",
-        "source": "fiscal.ai",
-        "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70403236-d-i-s-r-e-g-a-r-d-eli-lilly-and-company-008.htm"
-      },
-      "bracket": {
-        "stop": 1266.0,
-        "target": 1439.24
-      },
-      "client_order_id": "art-145520959-32030",
-      "closing_order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
-      "closing_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
-      "confidence": null,
-      "entry_price": 1332.63,
-      "last_pnl_pct": -1.12,
-      "model": null,
-      "notional": 3997.89,
-      "opened_at": "2026-12-16T20:10:30.935661+05:30",
-      "order_id": "6879b8ea-cd26-4083-b4bb-0c3062927004",
-      "qty": "3",
-      "rationale": "benzinga other reported \"Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo\" (score 1.781, source weight 0.94).",
-      "reason_source": "template",
-      "score": 1.781,
-      "sector": null,
-      "source_class": "benzinga other",
-      "spy_entry": 691.76
     },
     "MSFT": {
       "article": {
@@ -2801,7 +2843,7 @@
       "client_order_id": "art-146454808-18465",
       "confidence": null,
       "entry_price": 435.36,
-      "last_pnl_pct": -0.12,
+      "last_pnl_pct": 0.06,
       "model": null,
       "notional": 4788.96,
       "opened_at": "2026-12-17T20:11:06.169475+05:30",
@@ -2829,7 +2871,7 @@
       "client_order_id": "art-146368519-18466",
       "confidence": null,
       "entry_price": 357.15,
-      "last_pnl_pct": 1.28,
+      "last_pnl_pct": 1.59,
       "model": null,
       "notional": 5000.1,
       "opened_at": "2026-12-17T20:11:07.146458+05:30",
@@ -2857,7 +2899,7 @@
       "client_order_id": "art-146454826-18468",
       "confidence": null,
       "entry_price": 132.77,
-      "last_pnl_pct": 0.53,
+      "last_pnl_pct": 0.17,
       "model": null,
       "notional": 5045.26,
       "opened_at": "2026-12-17T20:11:08.646485+05:30",
@@ -2885,7 +2927,7 @@
       "client_order_id": "art-146455997-18473",
       "confidence": null,
       "entry_price": 454.285,
-      "last_pnl_pct": 0.47,
+      "last_pnl_pct": 1.46,
       "model": null,
       "notional": 4997.14,
       "opened_at": "2026-12-17T20:11:14.015569+05:30",
@@ -2913,7 +2955,7 @@
       "client_order_id": "art-146456016-18470",
       "confidence": null,
       "entry_price": 25.575,
-      "last_pnl_pct": -0.11,
+      "last_pnl_pct": 0.17,
       "model": null,
       "notional": 5063.85,
       "opened_at": "2026-12-17T20:11:10.923949+05:30",
@@ -2941,7 +2983,7 @@
       "client_order_id": "art-146456011-18471",
       "confidence": null,
       "entry_price": 54.03,
-      "last_pnl_pct": -0.01,
+      "last_pnl_pct": 0.3,
       "model": null,
       "notional": 5024.79,
       "opened_at": "2026-12-17T20:11:11.721439+05:30",
@@ -2955,7 +2997,7 @@
       "spy_entry": 707.885
     }
   },
-  "updated_at": "2026-12-17T20:30:38.211872+05:30",
+  "updated_at": "2026-12-17T20:50:21.925273+05:30",
   "used_articles": [
     "144435493",
     "144345167",
