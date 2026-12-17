@@ -307,6 +307,20 @@
       "kind": "open",
       "order_id": "36bbb5cf-ba02-4f9a-bb27-9204d40b19ad",
       "symbol": "PANW"
+    },
+    {
+      "at": "2026-12-17T20:30:22.051583+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +2.29% vs SPY +2.70% = -0.42% excess; benzinga analyst weight 0.916 -> 0.921",
+      "kind": "close",
+      "order_id": "404e24ca-2d59-4492-ab8c-bab52c674bf0",
+      "symbol": "JPM"
+    },
+    {
+      "at": "2026-12-17T20:30:31.977309+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "kind": "close-submitted",
+      "order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
+      "symbol": "LLY"
     }
   ],
   "checks": [
@@ -1304,6 +1318,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-17T20:30:10.038463+05:30",
+      "biggest": "NET",
+      "biggest_pct": 4.99,
+      "buffer": 5085.73,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 33022.4,
+      "cash_after_orders": 33022.4,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101714.68,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-17T20:30:38.206881+05:30",
+      "biggest": "NET",
+      "biggest_pct": 4.99,
+      "buffer": 5082.87,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 42006.52,
+      "cash_after_orders": 42006.52,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101657.47,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -1770,6 +1820,29 @@
       "symbol": "UNH",
       "weight_after": 1.026,
       "weight_before": 1.038
+    },
+    {
+      "article": {
+        "headline": "JPMorgan Chase Updates Analyst Rating for EssilorLuxottica",
+        "id": "145521893",
+        "published": "2026-12-16T14:32:11Z",
+        "source": "fiscal.ai",
+        "url": "https://www.finanzen.at/nachrichten/aktien/analyse-flash-jpmorgan-senkt-essilorluxottica-ziel-auf-280-euro-overweight-1036843404"
+      },
+      "close_order_id": "404e24ca-2d59-4492-ab8c-bab52c674bf0",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:30:22.051522+05:30",
+      "entry_notional": 4914.36,
+      "entry_price": 289.08,
+      "excess_return_pct": -0.42,
+      "exit_price": 295.69,
+      "opened_at": "2026-12-16T20:10:36.815586+05:30",
+      "return_pct": 2.29,
+      "source": "benzinga analyst",
+      "spy_return_pct": 2.7,
+      "symbol": "JPM",
+      "weight_after": 0.921,
+      "weight_before": 0.916
     }
   ],
   "condition_ranges": {
@@ -2141,6 +2214,12 @@
       "gap_min": 1079.9,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-17T20:30:01.038188+05:30",
+      "gap_min": 18.8,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -2148,7 +2227,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-17T20:11:14.812510+05:30",
+  "last_tick": "2026-12-17T20:30:38.206976+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -2183,12 +2262,42 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-17T20:11:14.812515+05:30",
-    "buying_power": 134360.74,
-    "cash": 38093.48,
-    "equity": 101338.61,
+    "as_of": "2026-12-17T20:30:38.206981+05:30",
+    "buying_power": 143663.99,
+    "cash": 42006.52,
+    "equity": 101657.47,
     "last_equity": 100388.29,
     "open_orders": [
+      {
+        "id": "45ce2fdb-876b-4c6b-aef0-db32887e6502",
+        "limit_price": "58.35",
+        "order_class": "bracket",
+        "qty": "93",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "PYPL",
+        "type": "limit"
+      },
+      {
+        "id": "889cac31-a4d0-4f3d-a282-6c0c3310bbad",
+        "limit_price": "90.51",
+        "order_class": "bracket",
+        "qty": "60",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "BABA",
+        "type": "limit"
+      },
+      {
+        "id": "6850eec8-bdac-4eed-9b05-e3b940226a23",
+        "limit_price": "401.61",
+        "order_class": "bracket",
+        "qty": "13",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "AVGO",
+        "type": "limit"
+      },
       {
         "id": "eaf02d5c-e380-4432-84ad-8db58f3264c1",
         "limit_price": "27.62",
@@ -2210,26 +2319,6 @@
         "type": "limit"
       },
       {
-        "id": "77362357-6567-4ab6-82a8-6a10beadb12e",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "13",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "AVGO",
-        "type": "market"
-      },
-      {
-        "id": "771acba0-90af-4468-89b5-fa45659b2db2",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "60",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "BABA",
-        "type": "market"
-      },
-      {
         "id": "59324549-77dd-4236-b0fc-1d4c7ea1b2b0",
         "limit_price": "871.25",
         "order_class": "bracket",
@@ -2238,16 +2327,6 @@
         "stop_price": null,
         "symbol": "GS",
         "type": "limit"
-      },
-      {
-        "id": "8a45ed5e-136e-41dd-8f04-db4ae25e1f46",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "93",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "PYPL",
-        "type": "market"
       },
       {
         "id": "a076f241-f6a5-46c1-bf58-f394495268cd",
@@ -2312,115 +2391,101 @@
     ],
     "positions": [
       {
-        "market_value": 4782.4,
+        "market_value": 4825.75,
         "qty": "10",
         "symbol": "AMD",
-        "unrealized_pl": -8.8,
-        "unrealized_plpc": -0.00184
+        "unrealized_pl": 34.55,
+        "unrealized_plpc": 0.00721
       },
       {
-        "market_value": 2602.215,
-        "qty": "7",
+        "market_value": 4963.595,
+        "qty": "13",
         "symbol": "AVGO",
-        "unrealized_pl": -1.295,
-        "unrealized_plpc": -0.0005
+        "unrealized_pl": 128.505,
+        "unrealized_plpc": 0.02658
       },
       {
-        "market_value": 2514.6,
-        "qty": "30",
+        "market_value": 5017.2,
+        "qty": "60",
         "symbol": "BABA",
-        "unrealized_pl": -0.9,
-        "unrealized_plpc": -0.00036
+        "unrealized_pl": -13.60002,
+        "unrealized_plpc": -0.0027
       },
       {
-        "market_value": 5058.575,
+        "market_value": 5070.575,
         "qty": "5",
         "symbol": "COST",
-        "unrealized_pl": -2.335,
-        "unrealized_plpc": -0.00046
+        "unrealized_pl": 9.665,
+        "unrealized_plpc": 0.00191
       },
       {
-        "market_value": 4883.5,
+        "market_value": 4879.75,
         "qty": "25",
         "symbol": "CVX",
-        "unrealized_pl": -1.0,
-        "unrealized_plpc": -0.0002
+        "unrealized_pl": -4.75,
+        "unrealized_plpc": -0.00097
       },
       {
-        "market_value": 4842.3,
+        "market_value": 4868.22,
         "qty": "6",
         "symbol": "GS",
-        "unrealized_pl": -0.78,
-        "unrealized_plpc": -0.00016
+        "unrealized_pl": 25.14,
+        "unrealized_plpc": 0.00519
       },
       {
-        "market_value": 5014.15,
-        "qty": "17",
-        "symbol": "JPM",
-        "unrealized_pl": 98.500006,
-        "unrealized_plpc": 0.02004
-      },
-      {
-        "market_value": 3955.83,
-        "qty": "3",
-        "symbol": "LLY",
-        "unrealized_pl": -46.71,
-        "unrealized_plpc": -0.01167
-      },
-      {
-        "market_value": 4788.245,
+        "market_value": 4784.78,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": -1.555004,
-        "unrealized_plpc": -0.00032
+        "unrealized_pl": -5.020004,
+        "unrealized_plpc": -0.00105
       },
       {
-        "market_value": 5000.24,
+        "market_value": 5071.43,
         "qty": "14",
         "symbol": "NET",
-        "unrealized_pl": -10.78,
-        "unrealized_plpc": -0.00215
+        "unrealized_pl": 60.41,
+        "unrealized_plpc": 0.01206
       },
       {
-        "market_value": 5041.46,
+        "market_value": 5066.54,
         "qty": "38",
         "symbol": "NVDA",
-        "unrealized_pl": -5.7,
-        "unrealized_plpc": -0.00113
+        "unrealized_pl": 19.38,
+        "unrealized_plpc": 0.00384
       },
       {
-        "market_value": 4993.615,
+        "market_value": 5018.255,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": -7.645,
-        "unrealized_plpc": -0.00153
+        "unrealized_pl": 16.995,
+        "unrealized_plpc": 0.0034
       },
       {
-        "market_value": 5064.84,
+        "market_value": 5061.87,
         "qty": "198",
         "symbol": "PFE",
-        "unrealized_pl": -1.540044,
-        "unrealized_plpc": -0.0003
+        "unrealized_pl": -4.510044,
+        "unrealized_plpc": -0.00089
       },
       {
-        "market_value": 4700.61,
-        "qty": "87",
+        "market_value": 5023.86,
+        "qty": "93",
         "symbol": "PYPL",
-        "unrealized_pl": -0.87,
-        "unrealized_plpc": -0.00019
+        "unrealized_pl": -1.82001,
+        "unrealized_plpc": -0.00036
       }
     ]
   },
   "sources": {
     "benzinga analyst": {
-      "avg_excess_pct": -2.18,
-      "avg_return_pct": -1.66,
-      "closed": 4,
+      "avg_excess_pct": -1.83,
+      "avg_return_pct": -0.87,
+      "closed": 5,
       "prior": 1.05,
       "prior_reason": "Analyst rating and price-target changes via Alpaca's Benzinga feed: specific, dated, and known to move a stock on the day.",
-      "total_excess_pct": -8.73,
-      "total_return_pct": -6.63,
-      "weight": 0.916,
+      "total_excess_pct": -9.15,
+      "total_return_pct": -4.34,
+      "weight": 0.921,
       "wins": 0
     },
     "benzinga other": {
@@ -2538,11 +2603,12 @@
       "client_order_id": "art-146454805-18469",
       "confidence": null,
       "entry_price": 478.265,
+      "last_pnl_pct": 1.07,
       "model": null,
       "notional": 4782.65,
       "opened_at": "2026-12-17T20:11:09.388346+05:30",
       "order_id": "6ba8946f-a103-4797-bbea-7474dc0210d3",
-      "qty": 10,
+      "qty": "10",
       "rationale": "benzinga other reported \"AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Export Restrictions to China\" (score 1.494, source weight 1.03).",
       "reason_source": "template",
       "score": 1.494,
@@ -2565,11 +2631,12 @@
       "client_order_id": "art-146368017-18473",
       "confidence": null,
       "entry_price": 371.865,
+      "last_pnl_pct": 2.95,
       "model": null,
       "notional": 4834.24,
       "opened_at": "2026-12-17T20:11:13.277600+05:30",
       "order_id": "77362357-6567-4ab6-82a8-6a10beadb12e",
-      "qty": 13,
+      "qty": "13",
       "rationale": "benzinga other reported \"Reports of SpaceX-Broadcom AI Chip Partnership Denied\" (score 1.446, source weight 1.03).",
       "reason_source": "template",
       "score": 1.446,
@@ -2592,11 +2659,12 @@
       "client_order_id": "art-146423258-18472",
       "confidence": null,
       "entry_price": 83.81,
+      "last_pnl_pct": -0.24,
       "model": null,
       "notional": 5028.6,
       "opened_at": "2026-12-17T20:11:12.500521+05:30",
       "order_id": "771acba0-90af-4468-89b5-fa45659b2db2",
-      "qty": 60,
+      "qty": "60",
       "rationale": "benzinga other reported \"Alibaba Among Chinese AI Firms Seeking to Reduce Memory Chip Procurement from Samsung and SK Hynix\" (score 1.45, source weight 1.03).",
       "reason_source": "template",
       "score": 1.45,
@@ -2619,11 +2687,12 @@
       "client_order_id": "art-146455988-18467",
       "confidence": null,
       "entry_price": 1011.23,
+      "last_pnl_pct": 0.21,
       "model": null,
       "notional": 5056.15,
       "opened_at": "2026-12-17T20:11:07.914474+05:30",
       "order_id": "af77fb6b-10c4-47fd-9bad-3c9d06d6d7aa",
-      "qty": 5,
+      "qty": "5",
       "rationale": "benzinga other reported \"Costco Executive Vice President Sells $2.06 Million in Shares\" (score 1.495, source weight 1.03).",
       "reason_source": "template",
       "score": 1.495,
@@ -2646,11 +2715,12 @@
       "client_order_id": "art-146454810-18465",
       "confidence": null,
       "entry_price": 195.23,
+      "last_pnl_pct": -0.1,
       "model": null,
       "notional": 4880.75,
       "opened_at": "2026-12-17T20:11:05.440594+05:30",
       "order_id": "5ae466f9-4ac5-4fdd-a6d0-775ddd4d36ee",
-      "qty": 25,
+      "qty": "25",
       "rationale": "business wire reported \"Chevron CEO Mike Wirth to Participate in Goldman Sachs Energy, CleanTech & Utilities Conference 2027\" (score 1.749, source weight 1.00).",
       "reason_source": "template",
       "score": 1.749,
@@ -2673,45 +2743,18 @@
       "client_order_id": "art-146342835-18469",
       "confidence": null,
       "entry_price": 806.71,
+      "last_pnl_pct": 0.66,
       "model": null,
       "notional": 4840.26,
       "opened_at": "2026-12-17T20:11:10.140972+05:30",
       "order_id": "50f4b994-a6e6-42fb-a6b6-9e7e7ec58d0f",
-      "qty": 6,
+      "qty": "6",
       "rationale": "benzinga other reported \"Goldman Sachs Approves Share Lock-Up Exception for SpaceX\" (score 1.471, source weight 1.03).",
       "reason_source": "template",
       "score": 1.471,
       "sector": null,
       "source_class": "benzinga other",
       "spy_entry": 707.885
-    },
-    "JPM": {
-      "article": {
-        "headline": "JPMorgan Chase Updates Analyst Rating for EssilorLuxottica",
-        "id": "145521893",
-        "published": "2026-12-16T14:32:11Z",
-        "source": "fiscal.ai",
-        "url": "https://www.finanzen.at/nachrichten/aktien/analyse-flash-jpmorgan-senkt-essilorluxottica-ziel-auf-280-euro-overweight-1036843404"
-      },
-      "bracket": {
-        "stop": 274.63,
-        "target": 312.21
-      },
-      "client_order_id": "art-145521893-32036",
-      "confidence": null,
-      "entry_price": 289.08,
-      "last_pnl_pct": 1.97,
-      "model": null,
-      "notional": 4914.36,
-      "opened_at": "2026-12-16T20:10:36.815586+05:30",
-      "order_id": "cbea6896-8475-4459-b9f9-e0762000987d",
-      "qty": "17",
-      "rationale": "benzinga analyst reported \"JPMorgan Chase Updates Analyst Rating for EssilorLuxottica\" (score 1.496, source weight 0.93).",
-      "reason_source": "template",
-      "score": 1.496,
-      "sector": null,
-      "source_class": "benzinga analyst",
-      "spy_entry": 691.76
     },
     "LLY": {
       "article": {
@@ -2726,9 +2769,11 @@
         "target": 1439.24
       },
       "client_order_id": "art-145520959-32030",
+      "closing_order_id": "5b422133-80eb-4015-8026-cae1a53e8703",
+      "closing_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
       "confidence": null,
       "entry_price": 1332.63,
-      "last_pnl_pct": -1.21,
+      "last_pnl_pct": -1.12,
       "model": null,
       "notional": 3997.89,
       "opened_at": "2026-12-16T20:10:30.935661+05:30",
@@ -2756,11 +2801,12 @@
       "client_order_id": "art-146454808-18465",
       "confidence": null,
       "entry_price": 435.36,
+      "last_pnl_pct": -0.12,
       "model": null,
       "notional": 4788.96,
       "opened_at": "2026-12-17T20:11:06.169475+05:30",
       "order_id": "391a7204-fd7f-498f-82a1-ad73b72dd75c",
-      "qty": 11,
+      "qty": "11",
       "rationale": "globenewswire reported \"Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit\" (score 1.549, source weight 0.97).",
       "reason_source": "template",
       "score": 1.549,
@@ -2783,11 +2829,12 @@
       "client_order_id": "art-146368519-18466",
       "confidence": null,
       "entry_price": 357.15,
+      "last_pnl_pct": 1.28,
       "model": null,
       "notional": 5000.1,
       "opened_at": "2026-12-17T20:11:07.146458+05:30",
       "order_id": "8ab8a311-7737-42b4-94c3-b968b1e5408c",
-      "qty": 14,
+      "qty": "14",
       "rationale": "benzinga analyst reported \"Baird Raises Cloudflare Price Target to $425\" (score 1.527, source weight 0.92).",
       "reason_source": "template",
       "score": 1.527,
@@ -2810,11 +2857,12 @@
       "client_order_id": "art-146454826-18468",
       "confidence": null,
       "entry_price": 132.77,
+      "last_pnl_pct": 0.53,
       "model": null,
       "notional": 5045.26,
       "opened_at": "2026-12-17T20:11:08.646485+05:30",
       "order_id": "2f5b8dcb-8893-4136-8de7-190a22b1eb3c",
-      "qty": 38,
+      "qty": "38",
       "rationale": "benzinga other reported \"Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls\" (score 1.494, source weight 1.03).",
       "reason_source": "template",
       "score": 1.494,
@@ -2837,11 +2885,12 @@
       "client_order_id": "art-146455997-18473",
       "confidence": null,
       "entry_price": 454.285,
+      "last_pnl_pct": 0.47,
       "model": null,
       "notional": 4997.14,
       "opened_at": "2026-12-17T20:11:14.015569+05:30",
       "order_id": "36bbb5cf-ba02-4f9a-bb27-9204d40b19ad",
-      "qty": 11,
+      "qty": "11",
       "rationale": "pr newswire reported \"Palo Alto Networks Announces Intent to Acquire Clutch Security\" (score 1.365, source weight 0.94).",
       "reason_source": "template",
       "score": 1.365,
@@ -2864,11 +2913,12 @@
       "client_order_id": "art-146456016-18470",
       "confidence": null,
       "entry_price": 25.575,
+      "last_pnl_pct": -0.11,
       "model": null,
       "notional": 5063.85,
       "opened_at": "2026-12-17T20:11:10.923949+05:30",
       "order_id": "617c18c3-8f01-4c99-aacb-429385459398",
-      "qty": 198,
+      "qty": "198",
       "rationale": "benzinga analyst reported \"Argus Adjusts Pfizer Price Target to $34\" (score 1.468, source weight 0.92).",
       "reason_source": "template",
       "score": 1.468,
@@ -2891,11 +2941,12 @@
       "client_order_id": "art-146456011-18471",
       "confidence": null,
       "entry_price": 54.03,
+      "last_pnl_pct": -0.01,
       "model": null,
       "notional": 5024.79,
       "opened_at": "2026-12-17T20:11:11.721439+05:30",
       "order_id": "8a45ed5e-136e-41dd-8f04-db4ae25e1f46",
-      "qty": 93,
+      "qty": "93",
       "rationale": "benzinga analyst reported \"Autonomous Research Adjusts PayPal Price Target to $46 From $51\" (score 1.468, source weight 0.92).",
       "reason_source": "template",
       "score": 1.468,
@@ -2904,7 +2955,7 @@
       "spy_entry": 707.885
     }
   },
-  "updated_at": "2026-12-17T20:11:14.815440+05:30",
+  "updated_at": "2026-12-17T20:30:38.211872+05:30",
   "used_articles": [
     "144435493",
     "144345167",
