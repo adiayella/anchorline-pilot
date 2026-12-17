@@ -160,6 +160,153 @@
       "kind": "close",
       "order_id": "76aa6e9b-0b26-4be6-b532-5e44345974c9",
       "symbol": "ORCL"
+    },
+    {
+      "at": "2026-12-17T20:10:08.499218+05:30",
+      "detail": "take profit at Alpaca (+8% target); +8.02% vs SPY +2.31% = +5.71% excess; benzinga other weight 0.940 -> 1.018",
+      "kind": "close",
+      "order_id": "6ca5ae25-5f19-464f-86bc-2d8027d0e9a9",
+      "symbol": "NVDA"
+    },
+    {
+      "at": "2026-12-17T20:10:10.192744+05:30",
+      "detail": "take profit at Alpaca (+8% target); +8.27% vs SPY +2.33% = +5.94% excess; benzinga other weight 1.018 -> 1.082",
+      "kind": "close",
+      "order_id": "1b9cac96-08c1-4c65-a109-26f5371fb533",
+      "symbol": "QCOM"
+    },
+    {
+      "at": "2026-12-17T20:10:18.704900+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +0.78% vs SPY +2.30% = -1.52% excess; benzinga other weight 1.082 -> 1.059",
+      "kind": "close",
+      "order_id": "88d75520-0bed-43ca-bd57-360f989f325b",
+      "symbol": "BABA"
+    },
+    {
+      "at": "2026-12-17T20:10:29.621494+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +0.54% vs SPY +2.31% = -1.76% excess; benzinga other weight 1.059 -> 1.038",
+      "kind": "close",
+      "order_id": "966335dc-d037-4295-b088-009aac166df9",
+      "symbol": "CRWD"
+    },
+    {
+      "at": "2026-12-17T20:10:50.196073+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +3.32% vs SPY +2.32% = +1.00% excess; pr newswire weight 0.905 -> 0.937",
+      "kind": "close",
+      "order_id": "e22365ce-8d35-430f-a8f2-d68034f55923",
+      "symbol": "MSFT"
+    },
+    {
+      "at": "2026-12-17T20:10:55.560466+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +2.69% vs SPY +2.32% = +0.37% excess; globenewswire weight 0.950 -> 0.967",
+      "kind": "close",
+      "order_id": "da1418e4-a412-49f3-abda-e8d4960aa55f",
+      "symbol": "MU"
+    },
+    {
+      "at": "2026-12-17T20:10:58.260076+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +2.37% vs SPY +2.32% = +0.05% excess; business wire weight 1.000 -> 1.001",
+      "kind": "close",
+      "order_id": "261cbd96-fd25-4b82-b0b9-ab715bcdd302",
+      "symbol": "NET"
+    },
+    {
+      "at": "2026-12-17T20:11:00.917831+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +0.29% vs SPY +2.33% = -2.03% excess; benzinga analyst weight 0.933 -> 0.916",
+      "kind": "close",
+      "order_id": "e5d22e84-5058-4282-9d6a-6527e8ca6808",
+      "symbol": "PANW"
+    },
+    {
+      "at": "2026-12-17T20:11:03.784005+05:30",
+      "detail": "session 2: held 1 full session; planned exit at the first cycle of the next session; +1.31% vs SPY +2.33% = -1.02% excess; benzinga other weight 1.038 -> 1.026",
+      "kind": "close",
+      "order_id": "480b6965-88bf-45be-8512-3e0702f8f225",
+      "symbol": "UNH"
+    },
+    {
+      "at": "2026-12-17T20:11:05.440635+05:30",
+      "detail": "25 shares ~$4,881 (4.8% of equity) on [business wire] Chevron CEO Mike Wirth to Participate in Goldman Sachs Energy, CleanTe; cash left $87,528.53",
+      "kind": "open",
+      "order_id": "5ae466f9-4ac5-4fdd-a6d0-775ddd4d36ee",
+      "symbol": "CVX"
+    },
+    {
+      "at": "2026-12-17T20:11:06.169511+05:30",
+      "detail": "11 shares ~$4,789 (4.7% of equity) on [globenewswire] Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit; cash left $82,739.57",
+      "kind": "open",
+      "order_id": "391a7204-fd7f-498f-82a1-ad73b72dd75c",
+      "symbol": "MSFT"
+    },
+    {
+      "at": "2026-12-17T20:11:07.146497+05:30",
+      "detail": "14 shares ~$5,000 (4.9% of equity) on [benzinga analyst] Baird Raises Cloudflare Price Target to $425; cash left $77,739.47",
+      "kind": "open",
+      "order_id": "8ab8a311-7737-42b4-94c3-b968b1e5408c",
+      "symbol": "NET"
+    },
+    {
+      "at": "2026-12-17T20:11:07.914512+05:30",
+      "detail": "5 shares ~$5,056 (5.0% of equity) on [benzinga other] Costco Executive Vice President Sells $2.06 Million in Shares; cash left $72,683.32",
+      "kind": "open",
+      "order_id": "af77fb6b-10c4-47fd-9bad-3c9d06d6d7aa",
+      "symbol": "COST"
+    },
+    {
+      "at": "2026-12-17T20:11:08.646522+05:30",
+      "detail": "38 shares ~$5,045 (5.0% of equity) on [benzinga other] Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls; cash left $67,638.06",
+      "kind": "open",
+      "order_id": "2f5b8dcb-8893-4136-8de7-190a22b1eb3c",
+      "symbol": "NVDA"
+    },
+    {
+      "at": "2026-12-17T20:11:09.388380+05:30",
+      "detail": "10 shares ~$4,783 (4.7% of equity) on [benzinga other] AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Ex; cash left $62,855.41",
+      "kind": "open",
+      "order_id": "6ba8946f-a103-4797-bbea-7474dc0210d3",
+      "symbol": "AMD"
+    },
+    {
+      "at": "2026-12-17T20:11:10.141007+05:30",
+      "detail": "6 shares ~$4,840 (4.8% of equity) on [benzinga other] Goldman Sachs Approves Share Lock-Up Exception for SpaceX; cash left $58,015.15",
+      "kind": "open",
+      "order_id": "50f4b994-a6e6-42fb-a6b6-9e7e7ec58d0f",
+      "symbol": "GS"
+    },
+    {
+      "at": "2026-12-17T20:11:10.923985+05:30",
+      "detail": "198 shares ~$5,064 (5.0% of equity) on [benzinga analyst] Argus Adjusts Pfizer Price Target to $34; cash left $52,951.30",
+      "kind": "open",
+      "order_id": "617c18c3-8f01-4c99-aacb-429385459398",
+      "symbol": "PFE"
+    },
+    {
+      "at": "2026-12-17T20:11:11.721475+05:30",
+      "detail": "93 shares ~$5,025 (5.0% of equity) on [benzinga analyst] Autonomous Research Adjusts PayPal Price Target to $46 From $51; cash left $47,926.51",
+      "kind": "open",
+      "order_id": "8a45ed5e-136e-41dd-8f04-db4ae25e1f46",
+      "symbol": "PYPL"
+    },
+    {
+      "at": "2026-12-17T20:11:12.500554+05:30",
+      "detail": "60 shares ~$5,029 (5.0% of equity) on [benzinga other] Alibaba Among Chinese AI Firms Seeking to Reduce Memory Chip Procureme; cash left $42,897.91",
+      "kind": "open",
+      "order_id": "771acba0-90af-4468-89b5-fa45659b2db2",
+      "symbol": "BABA"
+    },
+    {
+      "at": "2026-12-17T20:11:13.277639+05:30",
+      "detail": "13 shares ~$4,834 (4.8% of equity) on [benzinga other] Reports of SpaceX-Broadcom AI Chip Partnership Denied; cash left $38,063.66",
+      "kind": "open",
+      "order_id": "77362357-6567-4ab6-82a8-6a10beadb12e",
+      "symbol": "AVGO"
+    },
+    {
+      "at": "2026-12-17T20:11:14.015607+05:30",
+      "detail": "11 shares ~$4,997 (4.9% of equity) on [pr newswire] Palo Alto Networks Announces Intent to Acquire Clutch Security; cash left $33,066.53",
+      "kind": "open",
+      "order_id": "36bbb5cf-ba02-4f9a-bb27-9204d40b19ad",
+      "symbol": "PANW"
     }
   ],
   "checks": [
@@ -1121,6 +1268,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-17T20:10:10.192855+05:30",
+      "biggest": "BABA",
+      "biggest_pct": 4.95,
+      "buffer": 5073.55,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 58031.61,
+      "cash_after_orders": 58031.61,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101470.92,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-17T20:11:14.812415+05:30",
+      "biggest": "PFE",
+      "biggest_pct": 5.0,
+      "buffer": 5066.93,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 38093.48,
+      "cash_after_orders": 33024.23,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 101338.61,
+      "open_buy_orders": 5069.25,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -1380,6 +1563,213 @@
       "symbol": "ORCL",
       "weight_after": 0.905,
       "weight_before": 1.0
+    },
+    {
+      "article": {
+        "headline": "Tech Investor Dan Niles Liquidates NVIDIA Position",
+        "id": "145520982",
+        "published": "2026-12-16T14:31:53Z",
+        "source": "fiscal.ai",
+        "url": "https://www.moomoo.com/news/post/1007756165/sell-off-intensifies-wall-street-tech-veteran-liquidates-nvidia-holdings"
+      },
+      "close_order_id": "6ca5ae25-5f19-464f-86bc-2d8027d0e9a9",
+      "close_reason": "take profit at Alpaca (+8% target)",
+      "closed_at": "2026-12-17T20:10:08.499155+05:30",
+      "entry_notional": 4920.6,
+      "entry_price": 123.015,
+      "excess_return_pct": 5.71,
+      "exit_price": 132.87925,
+      "opened_at": "2026-12-16T20:10:28.986429+05:30",
+      "return_pct": 8.02,
+      "source": "benzinga other",
+      "spy_return_pct": 2.31,
+      "symbol": "NVDA",
+      "weight_after": 1.018,
+      "weight_before": 0.94
+    },
+    {
+      "article": {
+        "headline": "Qualcomm Completes Acquisition of aiMotive",
+        "id": "145449878",
+        "published": "2026-12-16T12:31:46Z",
+        "source": "fiscal.ai",
+        "url": "https://www.moomoo.com/ja/news/post/1007760044/qualcomm-completes-acquisition-of-aimotive-to-expand-autonomous-driving-platform"
+      },
+      "close_order_id": "1b9cac96-08c1-4c65-a109-26f5371fb533",
+      "close_reason": "take profit at Alpaca (+8% target)",
+      "closed_at": "2026-12-17T20:10:10.192677+05:30",
+      "entry_notional": 4992.24,
+      "entry_price": 151.28,
+      "excess_return_pct": 5.94,
+      "exit_price": 163.79,
+      "opened_at": "2026-12-16T20:10:29.931401+05:30",
+      "return_pct": 8.27,
+      "source": "benzinga other",
+      "spy_return_pct": 2.33,
+      "symbol": "QCOM",
+      "weight_after": 1.082,
+      "weight_before": 1.018
+    },
+    {
+      "article": {
+        "headline": "Alibaba's AliExpress Wins EU Approval for Plan to Address Illegal Products",
+        "id": "145496877",
+        "published": "2026-12-16T14:02:24Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/alibaba-s-aliexpress-wins-eu-approval-for-plan-to-address-illegal-products-on-the-platform-ce7850dfd08df422"
+      },
+      "close_order_id": "88d75520-0bed-43ca-bd57-360f989f325b",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:10:18.704841+05:30",
+      "entry_notional": 4983.6,
+      "entry_price": 83.06,
+      "excess_return_pct": -1.52,
+      "exit_price": 83.71,
+      "opened_at": "2026-12-16T20:10:31.898818+05:30",
+      "return_pct": 0.78,
+      "source": "benzinga other",
+      "spy_return_pct": 2.3,
+      "symbol": "BABA",
+      "weight_after": 1.059,
+      "weight_before": 1.082
+    },
+    {
+      "article": {
+        "headline": "CrowdStrike to Integrate Falcon Platform Into Perplexity Computer",
+        "id": "145521908",
+        "published": "2026-12-16T14:32:18Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/crowdstrike-to-integrate-falcon-platform-into-perplexity-computer-ce7850dcd981f221"
+      },
+      "close_order_id": "966335dc-d037-4295-b088-009aac166df9",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:10:29.621429+05:30",
+      "entry_notional": 4919.78,
+      "entry_price": 234.275,
+      "excess_return_pct": -1.76,
+      "exit_price": 235.55,
+      "opened_at": "2026-12-16T20:10:35.767885+05:30",
+      "return_pct": 0.54,
+      "source": "benzinga other",
+      "spy_return_pct": 2.31,
+      "symbol": "CRWD",
+      "weight_after": 1.038,
+      "weight_before": 1.059
+    },
+    {
+      "article": {
+        "headline": "Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories",
+        "id": "145520957",
+        "published": "2026-12-16T14:31:32Z",
+        "source": "fiscal.ai",
+        "url": "https://www.prnewswire.com/news-releases/microsoft-and-titan-haptics-partner-to-bring-advanced-haptics-to-more-windows-pc-accessories-302968647.html"
+      },
+      "close_order_id": "e22365ce-8d35-430f-a8f2-d68034f55923",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:10:50.196008+05:30",
+      "entry_notional": 4631.39,
+      "entry_price": 421.035,
+      "excess_return_pct": 1.0,
+      "exit_price": 435.0,
+      "opened_at": "2026-12-16T20:10:33.887444+05:30",
+      "return_pct": 3.32,
+      "source": "pr newswire",
+      "spy_return_pct": 2.32,
+      "symbol": "MSFT",
+      "weight_after": 0.937,
+      "weight_before": 0.905
+    },
+    {
+      "article": {
+        "headline": "Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment",
+        "id": "145520961",
+        "published": "2026-12-16T14:31:36Z",
+        "source": "fiscal.ai",
+        "url": "https://www.globenewswire.com/news-release/2026/12/16/3422694/14450/en/micron-and-apple-expand-partnership-with-american-made-memory.html"
+      },
+      "close_order_id": "da1418e4-a412-49f3-abda-e8d4960aa55f",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:10:55.560410+05:30",
+      "entry_notional": 4758.45,
+      "entry_price": 793.075,
+      "excess_return_pct": 0.37,
+      "exit_price": 814.38,
+      "opened_at": "2026-12-16T20:10:34.829047+05:30",
+      "return_pct": 2.69,
+      "source": "globenewswire",
+      "spy_return_pct": 2.32,
+      "symbol": "MU",
+      "weight_after": 0.967,
+      "weight_before": 0.95
+    },
+    {
+      "article": {
+        "headline": "Cloudflare Publishes Annual 'Year in Review' Internet Trends Report",
+        "id": "145520960",
+        "published": "2026-12-16T14:31:35Z",
+        "source": "fiscal.ai",
+        "url": "https://www.businesswire.com/newsroom/industry/technology/internet"
+      },
+      "close_order_id": "261cbd96-fd25-4b82-b0b9-ab715bcdd302",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:10:58.260018+05:30",
+      "entry_notional": 4872.56,
+      "entry_price": 348.04,
+      "excess_return_pct": 0.05,
+      "exit_price": 356.3,
+      "opened_at": "2026-12-16T20:10:38.749392+05:30",
+      "return_pct": 2.37,
+      "source": "business wire",
+      "spy_return_pct": 2.32,
+      "symbol": "NET",
+      "weight_after": 1.001,
+      "weight_before": 1.0
+    },
+    {
+      "article": {
+        "headline": "Stifel Raises Palo Alto Networks Price Target to $510",
+        "id": "145463571",
+        "published": "2026-12-16T13:01:39Z",
+        "source": "fiscal.ai",
+        "url": "https://www.moomoo.com/hans/news/post/1007782555/stifel-maintains-palo-alto-networks-panwus-with-buy-rating-raises"
+      },
+      "close_order_id": "e5d22e84-5058-4282-9d6a-6527e8ca6808",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:11:00.917769+05:30",
+      "entry_notional": 4967.93,
+      "entry_price": 451.63,
+      "excess_return_pct": -2.03,
+      "exit_price": 452.95,
+      "opened_at": "2026-12-16T20:10:32.929843+05:30",
+      "return_pct": 0.29,
+      "source": "benzinga analyst",
+      "spy_return_pct": 2.33,
+      "symbol": "PANW",
+      "weight_after": 0.916,
+      "weight_before": 0.933
+    },
+    {
+      "article": {
+        "headline": "UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services",
+        "id": "145521956",
+        "published": "2026-12-16T14:32:35Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/unitedhealth-to-move-pharmacy-care-delivery-services-under-optum-health-and-optum-insight-ce7850dfd081f522"
+      },
+      "close_order_id": "480b6965-88bf-45be-8512-3e0702f8f225",
+      "close_reason": "session 2: held 1 full session; planned exit at the first cycle of the next session",
+      "closed_at": "2026-12-17T20:11:03.783944+05:30",
+      "entry_notional": 4705.12,
+      "entry_price": 336.08,
+      "excess_return_pct": -1.02,
+      "exit_price": 340.47,
+      "opened_at": "2026-12-16T20:10:27.917908+05:30",
+      "return_pct": 1.31,
+      "source": "benzinga other",
+      "spy_return_pct": 2.33,
+      "symbol": "UNH",
+      "weight_after": 1.026,
+      "weight_before": 1.038
     }
   ],
   "condition_ranges": {
@@ -1745,6 +2135,12 @@
       "gap_min": 19.8,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-17T20:10:01.206314+05:30",
+      "gap_min": 1079.9,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -1752,7 +2148,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-17T02:10:09.396338+05:30",
+  "last_tick": "2026-12-17T20:11:14.812510+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -1787,65 +2183,25 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-17T02:10:09.396344+05:30",
-    "buying_power": 147769.33,
-    "cash": 47312.46,
-    "equity": 100456.87,
-    "last_equity": 100703.65264613423,
+    "as_of": "2026-12-17T20:11:14.812515+05:30",
+    "buying_power": 134360.74,
+    "cash": 38093.48,
+    "equity": 101338.61,
+    "last_equity": 100388.29,
     "open_orders": [
       {
-        "id": "644c87f8-dec8-4126-b806-480b4e983b2d",
-        "limit_price": "312.21",
+        "id": "eaf02d5c-e380-4432-84ad-8db58f3264c1",
+        "limit_price": "27.62",
         "order_class": "bracket",
-        "qty": "17",
+        "qty": "198",
         "side": "sell",
         "stop_price": null,
-        "symbol": "JPM",
+        "symbol": "PFE",
         "type": "limit"
       },
       {
-        "id": "7e312aee-89be-4014-ba54-9217a5c328a4",
-        "limit_price": "375.88",
-        "order_class": "bracket",
-        "qty": "14",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "NET",
-        "type": "limit"
-      },
-      {
-        "id": "7785da2d-89c0-4a95-9bcb-5627367786fd",
-        "limit_price": "253.02",
-        "order_class": "bracket",
-        "qty": "21",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "CRWD",
-        "type": "limit"
-      },
-      {
-        "id": "af418a45-2684-4553-9bb8-9db15587ea0e",
-        "limit_price": "856.52",
-        "order_class": "bracket",
-        "qty": "6",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "MU",
-        "type": "limit"
-      },
-      {
-        "id": "35347ea6-7335-46e2-82af-97071f312a0d",
-        "limit_price": "454.72",
-        "order_class": "bracket",
-        "qty": "11",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "MSFT",
-        "type": "limit"
-      },
-      {
-        "id": "329ebcdf-d9e5-4557-b79a-9d7661dc1fb6",
-        "limit_price": "487.76",
+        "id": "34929aae-4c0a-42c7-b18a-6fd663737408",
+        "limit_price": "490.63",
         "order_class": "bracket",
         "qty": "11",
         "side": "sell",
@@ -1854,169 +2210,240 @@
         "type": "limit"
       },
       {
-        "id": "6ca5ae25-5f19-464f-86bc-2d8027d0e9a9",
-        "limit_price": "132.86",
+        "id": "77362357-6567-4ab6-82a8-6a10beadb12e",
+        "limit_price": null,
         "order_class": "bracket",
-        "qty": "40",
+        "qty": "13",
+        "side": "buy",
+        "stop_price": null,
+        "symbol": "AVGO",
+        "type": "market"
+      },
+      {
+        "id": "771acba0-90af-4468-89b5-fa45659b2db2",
+        "limit_price": null,
+        "order_class": "bracket",
+        "qty": "60",
+        "side": "buy",
+        "stop_price": null,
+        "symbol": "BABA",
+        "type": "market"
+      },
+      {
+        "id": "59324549-77dd-4236-b0fc-1d4c7ea1b2b0",
+        "limit_price": "871.25",
+        "order_class": "bracket",
+        "qty": "6",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "GS",
+        "type": "limit"
+      },
+      {
+        "id": "8a45ed5e-136e-41dd-8f04-db4ae25e1f46",
+        "limit_price": null,
+        "order_class": "bracket",
+        "qty": "93",
+        "side": "buy",
+        "stop_price": null,
+        "symbol": "PYPL",
+        "type": "market"
+      },
+      {
+        "id": "a076f241-f6a5-46c1-bf58-f394495268cd",
+        "limit_price": "516.53",
+        "order_class": "bracket",
+        "qty": "10",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "AMD",
+        "type": "limit"
+      },
+      {
+        "id": "9f3772f8-6ced-4ed8-91bb-ff824020e8e7",
+        "limit_price": "1092.13",
+        "order_class": "bracket",
+        "qty": "5",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "COST",
+        "type": "limit"
+      },
+      {
+        "id": "a4ca0b0d-caae-49da-984c-e8abb48c7a9a",
+        "limit_price": "470.19",
+        "order_class": "bracket",
+        "qty": "11",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "MSFT",
+        "type": "limit"
+      },
+      {
+        "id": "9e5e8100-a448-4960-8ec5-e12b0276b00d",
+        "limit_price": "143.39",
+        "order_class": "bracket",
+        "qty": "38",
         "side": "sell",
         "stop_price": null,
         "symbol": "NVDA",
         "type": "limit"
       },
       {
-        "id": "62c208f6-a673-4a54-936b-791463028f9c",
-        "limit_price": "89.7",
-        "order_class": "bracket",
-        "qty": "60",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "BABA",
-        "type": "limit"
-      },
-      {
-        "id": "5de4a618-8ae7-496e-9cc6-fde0bcebe811",
-        "limit_price": "1439.24",
-        "order_class": "bracket",
-        "qty": "3",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "LLY",
-        "type": "limit"
-      },
-      {
-        "id": "1b9cac96-08c1-4c65-a109-26f5371fb533",
-        "limit_price": "163.38",
-        "order_class": "bracket",
-        "qty": "33",
-        "side": "sell",
-        "stop_price": null,
-        "symbol": "QCOM",
-        "type": "limit"
-      },
-      {
-        "id": "df4a856f-1dc8-48e2-80cf-4a2dc3de936d",
-        "limit_price": "362.97",
+        "id": "25eb1540-2418-4272-9598-74f48cf4aa2c",
+        "limit_price": "385.72",
         "order_class": "bracket",
         "qty": "14",
         "side": "sell",
         "stop_price": null,
-        "symbol": "UNH",
+        "symbol": "NET",
+        "type": "limit"
+      },
+      {
+        "id": "6b57ee38-5f96-4aec-a345-ef5aee0fd79d",
+        "limit_price": "210.85",
+        "order_class": "bracket",
+        "qty": "25",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "CVX",
         "type": "limit"
       }
     ],
     "positions": [
       {
-        "market_value": 4980.3,
-        "qty": "60",
+        "market_value": 4782.4,
+        "qty": "10",
+        "symbol": "AMD",
+        "unrealized_pl": -8.8,
+        "unrealized_plpc": -0.00184
+      },
+      {
+        "market_value": 2602.215,
+        "qty": "7",
+        "symbol": "AVGO",
+        "unrealized_pl": -1.295,
+        "unrealized_plpc": -0.0005
+      },
+      {
+        "market_value": 2514.6,
+        "qty": "30",
         "symbol": "BABA",
-        "unrealized_pl": -5.7,
-        "unrealized_plpc": -0.00114
+        "unrealized_pl": -0.9,
+        "unrealized_plpc": -0.00036
       },
       {
-        "market_value": 4951.59,
-        "qty": "21",
-        "symbol": "CRWD",
-        "unrealized_pl": 31.92,
-        "unrealized_plpc": 0.00649
+        "market_value": 5058.575,
+        "qty": "5",
+        "symbol": "COST",
+        "unrealized_pl": -2.335,
+        "unrealized_plpc": -0.00046
       },
       {
-        "market_value": 4959.58,
+        "market_value": 4883.5,
+        "qty": "25",
+        "symbol": "CVX",
+        "unrealized_pl": -1.0,
+        "unrealized_plpc": -0.0002
+      },
+      {
+        "market_value": 4842.3,
+        "qty": "6",
+        "symbol": "GS",
+        "unrealized_pl": -0.78,
+        "unrealized_plpc": -0.00016
+      },
+      {
+        "market_value": 5014.15,
         "qty": "17",
         "symbol": "JPM",
-        "unrealized_pl": 43.930006,
-        "unrealized_plpc": 0.00894
+        "unrealized_pl": 98.500006,
+        "unrealized_plpc": 0.02004
       },
       {
-        "market_value": 3984.93,
+        "market_value": 3955.83,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": -17.61,
-        "unrealized_plpc": -0.0044
+        "unrealized_pl": -46.71,
+        "unrealized_plpc": -0.01167
       },
       {
-        "market_value": 4666.42,
+        "market_value": 4788.245,
         "qty": "11",
         "symbol": "MSFT",
-        "unrealized_pl": 33.77,
-        "unrealized_plpc": 0.00729
+        "unrealized_pl": -1.555004,
+        "unrealized_plpc": -0.00032
       },
       {
-        "market_value": 4833.09,
-        "qty": "6",
-        "symbol": "MU",
-        "unrealized_pl": 72.6,
-        "unrealized_plpc": 0.01525
-      },
-      {
-        "market_value": 4877.81,
+        "market_value": 5000.24,
         "qty": "14",
         "symbol": "NET",
-        "unrealized_pl": 12.81,
-        "unrealized_plpc": 0.00263
+        "unrealized_pl": -10.78,
+        "unrealized_plpc": -0.00215
       },
       {
-        "market_value": 4945.6,
-        "qty": "40",
+        "market_value": 5041.46,
+        "qty": "38",
         "symbol": "NVDA",
-        "unrealized_pl": 23.31,
-        "unrealized_plpc": 0.00474
+        "unrealized_pl": -5.7,
+        "unrealized_plpc": -0.00113
       },
       {
-        "market_value": 5007.365,
+        "market_value": 4993.615,
         "qty": "11",
         "symbol": "PANW",
-        "unrealized_pl": 37.425003,
-        "unrealized_plpc": 0.00753
+        "unrealized_pl": -7.645,
+        "unrealized_plpc": -0.00153
       },
       {
-        "market_value": 5183.805,
-        "qty": "33",
-        "symbol": "QCOM",
-        "unrealized_pl": 186.624999,
-        "unrealized_plpc": 0.03735
+        "market_value": 5064.84,
+        "qty": "198",
+        "symbol": "PFE",
+        "unrealized_pl": -1.540044,
+        "unrealized_plpc": -0.0003
       },
       {
-        "market_value": 4753.84,
-        "qty": "14",
-        "symbol": "UNH",
-        "unrealized_pl": 43.150002,
-        "unrealized_plpc": 0.00916
+        "market_value": 4700.61,
+        "qty": "87",
+        "symbol": "PYPL",
+        "unrealized_pl": -0.87,
+        "unrealized_plpc": -0.00019
       }
     ]
   },
   "sources": {
     "benzinga analyst": {
-      "avg_excess_pct": -2.23,
-      "avg_return_pct": -2.31,
-      "closed": 3,
+      "avg_excess_pct": -2.18,
+      "avg_return_pct": -1.66,
+      "closed": 4,
       "prior": 1.05,
       "prior_reason": "Analyst rating and price-target changes via Alpaca's Benzinga feed: specific, dated, and known to move a stock on the day.",
-      "total_excess_pct": -6.7,
-      "total_return_pct": -6.92,
-      "weight": 0.933,
+      "total_excess_pct": -8.73,
+      "total_return_pct": -6.63,
+      "weight": 0.916,
       "wins": 0
     },
     "benzinga other": {
-      "avg_excess_pct": 0.59,
-      "avg_return_pct": 0.55,
-      "closed": 3,
+      "avg_excess_pct": 1.14,
+      "avg_return_pct": 2.57,
+      "closed": 8,
       "prior": 0.85,
       "prior_reason": "General Benzinga coverage, recaps and movers lists: often repeats news already in the price.",
-      "total_excess_pct": 1.77,
-      "total_return_pct": 1.64,
-      "weight": 0.94,
-      "wins": 1
+      "total_excess_pct": 9.12,
+      "total_return_pct": 20.56,
+      "weight": 1.026,
+      "wins": 3
     },
     "business wire": {
-      "avg_excess_pct": 0.0,
-      "avg_return_pct": 0.0,
-      "closed": 0,
+      "avg_excess_pct": 0.05,
+      "avg_return_pct": 2.37,
+      "closed": 1,
       "prior": 1.0,
       "prior_reason": "Company-written press release on a paid wire: first to print, but written to flatter. Neutral until it has a record.",
-      "total_excess_pct": 0.0,
-      "total_return_pct": 0.0,
-      "weight": 1.0,
-      "wins": 0
+      "total_excess_pct": 0.05,
+      "total_return_pct": 2.37,
+      "weight": 1.001,
+      "wins": 1
     },
     "fiscal.ai": {
       "avg_return_pct": 1.48,
@@ -2028,15 +2455,15 @@
       "wins": 3
     },
     "globenewswire": {
-      "avg_excess_pct": 0.0,
-      "avg_return_pct": 0.0,
-      "closed": 0,
+      "avg_excess_pct": 0.37,
+      "avg_return_pct": 2.69,
+      "closed": 1,
       "prior": 0.95,
       "prior_reason": "Company-written press release; carries more small and routine issuers than the other wires, so slightly below neutral.",
-      "total_excess_pct": 0.0,
-      "total_return_pct": 0.0,
-      "weight": 0.95,
-      "wins": 0
+      "total_excess_pct": 0.37,
+      "total_return_pct": 2.69,
+      "weight": 0.967,
+      "wins": 1
     },
     "google news": {
       "avg_excess_pct": 0.0,
@@ -2050,15 +2477,15 @@
       "wins": 0
     },
     "pr newswire": {
-      "avg_excess_pct": -4.76,
-      "avg_return_pct": -5.04,
-      "closed": 1,
+      "avg_excess_pct": -1.88,
+      "avg_return_pct": -0.86,
+      "closed": 2,
       "prior": 1.0,
       "prior_reason": "Company-written press release on a paid wire, same as Business Wire.",
-      "total_excess_pct": -4.76,
-      "total_return_pct": -5.04,
-      "weight": 0.905,
-      "wins": 0
+      "total_excess_pct": -3.76,
+      "total_return_pct": -1.72,
+      "weight": 0.937,
+      "wins": 1
     },
     "reuters": {
       "avg_excess_pct": 0.0,
@@ -2096,61 +2523,167 @@
   },
   "starting_equity": 100000.0,
   "trades": {
+    "AMD": {
+      "article": {
+        "headline": "AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Export Restrictions to China",
+        "id": "146454805",
+        "published": "2026-12-17T14:31:26Z",
+        "source": "fiscal.ai",
+        "url": "https://triblive.com/news/wire-stories/wall-street-rallies-to-its-best-day-in-weeks-as-ai-chip-stocks-lead-the-way/"
+      },
+      "bracket": {
+        "stop": 454.35,
+        "target": 516.53
+      },
+      "client_order_id": "art-146454805-18469",
+      "confidence": null,
+      "entry_price": 478.265,
+      "model": null,
+      "notional": 4782.65,
+      "opened_at": "2026-12-17T20:11:09.388346+05:30",
+      "order_id": "6ba8946f-a103-4797-bbea-7474dc0210d3",
+      "qty": 10,
+      "rationale": "benzinga other reported \"AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Export Restrictions to China\" (score 1.494, source weight 1.03).",
+      "reason_source": "template",
+      "score": 1.494,
+      "sector": null,
+      "source_class": "benzinga other",
+      "spy_entry": 707.885
+    },
+    "AVGO": {
+      "article": {
+        "headline": "Reports of SpaceX-Broadcom AI Chip Partnership Denied",
+        "id": "146368017",
+        "published": "2026-12-17T12:31:55Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/spacex-developing-ai-chip-with-broadcom-ce7850dcd180f723"
+      },
+      "bracket": {
+        "stop": 353.27,
+        "target": 401.61
+      },
+      "client_order_id": "art-146368017-18473",
+      "confidence": null,
+      "entry_price": 371.865,
+      "model": null,
+      "notional": 4834.24,
+      "opened_at": "2026-12-17T20:11:13.277600+05:30",
+      "order_id": "77362357-6567-4ab6-82a8-6a10beadb12e",
+      "qty": 13,
+      "rationale": "benzinga other reported \"Reports of SpaceX-Broadcom AI Chip Partnership Denied\" (score 1.446, source weight 1.03).",
+      "reason_source": "template",
+      "score": 1.446,
+      "sector": null,
+      "source_class": "benzinga other",
+      "spy_entry": 707.885
+    },
     "BABA": {
       "article": {
-        "headline": "Alibaba's AliExpress Wins EU Approval for Plan to Address Illegal Products",
-        "id": "145496877",
-        "published": "2026-12-16T14:02:24Z",
+        "headline": "Alibaba Among Chinese AI Firms Seeking to Reduce Memory Chip Procurement from Samsung and SK Hynix",
+        "id": "146423258",
+        "published": "2026-12-17T14:02:18Z",
         "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/alibaba-s-aliexpress-wins-eu-approval-for-plan-to-address-illegal-products-on-the-platform-ce7850dfd08df422"
+        "url": "https://www.marketscreener.com/news/alibaba-among-chinese-ai-firms-trying-to-shrink-memory-chip-deals-with-samsung-sk-hynix-the-inform-ce7850ddd881f32c"
       },
       "bracket": {
-        "stop": 78.91,
-        "target": 89.7
+        "stop": 79.62,
+        "target": 90.51
       },
-      "client_order_id": "art-145496877-32031",
+      "client_order_id": "art-146423258-18472",
       "confidence": null,
-      "entry_price": 83.06,
-      "last_pnl_pct": -0.11,
+      "entry_price": 83.81,
       "model": null,
-      "notional": 4983.6,
-      "opened_at": "2026-12-16T20:10:31.898818+05:30",
-      "order_id": "97d1e297-ea06-470c-bb4b-5183996aa513",
-      "qty": "60",
-      "rationale": "benzinga other reported \"Alibaba's AliExpress Wins EU Approval for Plan to Address Illegal Products\" (score 1.729, source weight 0.94).",
+      "notional": 5028.6,
+      "opened_at": "2026-12-17T20:11:12.500521+05:30",
+      "order_id": "771acba0-90af-4468-89b5-fa45659b2db2",
+      "qty": 60,
+      "rationale": "benzinga other reported \"Alibaba Among Chinese AI Firms Seeking to Reduce Memory Chip Procurement from Samsung and SK Hynix\" (score 1.45, source weight 1.03).",
       "reason_source": "template",
-      "score": 1.729,
+      "score": 1.45,
       "sector": null,
       "source_class": "benzinga other",
-      "spy_entry": 691.76
+      "spy_entry": 707.885
     },
-    "CRWD": {
+    "COST": {
       "article": {
-        "headline": "CrowdStrike to Integrate Falcon Platform Into Perplexity Computer",
-        "id": "145521908",
-        "published": "2026-12-16T14:32:18Z",
+        "headline": "Costco Executive Vice President Sells $2.06 Million in Shares",
+        "id": "146455988",
+        "published": "2026-12-17T14:32:08Z",
         "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/crowdstrike-to-integrate-falcon-platform-into-perplexity-computer-ce7850dcd981f221"
+        "url": "https://www.marketscreener.com/news/costco-wholesale-insider-sold-shares-worth-2-056-092-according-to-a-recent-sec-filing-ce7850dcd18efe26"
       },
       "bracket": {
-        "stop": 222.56,
-        "target": 253.02
+        "stop": 960.67,
+        "target": 1092.13
       },
-      "client_order_id": "art-145521908-32035",
+      "client_order_id": "art-146455988-18467",
       "confidence": null,
-      "entry_price": 234.275,
-      "last_pnl_pct": 0.65,
+      "entry_price": 1011.23,
       "model": null,
-      "notional": 4919.78,
-      "opened_at": "2026-12-16T20:10:35.767885+05:30",
-      "order_id": "912ed9e3-ad5f-4138-a62d-d7131468331c",
-      "qty": "21",
-      "rationale": "benzinga other reported \"CrowdStrike to Integrate Falcon Platform Into Perplexity Computer\" (score 1.508, source weight 0.94).",
+      "notional": 5056.15,
+      "opened_at": "2026-12-17T20:11:07.914474+05:30",
+      "order_id": "af77fb6b-10c4-47fd-9bad-3c9d06d6d7aa",
+      "qty": 5,
+      "rationale": "benzinga other reported \"Costco Executive Vice President Sells $2.06 Million in Shares\" (score 1.495, source weight 1.03).",
       "reason_source": "template",
-      "score": 1.508,
+      "score": 1.495,
       "sector": null,
       "source_class": "benzinga other",
-      "spy_entry": 691.76
+      "spy_entry": 707.885
+    },
+    "CVX": {
+      "article": {
+        "headline": "Chevron CEO Mike Wirth to Participate in Goldman Sachs Energy, CleanTech & Utilities Conference 2027",
+        "id": "146454810",
+        "published": "2026-12-17T14:31:32Z",
+        "source": "fiscal.ai",
+        "url": "https://www.businesswire.com/newsroom/industry/energy/oil-gas"
+      },
+      "bracket": {
+        "stop": 185.47,
+        "target": 210.85
+      },
+      "client_order_id": "art-146454810-18465",
+      "confidence": null,
+      "entry_price": 195.23,
+      "model": null,
+      "notional": 4880.75,
+      "opened_at": "2026-12-17T20:11:05.440594+05:30",
+      "order_id": "5ae466f9-4ac5-4fdd-a6d0-775ddd4d36ee",
+      "qty": 25,
+      "rationale": "business wire reported \"Chevron CEO Mike Wirth to Participate in Goldman Sachs Energy, CleanTech & Utilities Conference 2027\" (score 1.749, source weight 1.00).",
+      "reason_source": "template",
+      "score": 1.749,
+      "sector": null,
+      "source_class": "business wire",
+      "spy_entry": 707.885
+    },
+    "GS": {
+      "article": {
+        "headline": "Goldman Sachs Approves Share Lock-Up Exception for SpaceX",
+        "id": "146342835",
+        "published": "2026-12-17T11:32:06Z",
+        "source": "fiscal.ai",
+        "url": "https://www.euro2day.gr/news/world/article/2385246/spacex-o-mask-exasfalise-to-dikaioma-na-dorisei-me.html"
+      },
+      "bracket": {
+        "stop": 766.37,
+        "target": 871.25
+      },
+      "client_order_id": "art-146342835-18469",
+      "confidence": null,
+      "entry_price": 806.71,
+      "model": null,
+      "notional": 4840.26,
+      "opened_at": "2026-12-17T20:11:10.140972+05:30",
+      "order_id": "50f4b994-a6e6-42fb-a6b6-9e7e7ec58d0f",
+      "qty": 6,
+      "rationale": "benzinga other reported \"Goldman Sachs Approves Share Lock-Up Exception for SpaceX\" (score 1.471, source weight 1.03).",
+      "reason_source": "template",
+      "score": 1.471,
+      "sector": null,
+      "source_class": "benzinga other",
+      "spy_entry": 707.885
     },
     "JPM": {
       "article": {
@@ -2167,7 +2700,7 @@
       "client_order_id": "art-145521893-32036",
       "confidence": null,
       "entry_price": 289.08,
-      "last_pnl_pct": 0.91,
+      "last_pnl_pct": 1.97,
       "model": null,
       "notional": 4914.36,
       "opened_at": "2026-12-16T20:10:36.815586+05:30",
@@ -2195,7 +2728,7 @@
       "client_order_id": "art-145520959-32030",
       "confidence": null,
       "entry_price": 1332.63,
-      "last_pnl_pct": -0.43,
+      "last_pnl_pct": -1.21,
       "model": null,
       "notional": 3997.89,
       "opened_at": "2026-12-16T20:10:30.935661+05:30",
@@ -2210,202 +2743,168 @@
     },
     "MSFT": {
       "article": {
-        "headline": "Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories",
-        "id": "145520957",
-        "published": "2026-12-16T14:31:32Z",
+        "headline": "Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit",
+        "id": "146454808",
+        "published": "2026-12-17T14:31:31Z",
         "source": "fiscal.ai",
-        "url": "https://www.prnewswire.com/news-releases/microsoft-and-titan-haptics-partner-to-bring-advanced-haptics-to-more-windows-pc-accessories-302968647.html"
+        "url": "https://www.globenewswire.com/news-release/2026/12/17/3423431/0/en/from-voice-to-motion-bosch-and-microsoft-expand-collaboration-to-bring-ai-deeper-into-the-vehicle.html"
       },
       "bracket": {
-        "stop": 399.98,
-        "target": 454.72
+        "stop": 413.59,
+        "target": 470.19
       },
-      "client_order_id": "art-145520957-32033",
+      "client_order_id": "art-146454808-18465",
       "confidence": null,
-      "entry_price": 421.035,
-      "last_pnl_pct": 0.73,
+      "entry_price": 435.36,
       "model": null,
-      "notional": 4631.39,
-      "opened_at": "2026-12-16T20:10:33.887444+05:30",
-      "order_id": "ba75e56f-99da-453d-bda5-a421b6bf78c9",
-      "qty": "11",
-      "rationale": "pr newswire reported \"Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories\" (score 1.603, source weight 1.00).",
+      "notional": 4788.96,
+      "opened_at": "2026-12-17T20:11:06.169475+05:30",
+      "order_id": "391a7204-fd7f-498f-82a1-ad73b72dd75c",
+      "qty": 11,
+      "rationale": "globenewswire reported \"Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit\" (score 1.549, source weight 0.97).",
       "reason_source": "template",
-      "score": 1.603,
-      "sector": null,
-      "source_class": "pr newswire",
-      "spy_entry": 691.76
-    },
-    "MU": {
-      "article": {
-        "headline": "Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment",
-        "id": "145520961",
-        "published": "2026-12-16T14:31:36Z",
-        "source": "fiscal.ai",
-        "url": "https://www.globenewswire.com/news-release/2026/12/16/3422694/14450/en/micron-and-apple-expand-partnership-with-american-made-memory.html"
-      },
-      "bracket": {
-        "stop": 753.42,
-        "target": 856.52
-      },
-      "client_order_id": "art-145520961-32034",
-      "confidence": null,
-      "entry_price": 793.075,
-      "last_pnl_pct": 1.52,
-      "model": null,
-      "notional": 4758.45,
-      "opened_at": "2026-12-16T20:10:34.829047+05:30",
-      "order_id": "e9d6d130-c0f9-40ab-b7e3-952bd5b4dfbc",
-      "qty": "6",
-      "rationale": "globenewswire reported \"Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment\" (score 1.523, source weight 0.95).",
-      "reason_source": "template",
-      "score": 1.523,
+      "score": 1.549,
       "sector": null,
       "source_class": "globenewswire",
-      "spy_entry": 691.76
+      "spy_entry": 707.885
     },
     "NET": {
       "article": {
-        "headline": "Cloudflare Publishes Annual 'Year in Review' Internet Trends Report",
-        "id": "145520960",
-        "published": "2026-12-16T14:31:35Z",
+        "headline": "Baird Raises Cloudflare Price Target to $425",
+        "id": "146368519",
+        "published": "2026-12-17T12:32:25Z",
         "source": "fiscal.ai",
-        "url": "https://www.businesswire.com/newsroom/industry/technology/internet"
+        "url": "https://www.moomoo.com/hans/news/post/1007892471"
       },
       "bracket": {
-        "stop": 330.64,
-        "target": 375.88
+        "stop": 339.29,
+        "target": 385.72
       },
-      "client_order_id": "art-145520960-32038",
+      "client_order_id": "art-146368519-18466",
       "confidence": null,
-      "entry_price": 348.04,
-      "last_pnl_pct": 0.26,
+      "entry_price": 357.15,
       "model": null,
-      "notional": 4872.56,
-      "opened_at": "2026-12-16T20:10:38.749392+05:30",
-      "order_id": "701ea77a-b25a-483f-aded-d57011849374",
-      "qty": "14",
-      "rationale": "business wire reported \"Cloudflare Publishes Annual 'Year in Review' Internet Trends Report\" (score 1.457, source weight 1.00).",
+      "notional": 5000.1,
+      "opened_at": "2026-12-17T20:11:07.146458+05:30",
+      "order_id": "8ab8a311-7737-42b4-94c3-b968b1e5408c",
+      "qty": 14,
+      "rationale": "benzinga analyst reported \"Baird Raises Cloudflare Price Target to $425\" (score 1.527, source weight 0.92).",
       "reason_source": "template",
-      "score": 1.457,
+      "score": 1.527,
       "sector": null,
-      "source_class": "business wire",
-      "spy_entry": 691.76
+      "source_class": "benzinga analyst",
+      "spy_entry": 707.885
     },
     "NVDA": {
       "article": {
-        "headline": "Tech Investor Dan Niles Liquidates NVIDIA Position",
-        "id": "145520982",
-        "published": "2026-12-16T14:31:53Z",
+        "headline": "Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls",
+        "id": "146454826",
+        "published": "2026-12-17T14:31:50Z",
         "source": "fiscal.ai",
-        "url": "https://www.moomoo.com/news/post/1007756165/sell-off-intensifies-wall-street-tech-veteran-liquidates-nvidia-holdings"
+        "url": "https://www.moomoo.com/news/post/1007910223/the-two-months-that-could-shape-jensen-huang-s-future"
       },
       "bracket": {
-        "stop": 116.86,
-        "target": 132.86
+        "stop": 126.13,
+        "target": 143.39
       },
-      "client_order_id": "art-145520982-32028",
+      "client_order_id": "art-146454826-18468",
       "confidence": null,
-      "entry_price": 123.015,
-      "last_pnl_pct": 0.46,
+      "entry_price": 132.77,
       "model": null,
-      "notional": 4920.6,
-      "opened_at": "2026-12-16T20:10:28.986429+05:30",
-      "order_id": "ebcec547-781d-4453-bb57-bfc7b340d87f",
-      "qty": "40",
-      "rationale": "benzinga other reported \"Tech Investor Dan Niles Liquidates NVIDIA Position\" (score 1.918, source weight 0.94).",
+      "notional": 5045.26,
+      "opened_at": "2026-12-17T20:11:08.646485+05:30",
+      "order_id": "2f5b8dcb-8893-4136-8de7-190a22b1eb3c",
+      "qty": 38,
+      "rationale": "benzinga other reported \"Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls\" (score 1.494, source weight 1.03).",
       "reason_source": "template",
-      "score": 1.918,
+      "score": 1.494,
       "sector": null,
       "source_class": "benzinga other",
-      "spy_entry": 691.76
+      "spy_entry": 707.885
     },
     "PANW": {
       "article": {
-        "headline": "Stifel Raises Palo Alto Networks Price Target to $510",
-        "id": "145463571",
-        "published": "2026-12-16T13:01:39Z",
+        "headline": "Palo Alto Networks Announces Intent to Acquire Clutch Security",
+        "id": "146455997",
+        "published": "2026-12-17T14:32:10Z",
         "source": "fiscal.ai",
-        "url": "https://www.moomoo.com/hans/news/post/1007782555/stifel-maintains-palo-alto-networks-panwus-with-buy-rating-raises"
+        "url": "https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise-302970246.html"
       },
       "bracket": {
-        "stop": 429.05,
-        "target": 487.76
+        "stop": 431.57,
+        "target": 490.63
       },
-      "client_order_id": "art-145463571-32032",
+      "client_order_id": "art-146455997-18473",
       "confidence": null,
-      "entry_price": 451.63,
-      "last_pnl_pct": 0.78,
+      "entry_price": 454.285,
       "model": null,
-      "notional": 4967.93,
-      "opened_at": "2026-12-16T20:10:32.929843+05:30",
-      "order_id": "ec3ed3a2-5861-4339-b687-83d353459b1e",
-      "qty": "11",
-      "rationale": "benzinga analyst reported \"Stifel Raises Palo Alto Networks Price Target to $510\" (score 1.608, source weight 0.93).",
+      "notional": 4997.14,
+      "opened_at": "2026-12-17T20:11:14.015569+05:30",
+      "order_id": "36bbb5cf-ba02-4f9a-bb27-9204d40b19ad",
+      "qty": 11,
+      "rationale": "pr newswire reported \"Palo Alto Networks Announces Intent to Acquire Clutch Security\" (score 1.365, source weight 0.94).",
       "reason_source": "template",
-      "score": 1.608,
+      "score": 1.365,
+      "sector": null,
+      "source_class": "pr newswire",
+      "spy_entry": 707.885
+    },
+    "PFE": {
+      "article": {
+        "headline": "Argus Adjusts Pfizer Price Target to $34",
+        "id": "146456016",
+        "published": "2026-12-17T14:32:15Z",
+        "source": "fiscal.ai",
+        "url": "https://www.marketscreener.com/news/argus-adjusts-price-target-on-pfizer-to-34-from-40-ce7850ddd88ef123"
+      },
+      "bracket": {
+        "stop": 24.3,
+        "target": 27.62
+      },
+      "client_order_id": "art-146456016-18470",
+      "confidence": null,
+      "entry_price": 25.575,
+      "model": null,
+      "notional": 5063.85,
+      "opened_at": "2026-12-17T20:11:10.923949+05:30",
+      "order_id": "617c18c3-8f01-4c99-aacb-429385459398",
+      "qty": 198,
+      "rationale": "benzinga analyst reported \"Argus Adjusts Pfizer Price Target to $34\" (score 1.468, source weight 0.92).",
+      "reason_source": "template",
+      "score": 1.468,
       "sector": null,
       "source_class": "benzinga analyst",
-      "spy_entry": 691.76
+      "spy_entry": 707.885
     },
-    "QCOM": {
+    "PYPL": {
       "article": {
-        "headline": "Qualcomm Completes Acquisition of aiMotive",
-        "id": "145449878",
-        "published": "2026-12-16T12:31:46Z",
+        "headline": "Autonomous Research Adjusts PayPal Price Target to $46 From $51",
+        "id": "146456011",
+        "published": "2026-12-17T14:32:14Z",
         "source": "fiscal.ai",
-        "url": "https://www.moomoo.com/ja/news/post/1007760044/qualcomm-completes-acquisition-of-aimotive-to-expand-autonomous-driving-platform"
+        "url": "https://www.marketscreener.com/news/autonomous-research-adjusts-paypal-price-target-to-46-from-51-ce7850ddd88df427"
       },
       "bracket": {
-        "stop": 143.72,
-        "target": 163.38
+        "stop": 51.33,
+        "target": 58.35
       },
-      "client_order_id": "art-145449878-32029",
+      "client_order_id": "art-146456011-18471",
       "confidence": null,
-      "entry_price": 151.28,
-      "last_pnl_pct": 3.74,
+      "entry_price": 54.03,
       "model": null,
-      "notional": 4992.24,
-      "opened_at": "2026-12-16T20:10:29.931401+05:30",
-      "order_id": "70accf98-c0fd-4b15-9834-3c614344f894",
-      "qty": "33",
-      "rationale": "benzinga other reported \"Qualcomm Completes Acquisition of aiMotive\" (score 1.808, source weight 0.94).",
+      "notional": 5024.79,
+      "opened_at": "2026-12-17T20:11:11.721439+05:30",
+      "order_id": "8a45ed5e-136e-41dd-8f04-db4ae25e1f46",
+      "qty": 93,
+      "rationale": "benzinga analyst reported \"Autonomous Research Adjusts PayPal Price Target to $46 From $51\" (score 1.468, source weight 0.92).",
       "reason_source": "template",
-      "score": 1.808,
+      "score": 1.468,
       "sector": null,
-      "source_class": "benzinga other",
-      "spy_entry": 691.76
-    },
-    "UNH": {
-      "article": {
-        "headline": "UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services",
-        "id": "145521956",
-        "published": "2026-12-16T14:32:35Z",
-        "source": "fiscal.ai",
-        "url": "https://www.marketscreener.com/news/unitedhealth-to-move-pharmacy-care-delivery-services-under-optum-health-and-optum-insight-ce7850dfd081f522"
-      },
-      "bracket": {
-        "stop": 319.28,
-        "target": 362.97
-      },
-      "client_order_id": "art-145521956-32027",
-      "confidence": null,
-      "entry_price": 336.08,
-      "last_pnl_pct": 0.92,
-      "model": null,
-      "notional": 4705.12,
-      "opened_at": "2026-12-16T20:10:27.917908+05:30",
-      "order_id": "8c136040-8aba-4e1a-ab9f-d784ddc20407",
-      "qty": "14",
-      "rationale": "benzinga other reported \"UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services\" (score 1.919, source weight 0.94).",
-      "reason_source": "template",
-      "score": 1.919,
-      "sector": null,
-      "source_class": "benzinga other",
-      "spy_entry": 691.76
+      "source_class": "benzinga analyst",
+      "spy_entry": 707.885
     }
   },
-  "updated_at": "2026-12-17T19:50:15.121175+05:30",
+  "updated_at": "2026-12-17T20:11:14.815440+05:30",
   "used_articles": [
     "144435493",
     "144345167",
@@ -2430,6 +2929,18 @@
     "145521908",
     "145521893",
     "145520971",
-    "145520960"
+    "145520960",
+    "146454810",
+    "146454808",
+    "146368519",
+    "146455988",
+    "146454826",
+    "146454805",
+    "146342835",
+    "146456016",
+    "146456011",
+    "146423258",
+    "146368017",
+    "146455997"
   ]
 }
