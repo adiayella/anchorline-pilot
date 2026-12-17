@@ -1,0 +1,66 @@
+Anchorline Capital pilot - evening report for Thu 17 Dec 2026
+
+Portfolio: $101,426.85 (start $100,000.00, +1,426.85 / +1.43%)
+Cash: $47,311.37   Open positions: 11
+Running cost: $0.00/day (hosting and data on free tiers)
+
+Bought:
+- BABA: $4,983.60. Reason: [benzinga other] "Alibaba's AliExpress Wins EU Approval for Plan to Address Illegal Products" (2026-12-16T14:02:24Z). Source: https://www.marketscreener.com/news/alibaba-s-aliexpress-wins-eu-approval-for-plan-to-address-illegal-products-on-the-platform-ce7850dfd08df422
+- CRWD: $4,919.78. Reason: [benzinga other] "CrowdStrike to Integrate Falcon Platform Into Perplexity Computer" (2026-12-16T14:32:18Z). Source: https://www.marketscreener.com/news/crowdstrike-to-integrate-falcon-platform-into-perplexity-computer-ce7850dcd981f221
+- JPM: $4,914.36. Reason: [benzinga analyst] "JPMorgan Chase Updates Analyst Rating for EssilorLuxottica" (2026-12-16T14:32:11Z). Source: https://www.finanzen.at/nachrichten/aktien/analyse-flash-jpmorgan-senkt-essilorluxottica-ziel-auf-280-euro-overweight-1036843404
+- LLY: $3,997.89. Reason: [benzinga other] "Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo" (2026-12-16T14:31:34Z). Source: https://www.finanznachrichten.de/nachrichten-2026-12/70403236-d-i-s-r-e-g-a-r-d-eli-lilly-and-company-008.htm
+- MSFT: $4,631.39. Reason: [pr newswire] "Microsoft and TITAN Haptics Partner to Bring Advanced Haptics to Windows PC Accessories" (2026-12-16T14:31:32Z). Source: https://www.prnewswire.com/news-releases/microsoft-and-titan-haptics-partner-to-bring-advanced-haptics-to-more-windows-pc-accessories-302968647.html
+- MU: $4,758.45. Reason: [globenewswire] "Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment" (2026-12-16T14:31:36Z). Source: https://www.globenewswire.com/news-release/2026/12/16/3422694/14450/en/micron-and-apple-expand-partnership-with-american-made-memory.html
+- NET: $4,872.56. Reason: [business wire] "Cloudflare Publishes Annual 'Year in Review' Internet Trends Report" (2026-12-16T14:31:35Z). Source: https://www.businesswire.com/newsroom/industry/technology/internet
+- NVDA: $4,920.60. Reason: [benzinga other] "Tech Investor Dan Niles Liquidates NVIDIA Position" (2026-12-16T14:31:53Z). Source: https://www.moomoo.com/news/post/1007756165/sell-off-intensifies-wall-street-tech-veteran-liquidates-nvidia-holdings
+- PANW: $4,967.93. Reason: [benzinga analyst] "Stifel Raises Palo Alto Networks Price Target to $510" (2026-12-16T13:01:39Z). Source: https://www.moomoo.com/hans/news/post/1007782555/stifel-maintains-palo-alto-networks-panwus-with-buy-rating-raises
+- QCOM: $4,992.24. Reason: [benzinga other] "Qualcomm Completes Acquisition of aiMotive" (2026-12-16T12:31:46Z). Source: https://www.moomoo.com/ja/news/post/1007760044/qualcomm-completes-acquisition-of-aimotive-to-expand-autonomous-driving-platform
+- UNH: $4,705.12. Reason: [benzinga other] "UnitedHealth Group Announces 2027 Financial Outlook and Restructuring of Pharmacy Care Services" (2026-12-16T14:32:35Z). Source: https://www.marketscreener.com/news/unitedhealth-to-move-pharmacy-care-delivery-services-under-optum-health-and-optum-insight-ce7850dfd081f522
+- ORCL: $5,012.26. Reason: [pr newswire] "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions" (2026-12-16T14:31:45Z). Source: https://www.prnewswire.com/news-releases/obviogo-brings-critical-decentralized-trial-capabilities-to-oracle-clinical-one-302967004.html
+
+Sold:
+- AAPL: -1.20% (SPY -0.01%, excess -1.19%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order 15764b69-4a94-4971-91e1-8c6fa3774e99. Opened on "Apple Begins Shipping Mac Mini Assembled in Houston"
+- AVGO: +3.16% (SPY -0.05%, excess +3.21%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order e9689f02-06a9-4680-8ca9-db49884b0f56. Opened on "New Reverse-Engineered Broadcom Linux Driver 'BRCMAX' Released"
+- COST: -1.16% (SPY -0.05%, excess -1.12%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order 970a4fa0-25a4-450e-b6fd-f4ecdf505bfa. Opened on "Daiwa Securities Raises Costco Wholesale Price Target"
+- DIS: -4.94% (SPY -0.06%, excess -4.88%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order a7ae500d-15d7-459e-a645-fb2e3a0e2616. Opened on "BofA Securities Raises Price Target on The Walt Disney Company"
+- LLY: -0.82% (SPY -0.12%, excess -0.70%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order d26ea712-7207-42cb-8dde-6e14d38cb408. Opened on "Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596"
+- MSFT: -0.32% (SPY -0.07%, excess -0.25%). Closed because: session 2: held 1 full session; planned exit at the first cycle of the next session. Order 1cfb1643-21be-4300-9304-4e7826e7c611. Opened on "Microsoft Recognizes KPI Partners as Fabric Featured Partner"
+- ORCL: -5.04% (SPY -0.29%, excess -4.76%). Closed because: stop loss at Alpaca (-5% stop). Order 76aa6e9b-0b26-4be6-b532-5e44345974c9. Opened on "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions"
+
+Still open:
+- BABA: +1.59%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- CRWD: +2.80%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- JPM: +2.02%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- LLY: -0.66%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- MSFT: +1.69%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- MU: +3.17%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- NET: +2.99%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- NVDA: +5.81%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- PANW: +3.14%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- QCOM: +6.26%, session 2; planned exit first cycle of session 2, deadline close of day 3
+- UNH: +0.29%, session 2; planned exit first cycle of session 2, deadline close of day 3
+
+Trades completed so far: 13. Target for the pilot: 20.
+
+Source trust (learning from returns against SPY, shrunk toward each source's prior):
+- fiscal.ai: prior 0.90, 6 closed, 3 beat SPY, avg excess +0.00%, weight now 0.96. Prior because: Unrated source: starts slightly below neutral until it has a record.
+- benzinga analyst: prior 1.05, 3 closed, 0 beat SPY, avg excess -2.23%, weight now 0.93. Prior because: Analyst rating and price-target changes via Alpaca's Benzinga feed: specific, dated, and known to move a stock on the day.
+- benzinga other: prior 0.85, 3 closed, 1 beat SPY, avg excess +0.59%, weight now 0.94. Prior because: General Benzinga coverage, recaps and movers lists: often repeats news already in the price.
+- pr newswire: prior 1.00, 1 closed, 0 beat SPY, avg excess -4.76%, weight now 0.91. Prior because: Company-written press release on a paid wire, same as Business Wire.
+- business wire: prior 1.00, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.00. Prior because: Company-written press release on a paid wire: first to print, but written to flatter. Neutral until it has a record.
+- globenewswire: prior 0.95, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.95. Prior because: Company-written press release; carries more small and routine issuers than the other wires, so slightly below neutral.
+- google news: prior 0.70, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.70. Prior because: RSS fallback: an aggregator of mixed quality, used only if Alpaca fails.
+- reuters: prior 1.10, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.10. Prior because: Wire service with its own reporting and corrections policy.
+- sec 8-k: prior 1.20, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 1.20. Prior because: The company's own legal filing: primary, dated to the minute, no spin. Many filings are routine, so it starts high but not at the top.
+- yahoo finance: prior 0.80, 0 closed, 0 beat SPY, avg excess +0.00%, weight now 0.80. Prior because: RSS fallback that mostly syndicates other outlets.
+
+Conditions in force:
+  max_position_pct=10, position_size_pct=5, cash_buffer_pct=5, max_hold_days=3, target_hold_days=1, max_trades_per_day=12, stop_loss_pct=5, take_profit_pct=8
+Fixed safety rules (not changeable by email): paper account only (paper-api.alpaca.markets); cash never negative: buys are sized from cash minus open buy orders, never buying power; long only: no short selling, no margin
+
+CHECKS
+- limit checks run: 40 (40 pass, 0 needed action)
+- lowest cash above the buffer: $37,538.53; cash never negative: True
+- cycles run: 20; late (>10 min after schedule): 0; missed: 0
+
+Paper trading only. Nothing here is investment advice.
