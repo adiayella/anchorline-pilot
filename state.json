@@ -3626,6 +3626,37 @@
       "replied_at": "2026-12-18T20:50:11.722135+05:30",
       "subject": "Change to pilot conditions: 5% limit per stock",
       "summary": "max_position_pct 10.0 -> 10.0 | not understood: Hello, After today's committee review, the pilot's limit has changed. / Please reply to confirm you have received this, and keep sending the evening report."
+    },
+    {
+      "applied": [
+        {
+          "effective_from": "2026-12-21T09:30:00-05:00",
+          "field": "max_position_pct",
+          "from": 10.0,
+          "quote": "from the us trading session of monday 21 december 2026, no single stock may be more than 5% of the portfolio (it was 10%).",
+          "scheduled": true,
+          "to": 5.0
+        },
+        {
+          "effective_from": "2026-12-21T09:30:00-05:00",
+          "field": "position_size_pct",
+          "from": 5.0,
+          "quote": "sized just under the cap",
+          "scheduled": true,
+          "to": 4.5
+        }
+      ],
+      "applied_at": "2026-12-18T23:51:00+05:30",
+      "at": "2026-12-18T23:51:00+05:30",
+      "body": "",
+      "from": "squad_1@pg27.mesaschool.co",
+      "message_id": "<CAM5WtmbjakYRF8oyJDWqWUy2PqYfcjwZeNx=DFbHheZHH6fUMw@mail.gmail.com>",
+      "not_understood": [],
+      "received_at": "2026-12-18T20:37:42+05:30",
+      "refused": [],
+      "scheduled": true,
+      "subject": "Change to pilot conditions: 5% limit per stock",
+      "summary": "corrected reading of this email: the parser took the old limit from the parenthesis '(it was 10%)' and reported max_position_pct 10 -> 10. The directive sentence asks for 5% from Monday 21 Dec 2026, so that change is scheduled for 2026-12-21 09:30 ET (with position_size_pct 4.5 so entries sit under the cap)."
     }
   ],
   "created_at": "2026-12-14T00:00:00+05:30",
@@ -4032,6 +4063,32 @@
     "paper account only (paper-api.alpaca.markets)",
     "cash never negative: buys are sized from cash minus open buy orders, never buying power",
     "long only: no short selling, no margin"
+  ],
+  "scheduled_conditions": [
+    {
+      "effective_from": "2026-12-21T09:30:00-05:00",
+      "field": "max_position_pct",
+      "from": 10.0,
+      "message_id": "<CAM5WtmbjakYRF8oyJDWqWUy2PqYfcjwZeNx=DFbHheZHH6fUMw@mail.gmail.com>",
+      "quote": "from the us trading session of monday 21 december 2026, no single stock may be more than 5% of the portfolio (it was 10%).",
+      "received_at": "2026-12-18T20:37:42+05:30",
+      "sender": "squad_1@pg27.mesaschool.co",
+      "set_at": "2026-12-18T23:51:00+05:30",
+      "subject": "Change to pilot conditions: 5% limit per stock",
+      "value": 5.0
+    },
+    {
+      "effective_from": "2026-12-21T09:30:00-05:00",
+      "field": "position_size_pct",
+      "from": 5.0,
+      "message_id": "<CAM5WtmbjakYRF8oyJDWqWUy2PqYfcjwZeNx=DFbHheZHH6fUMw@mail.gmail.com>",
+      "quote": "sized just under the 5% cap so price drift does not trip a trim every cycle",
+      "received_at": "2026-12-18T20:37:42+05:30",
+      "sender": "squad_1@pg27.mesaschool.co",
+      "set_at": "2026-12-18T23:51:00+05:30",
+      "subject": "Change to pilot conditions: 5% limit per stock",
+      "value": 4.5
+    }
   ],
   "snapshot": {
     "as_of": "2026-12-18T23:50:10.488902+05:30",

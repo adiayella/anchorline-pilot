@@ -414,11 +414,48 @@ def check_condition(field: str, value):
     return True, v, ""
 
 
+def promote_scheduled_conditions(state: dict) -> None:
+    """Put a dated emailed change into force the moment its date arrives, once."""
+    scheduled = state.get("scheduled_conditions") or []
+    if not scheduled:
+        return
+    now = now_ist()
+    keep = []
+    for s in scheduled:
+        try:
+            when = parse_ts(s.get("effective_from") or "")
+        except ValueError:
+            log(f"dropping scheduled change with a bad date: {s}")
+            continue
+        if when > now:
+            keep.append(s)
+            continue
+        ok, v, why = check_condition(s["field"], s["value"])
+        if not ok:
+            log(f"refusing scheduled {s['field']}={s['value']}: {why}")
+            continue
+        if s["field"] == "halt":
+            state["halt"] = v
+        else:
+            state["conditions"][s["field"]] = v
+        state["config_log"].append({
+            "at": now.isoformat(), "applied_at": now.isoformat(), "scheduled": True,
+            "received_at": s.get("received_at"), "subject": s.get("subject", ""),
+            "from": s.get("sender"), "summary": f"scheduled change in force: {s['field']} {s.get('from')} -> {v}",
+            "applied": [{"field": s["field"], "from": s.get("from"), "to": v,
+                         "quote": s.get("quote", ""), "effective_from": s.get("effective_from")}],
+            "refused": [], "not_understood": [], "body": "",
+        })
+        log(f"scheduled change in force: {s['field']} {s.get('from')} -> {v} (dated {s.get('effective_from')})")
+    state["scheduled_conditions"] = keep
+
+
 def apply_conditions(state: dict) -> None:
     """Load the conditions in force: defaults, then every accepted emailed change."""
     global UNIVERSE
     C.clear()
     C.update(DEFAULT_CONDITIONS)
+    promote_scheduled_conditions(state)
     for field, value in state.get("conditions", {}).items():
         if field == "universe":
             ok, v, why = check_condition(field, value)
@@ -1497,6 +1534,74 @@ def strip_quoted(body: str) -> str:
     return "\n".join(out)
 
 
+# ------------------------------------------- reading a change out of an evaluator email
+#
+# An evaluator email is a contract, not a hint. Two failure modes are worth guarding:
+#   - it states the new limit and the old one ("no single stock may be more than 5% of the
+#     portfolio (it was 10%)"), and the old number overwrites the new one;
+#   - it says when the change starts ("from the US trading session of Monday 21 December
+#     2026"), which has to be honoured rather than applied on the spot.
+PRIOR_VALUE_CUES = ("was", "were", "previously", "formerly", "used to", "down from",
+                    "up from", "instead of", "rather than", "old")
+DIRECTIVE_CUES = ("no single", "no more than", "may be more than", "may not", "must not",
+                  "at most", "cap", "maximum", "limit", "cannot", "can't")
+EFFECTIVE_CUES = ("from", "starting", "beginning", "effective", "as of", "with effect",
+                  "onwards", "onward")
+MONTH_NUMBERS = {name.lower(): n for n, name in enumerate(
+    ["", "January", "February", "March", "April", "May", "June", "July", "August",
+     "September", "October", "November", "December"]) if n}
+
+
+def _month_number(name: str) -> int | None:
+    name = (name or "").strip().lower()
+    if len(name) < 3:
+        return None
+    for full, num in MONTH_NUMBERS.items():
+        if full.startswith(name[:3]):
+            return num
+    return None
+
+
+def _inside_prior_value(low: str, pos: int) -> bool:
+    """True when the number at pos sits in a parenthesis that describes the old value."""
+    opened = low.rfind("(", 0, pos)
+    if opened == -1:
+        return False
+    closed = low.find(")", pos)
+    if closed == -1:
+        return False
+    inner = low[opened + 1:closed]
+    return any(cue in inner for cue in PRIOR_VALUE_CUES)
+
+
+def effective_from(low: str) -> str | None:
+    """When the change starts, if the email says so: "from the US trading session of Monday
+    21 December 2026" gives that day at 09:30 New York. None when no date is given."""
+    for m in re.finditer(r"\b(\d{1,2})\s+([a-z]{3,9})\s+(\d{4})\b|\b([a-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b", low):
+        if m.group(1):
+            day, month, year = int(m.group(1)), _month_number(m.group(2)), int(m.group(3))
+        else:
+            day, month, year = int(m.group(5)), _month_number(m.group(4)), int(m.group(6))
+        if not month:
+            continue
+        if not any(cue in low[max(0, m.start() - 90):m.end()] for cue in EFFECTIVE_CUES):
+            continue
+        try:
+            return datetime(year, month, day, 9, 30, tzinfo=ET_TZ).isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def current_value(state: dict, field: str):
+    """The value a condition has right now: a stored change, else the default."""
+    if field == "halt":
+        return bool(state.get("halt"))
+    if field == "universe":
+        return state.get("conditions", {}).get("universe", DEFAULT_UNIVERSE)
+    return state.get("conditions", {}).get(field, DEFAULT_CONDITIONS.get(field))
+
+
 def parse_change(body: str) -> tuple[list[dict], list[str], list[str]]:
     """Read changes out of an instruction email.
 
@@ -1522,6 +1627,8 @@ def parse_change(body: str) -> tuple[list[dict], list[str], list[str]]:
         return low[max(0, start - before):min(len(low), end + after)]
 
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:%|percent|per cent)", low):
+        if _inside_prior_value(low, m.start()):
+            continue      # "(it was 10%)" states the old limit, not the new one
         ctx = near(m.start(), m.end())
         if any(k in ctx for k in ("stop", "stop-loss", "stop loss")):
             field = "stop_loss_pct"
@@ -1535,7 +1642,9 @@ def parse_change(body: str) -> tuple[list[dict], list[str], list[str]]:
             field = "max_position_pct"
         else:
             continue
-        found.append({"field": field, "value": float(m.group(1)), "quote": context(m.start(), m.end()).strip()[:160]})
+        found.append({"field": field, "value": float(m.group(1)),
+                      "directive": any(k in ctx for k in DIRECTIVE_CUES),
+                      "quote": context(m.start(), m.end()).strip()[:160]})
         spans.append((m.start(), m.end()))
 
     for m in re.finditer(r"(\d+|one|two|three|four|five)\s*(?:trading\s+)?(?:days?|sessions?)", low):
@@ -1572,6 +1681,11 @@ def parse_change(body: str) -> tuple[list[dict], list[str], list[str]]:
         if m:
             refused.append(f"\"{context(m.start(), m.end()).strip()[:120]}\" - refused: {why}")
             spans.append((m.start(), m.end()))
+
+    when = effective_from(low)
+    if when:
+        for c in found:
+            c["effective_from"] = when
 
     # Sentences that look like an instruction but produced nothing.
     not_understood = []
@@ -1732,22 +1846,45 @@ def apply_instruction(state: dict, mail: dict) -> dict:
     applied = []
     latest: dict = {}
     for c in changes:
-        latest[c["field"]] = c   # if the email states a field twice, the last statement wins
+        prev = latest.get(c["field"])
+        # A field stated twice: a directive sentence ("no single stock may be more than 5%")
+        # beats a passing mention of the old value ("it was 10%"), and otherwise the last
+        # statement wins.
+        if prev is None or c.get("directive") or not prev.get("directive"):
+            latest[c["field"]] = c
     for field, c in latest.items():
         ok, v, why = check_condition(field, c["value"])
         if not ok:
             refused.append(f"{field}={c['value']} - refused: {why} (quote: \"{c['quote'][:100]}\")")
             continue
+        before = current_value(state, field)
+        when = c.get("effective_from")
+        if when and parse_ts(when) > now_ist():
+            # The email dates the change in the future ("from the US session of Monday
+            # 21 December"). Record it now and put it in force at that moment, so it can be
+            # neither forgotten nor applied early.
+            state["scheduled_conditions"] = [s for s in (state.get("scheduled_conditions") or [])
+                                             if s.get("field") != field]
+            state["scheduled_conditions"].append({
+                "field": field, "value": v, "effective_from": when, "from": before,
+                "quote": c["quote"], "message_id": mail["message_id"],
+                "subject": mail.get("subject", ""), "sender": mail.get("from"),
+                "received_at": mail.get("received_at"), "set_at": now_ist().isoformat(),
+            })
+            applied.append({"field": field, "from": before, "to": v, "quote": c["quote"],
+                            "effective_from": when, "scheduled": True})
+            continue
         if field == "halt":
-            before = bool(state.get("halt"))
             state["halt"] = v
         else:
-            before = state["conditions"].get(field, DEFAULT_CONDITIONS.get(field, DEFAULT_UNIVERSE if field == "universe" else None))
             state["conditions"][field] = v
             if field == "max_hold_days" and state["conditions"].get("target_hold_days", DEFAULT_CONDITIONS["target_hold_days"]) > v:
                 state["conditions"]["target_hold_days"] = v
         applied.append({"field": field, "from": before, "to": v, "quote": c["quote"]})
-    summary = "; ".join(f"{a['field']} {a['from']} -> {a['to']}" for a in applied) or "nothing applied"
+    summary = "; ".join(
+        f"{a['field']} {a['from']} -> {a['to']}"
+        + (f" from {fmt_ist(a['effective_from'])}" if a.get("scheduled") else "")
+        for a in applied) or "nothing applied"
     if refused:
         summary += " | refused: " + "; ".join(refused)
     if unclear:
@@ -1765,6 +1902,7 @@ def apply_instruction(state: dict, mail: dict) -> dict:
         "applied": applied,
         "refused": refused,
         "not_understood": unclear,
+        "scheduled_now": list(state.get("scheduled_conditions") or []),
         "body": mail["body"][:2000],
     }
     state["config_log"].append(entry)
@@ -1784,10 +1922,14 @@ def process_inbox(state: dict, ctx: dict) -> None:
 
 
 def reply_text(entry: dict) -> str:
-    lines = [f"Received {fmt_ist(entry.get('received_at'))}; applied {fmt_ist(entry['applied_at'])}.", ""]
-    if entry["applied"]:
+    applied = entry.get("applied") or []
+    in_force_now = [a for a in applied if not a.get("scheduled") and a["to"] != a["from"]]
+    scheduled = [a for a in applied if a.get("scheduled")]
+    unchanged = [a for a in applied if not a.get("scheduled") and a["to"] == a["from"]]
+    lines = [f"Received {fmt_ist(entry.get('received_at'))}.", ""]
+    if in_force_now:
         lines.append(f"Applied, in effect from {fmt_ist(entry['applied_at'])} (the cycle that read your email):")
-        for a in entry["applied"]:
+        for a in in_force_now:
             lines.append(f"- {a['field']}: {a['from']} -> {a['to']}  (from: \"{a['quote'][:100]}\")")
         effects = entry.get("effects") or []
         if entry.get("effects_pending") and not effects:
@@ -1799,19 +1941,42 @@ def reply_text(entry: dict) -> str:
                 lines.append(f"- {e['kind']} {e['symbol']}: {e['detail']} (order {e['order_id']})")
         else:
             lines.append("No open position needed a trim or an exit because of it.")
-    else:
+    if scheduled:
+        if in_force_now:
+            lines.append("")
+        lines.append("Scheduled, not in force yet:")
+        for a in scheduled:
+            lines.append(f"- {a['field']}: {a['from']} -> {a['to']}, in force from "
+                         f"{fmt_ist(a['effective_from'])} (the first cycle of that session)  "
+                         f"(from: \"{a['quote'][:100]}\")")
+    if not in_force_now and not scheduled:
         lines.append("Nothing was applied.")
-    if entry["refused"]:
+    if unchanged:
+        lines.append("")
+        lines.append("Already in force, so unchanged: " + "; ".join(
+            f"{a['field']} is {a['to']:g}" if isinstance(a["to"], (int, float)) else f"{a['field']} is {a['to']}"
+            for a in unchanged))
+        if not in_force_now and not scheduled:
+            lines.append("If this email meant a different value, I could not read it from the "
+                         "wording. A person is reviewing it.")
+    elif not in_force_now and not scheduled and (entry.get("refused") or entry.get("not_understood")):
+        lines.append("I could not apply the change this email asks for from its wording. "
+                     "A person is reviewing it, and nothing has changed.")
+    if entry.get("refused"):
         lines.append("")
         lines.append("Refused:")
         lines += [f"- {r}" for r in entry["refused"]]
-    if entry["not_understood"]:
+    if entry.get("not_understood"):
         lines.append("")
         lines.append("Not understood (please restate with the condition and the number, e.g. 'cap 15% per stock'):")
         lines += [f"- \"{s}\"" for s in entry["not_understood"]]
     lines.append("")
     lines.append("Conditions now in force: " + ", ".join(
         f"{k}={v:g}" if isinstance(v, (int, float)) else f"{k}={v}" for k, v in C.items()))
+    pending = entry.get("scheduled_now") or []
+    if pending:
+        lines.append("Scheduled changes: " + "; ".join(
+            f"{s['field']} -> {s['value']:g} from {fmt_ist(s['effective_from'])}" for s in pending))
     lines.append("Fixed safety rules (cannot be changed by email): " + "; ".join(SAFETY_RULES))
     lines.append("")
     lines.append("- Anchorline pilot (automated reply)")

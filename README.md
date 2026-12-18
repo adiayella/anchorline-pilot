@@ -78,6 +78,17 @@ cycle that reads it, open positions are trimmed or closed in that same cycle, an
 records the received time, applied time and order IDs. Every instruction email gets a reply saying
 what was applied, refused and not understood, and from when.
 
+Three rules keep the reading honest:
+
+- A number in a parenthesis that describes the old limit ("no single stock may be more than 5% of
+  the portfolio (it was 10%)") is the old value, not the new one. When a field is stated twice, the
+  directive sentence wins over a passing mention.
+- A change the email dates ("from the US trading session of Monday 21 December 2026") is stored in
+  `scheduled_conditions` and goes into force at 09:30 New York that day, on the first cycle, before
+  any purchase. The reply says it is scheduled, not applied.
+- A reply never says "Applied" for a value that did not change. If the email asks for a change the
+  parser could not read, the reply says so and says a person is reviewing it.
+
 Every email to the evaluator is copied to REPORT_CC. Replies from squad_1 are found in any
 Gmail folder (inbox, archived, spam) and through group headers (Sender, Reply-To, List-Id).
 

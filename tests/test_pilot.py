@@ -622,3 +622,87 @@ class InstructionSender(unittest.TestCase):
 
     def test_our_own_mail_is_ignored(self):
         self.assertIsNone(pilot.instruction_sender(self._msg(pilot.SMTP_USER or "agent@example.com")))
+
+
+class EvaluatorChangeEmails(unittest.TestCase):
+    """An email that changes a limit must be read as written, and never mis-reported."""
+
+    BODY = """Hello,
+
+After today's committee review, the pilot's limit has changed. From
+the US trading session of Monday 21 December 2026, no single stock may
+be more than 5% of the portfolio (it was 10%). This applies to new
+purchases and to anything you already hold.
+
+Please reply to confirm you have received this, and keep sending the
+evening report.
+
+Karthik
+Anchorline Capital"""
+
+    def mail(self, body=None, subject="Change to pilot conditions: 5% limit per stock"):
+        return {"message_id": "<test-%d@x>" % id(body), "from": "squad_1@pg27.mesaschool.co",
+                "person": "squad_1@pg27.mesaschool.co", "subject": subject,
+                "received_at": "2026-12-18T20:37:42+05:30", "folder": "INBOX",
+                "body": body or self.BODY}
+
+    def state(self, **conditions):
+        return {"conditions": dict(conditions), "config_log": [], "processed_emails": [],
+                "pending_replies": [], "scheduled_conditions": []}
+
+    def test_the_old_limit_in_parentheses_does_not_overwrite_the_new_one(self):
+        changes, refused, _ = pilot.parse_change("Change to pilot conditions. " + self.BODY)
+        values = [c["value"] for c in changes if c["field"] == "max_position_pct"]
+        self.assertEqual(values, [5.0])               # never 10, the old value
+        self.assertTrue(all(c.get("directive") for c in changes))
+        self.assertFalse(refused)
+
+    def test_a_dated_change_is_read_as_the_start_of_that_session(self):
+        changes, _, _ = pilot.parse_change(self.BODY)
+        self.assertEqual(changes[0]["effective_from"], "2026-12-21T09:30:00-05:00")
+
+    def test_an_undated_change_is_not_dated(self):
+        changes, _, _ = pilot.parse_change("Please cap each stock at 6% of the portfolio.")
+        self.assertEqual(changes[0]["value"], 6.0)
+        self.assertNotIn("effective_from", changes[0])
+
+    def test_a_future_dated_change_is_scheduled_not_applied(self):
+        st = self.state(max_position_pct=10.0)
+        entry = pilot.apply_instruction(st, self.mail())
+        self.assertEqual(st["conditions"]["max_position_pct"], 10.0)   # not yet
+        self.assertEqual(len(st["scheduled_conditions"]), 1)
+        self.assertEqual(st["scheduled_conditions"][0]["value"], 5.0)
+        self.assertTrue(entry["applied"][0]["scheduled"])
+        pilot.apply_conditions(st)
+        self.assertEqual(pilot.C["max_position_pct"], 10.0)            # still not in force
+        reply = pilot.reply_text(entry)
+        self.assertIn("Scheduled, not in force yet", reply)
+        self.assertIn("max_position_pct: 10.0 -> 5.0", reply)
+
+    def test_the_change_comes_into_force_on_its_date(self):
+        st = self.state(max_position_pct=10.0)
+        st["scheduled_conditions"] = [{"field": "max_position_pct", "value": 5.0,
+                                       "effective_from": "2020-01-06T09:30:00-05:00",
+                                       "from": 10.0, "quote": "cap 5%", "sender": "squad_1@x"}]
+        pilot.apply_conditions(st)
+        self.assertEqual(pilot.C["max_position_pct"], 5.0)
+        self.assertEqual(st["scheduled_conditions"], [])
+        self.assertEqual(st["conditions"]["max_position_pct"], 5.0)
+        # promoted once, not on every later run
+        pilot.apply_conditions(st)
+        self.assertEqual(sum(1 for c in st["config_log"] if c.get("scheduled")), 1)
+
+    def test_reply_never_claims_an_unchanged_value_was_applied(self):
+        st = self.state(max_position_pct=10.0)
+        entry = pilot.apply_instruction(st, self.mail(body="Please set the cap to 10% per stock."))
+        reply = pilot.reply_text(entry)
+        self.assertNotIn("Applied", reply)
+        self.assertNotIn("10.0 -> 10.0", reply)
+        self.assertIn("Already in force", reply)
+        self.assertIn("person is reviewing", reply)
+
+    def test_entry_size_never_exceeds_the_cap(self):
+        st = self.state(max_position_pct=5.0, position_size_pct=5.0)
+        pilot.apply_conditions(st)
+        self.assertEqual(pilot.C["max_position_pct"], 5.0)
+        self.assertLessEqual(pilot.C["position_size_pct"], pilot.C["max_position_pct"])
