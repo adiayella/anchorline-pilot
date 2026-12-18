@@ -2213,6 +2213,42 @@
       "phase": "end",
       "result": "pass",
       "trims": []
+    },
+    {
+      "at": "2026-12-18T20:30:10.865324+05:30",
+      "biggest": "NKE",
+      "biggest_pct": 5.04,
+      "buffer": 5149.35,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 43952.92,
+      "cash_after_orders": 43952.92,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 102986.94,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "start",
+      "result": "pass",
+      "trims": []
+    },
+    {
+      "at": "2026-12-18T20:30:17.092834+05:30",
+      "biggest": "NKE",
+      "biggest_pct": 5.04,
+      "buffer": 5150.73,
+      "cap_ok": true,
+      "cap_pct": 10.0,
+      "cash": 43952.92,
+      "cash_after_orders": 43952.92,
+      "cash_never_negative": true,
+      "cash_ok": true,
+      "equity": 103014.6,
+      "open_buy_orders": 0.0,
+      "over_cap": {},
+      "phase": "end",
+      "result": "pass",
+      "trims": []
     }
   ],
   "closed": [
@@ -3492,6 +3528,12 @@
       "gap_min": 1079.9,
       "late_min": 0.0,
       "source": "driver"
+    },
+    {
+      "at": "2026-12-18T20:30:00.906175+05:30",
+      "gap_min": 19.1,
+      "late_min": 0.0,
+      "source": "driver"
     }
   ],
   "entries_by_day": {
@@ -3499,7 +3541,7 @@
     "2026-12-16": 5
   },
   "halt": false,
-  "last_tick": "2026-12-18T20:10:54.623574+05:30",
+  "last_tick": "2026-12-18T20:30:17.092919+05:30",
   "missed_cycles": [],
   "notes": [
     "Anchorline Capital pilot. State is rewritten by every scheduled run and committed back to the repo, so the trade history and the reasons behind it are auditable in git."
@@ -3541,12 +3583,52 @@
     "long only: no short selling, no margin"
   ],
   "snapshot": {
-    "as_of": "2026-12-18T20:10:54.623578+05:30",
-    "buying_power": 141925.18,
-    "cash": 55091.7,
-    "equity": 102911.31,
+    "as_of": "2026-12-18T20:30:17.092923+05:30",
+    "buying_power": 142038.54,
+    "cash": 43952.92,
+    "equity": 103014.6,
     "last_equity": 102565.05,
     "open_orders": [
+      {
+        "id": "69b424e3-02c9-4360-9f0c-c94d75d03c97",
+        "limit_price": "413.78",
+        "order_class": "bracket",
+        "qty": "13",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "TSLA",
+        "type": "limit"
+      },
+      {
+        "id": "890f2a80-50a2-4dfc-9a9e-352d6f2b8f1d",
+        "limit_price": "58.68",
+        "order_class": "bracket",
+        "qty": "94",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "PYPL",
+        "type": "limit"
+      },
+      {
+        "id": "d1594aa7-9f6c-4232-9058-54fb2a772eeb",
+        "limit_price": "172.8",
+        "order_class": "bracket",
+        "qty": "32",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "CRM",
+        "type": "limit"
+      },
+      {
+        "id": "f2ea7d11-08fd-42d7-b376-d1bd308936f9",
+        "limit_price": "219.36",
+        "order_class": "bracket",
+        "qty": "25",
+        "side": "sell",
+        "stop_price": null,
+        "symbol": "ADBE",
+        "type": "limit"
+      },
       {
         "id": "c8186d4b-8e17-4314-a7e6-f57ace32e4b0",
         "limit_price": "197.55",
@@ -3556,26 +3638,6 @@
         "stop_price": null,
         "symbol": "ABNB",
         "type": "limit"
-      },
-      {
-        "id": "6b846e41-55e0-4956-858e-e3ac82fc737f",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "94",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "PYPL",
-        "type": "market"
-      },
-      {
-        "id": "960c2226-08e7-4667-89a2-4356e3f6c7b3",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "13",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "TSLA",
-        "type": "market"
       },
       {
         "id": "5aacea68-8130-4667-8bcc-ff4b27c9d499",
@@ -3608,16 +3670,6 @@
         "type": "limit"
       },
       {
-        "id": "61079c91-e045-419e-81da-6e3032e0a1d3",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "25",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "ADBE",
-        "type": "market"
-      },
-      {
         "id": "10f96ee2-d1aa-42a7-8668-e8dbc0d6e062",
         "limit_price": "164.2",
         "order_class": "bracket",
@@ -3636,16 +3688,6 @@
         "stop_price": null,
         "symbol": "MU",
         "type": "limit"
-      },
-      {
-        "id": "b45b35cd-d1c9-4ad2-b0b3-2b421af7238b",
-        "limit_price": null,
-        "order_class": "bracket",
-        "qty": "32",
-        "side": "buy",
-        "stop_price": null,
-        "symbol": "CRM",
-        "type": "market"
       },
       {
         "id": "d21c27f7-13db-4937-b726-6dba3987fe11",
@@ -3670,81 +3712,88 @@
     ],
     "positions": [
       {
-        "market_value": 5128.186,
+        "market_value": 5180.56,
         "qty": "28",
         "symbol": "ABNB",
-        "unrealized_pl": 0.466004,
-        "unrealized_plpc": 9e-05
+        "unrealized_pl": 52.840004,
+        "unrealized_plpc": 0.0103
       },
       {
-        "market_value": 4670.84,
-        "qty": "23",
+        "market_value": 5080.5,
+        "qty": "25",
         "symbol": "ADBE",
-        "unrealized_pl": -2.53,
-        "unrealized_plpc": -0.00054
+        "unrealized_pl": 0.75,
+        "unrealized_plpc": 0.00015
       },
       {
-        "market_value": 4478.74,
-        "qty": "28",
+        "market_value": 5104.0,
+        "qty": "32",
         "symbol": "CRM",
-        "unrealized_pl": -3.78,
-        "unrealized_plpc": -0.00084
+        "unrealized_pl": -18.88,
+        "unrealized_plpc": -0.00369
       },
       {
-        "market_value": 3892.8,
+        "market_value": 3909.645,
         "qty": "3",
         "symbol": "LLY",
-        "unrealized_pl": 1.8,
-        "unrealized_plpc": 0.00046
+        "unrealized_pl": 18.645,
+        "unrealized_plpc": 0.00479
       },
       {
-        "market_value": 4744.14,
+        "market_value": 4677.4728,
         "qty": "6",
         "symbol": "MU",
-        "unrealized_pl": 0.48,
-        "unrealized_plpc": 0.0001
+        "unrealized_pl": -66.1872,
+        "unrealized_plpc": -0.01395
       },
       {
-        "market_value": 5141.6,
+        "market_value": 5187.2,
         "qty": "160",
         "symbol": "NKE",
-        "unrealized_pl": -0.30992,
-        "unrealized_plpc": -6e-05
+        "unrealized_pl": 45.29008,
+        "unrealized_plpc": 0.00881
       },
       {
-        "market_value": 4938.15,
+        "market_value": 4915.25,
         "qty": "10",
         "symbol": "PANW",
-        "unrealized_pl": -3.35,
-        "unrealized_plpc": -0.00068
+        "unrealized_pl": -26.25,
+        "unrealized_plpc": -0.00531
       },
       {
-        "market_value": 2390.74,
-        "qty": "44",
+        "market_value": 5130.99,
+        "qty": "94",
         "symbol": "PYPL",
-        "unrealized_pl": -0.22,
-        "unrealized_plpc": -9e-05
+        "unrealized_pl": 23.03,
+        "unrealized_plpc": 0.00451
       },
       {
-        "market_value": 4940.71,
+        "market_value": 4928.98,
         "qty": "17",
         "symbol": "SNOW",
-        "unrealized_pl": -2.55,
-        "unrealized_plpc": -0.00052
+        "unrealized_pl": -14.28,
+        "unrealized_plpc": -0.00289
       },
       {
-        "market_value": 4869.76,
+        "market_value": 5057.065,
+        "qty": "13",
+        "symbol": "TSLA",
+        "unrealized_pl": 72.985003,
+        "unrealized_plpc": 0.01464
+      },
+      {
+        "market_value": 4885.02,
         "qty": "14",
         "symbol": "UNH",
-        "unrealized_pl": 1.54,
-        "unrealized_plpc": 0.00032
+        "unrealized_pl": 16.8,
+        "unrealized_plpc": 0.00345
       },
       {
-        "market_value": 5014.68,
+        "market_value": 5007.09,
         "qty": "33",
         "symbol": "XOM",
-        "unrealized_pl": -2.97,
-        "unrealized_plpc": -0.00059
+        "unrealized_pl": -10.56,
+        "unrealized_plpc": -0.0021
       }
     ]
   },
@@ -3875,11 +3924,12 @@
       "client_order_id": "art-147490865-4851",
       "confidence": null,
       "entry_price": 182.92,
+      "last_pnl_pct": 1.04,
       "model": null,
       "notional": 5121.76,
       "opened_at": "2026-12-18T20:10:51.704290+05:30",
       "order_id": "df57d093-c8e9-4bef-be2c-36b689d1ee66",
-      "qty": 28,
+      "qty": "28",
       "rationale": "benzinga analyst reported \"Wells Fargo Adjusts Airbnb Price Target to $210 From $215\" (score 1.571, source weight 0.98).",
       "reason_source": "template",
       "score": 1.571,
@@ -3902,11 +3952,12 @@
       "client_order_id": "art-147490881-4850",
       "confidence": null,
       "entry_price": 203.11,
+      "last_pnl_pct": 0.01,
       "model": null,
       "notional": 5077.75,
       "opened_at": "2026-12-18T20:10:50.919452+05:30",
       "order_id": "61079c91-e045-419e-81da-6e3032e0a1d3",
-      "qty": 25,
+      "qty": "25",
       "rationale": "benzinga analyst reported \"Wells Fargo Adjusts Adobe Price Target\" (score 1.571, source weight 0.98).",
       "reason_source": "template",
       "score": 1.571,
@@ -3929,11 +3980,12 @@
       "client_order_id": "art-147422391-4848",
       "confidence": null,
       "entry_price": 160.0,
+      "last_pnl_pct": -0.41,
       "model": null,
       "notional": 5120.0,
       "opened_at": "2026-12-18T20:10:48.539906+05:30",
       "order_id": "b45b35cd-d1c9-4ad2-b0b3-2b421af7238b",
-      "qty": 32,
+      "qty": "32",
       "rationale": "business wire reported \"Ellipsis Health Raises $70 Million Series B Funding Co-Led by Salesforce\" (score 1.676, source weight 1.01).",
       "reason_source": "template",
       "score": 1.676,
@@ -3956,11 +4008,12 @@
       "client_order_id": "art-147490852-4844",
       "confidence": null,
       "entry_price": 1295.52,
+      "last_pnl_pct": 0.46,
       "model": null,
       "notional": 3886.56,
       "opened_at": "2026-12-18T20:10:44.545360+05:30",
       "order_id": "e6048108-24e6-42f3-82ca-31374f14e30c",
-      "qty": 3,
+      "qty": "3",
       "rationale": "benzinga other reported \"Eli Lilly to Begin Foundayo Launch in Europe\" (score 1.93, source weight 1.02).",
       "reason_source": "template",
       "score": 1.93,
@@ -3983,11 +4036,12 @@
       "client_order_id": "art-147422390-4845",
       "confidence": null,
       "entry_price": 789.07,
+      "last_pnl_pct": -1.55,
       "model": null,
       "notional": 4734.42,
       "opened_at": "2026-12-18T20:10:45.342710+05:30",
       "order_id": "48fb5bc2-b27e-4483-afd2-f039f5ea8c84",
-      "qty": 6,
+      "qty": "6",
       "rationale": "benzinga other reported \"Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billion Stock Repurchase Program\" (score 1.829, source weight 1.02).",
       "reason_source": "template",
       "score": 1.829,
@@ -4010,11 +4064,12 @@
       "client_order_id": "art-147422779-4846",
       "confidence": null,
       "entry_price": 32.12,
+      "last_pnl_pct": 0.91,
       "model": null,
       "notional": 5139.2,
       "opened_at": "2026-12-18T20:10:46.955281+05:30",
       "order_id": "7b31d635-2868-4529-b7f1-d4b8d2d97442",
-      "qty": 160,
+      "qty": "160",
       "rationale": "benzinga analyst reported \"Analysts Adjust Nike Price Targets Following Quarterly Results\" (score 1.759, source weight 0.98).",
       "reason_source": "template",
       "score": 1.759,
@@ -4037,11 +4092,12 @@
       "client_order_id": "art-147422387-4849",
       "confidence": null,
       "entry_price": 493.68,
+      "last_pnl_pct": -0.62,
       "model": null,
       "notional": 4936.8,
       "opened_at": "2026-12-18T20:10:50.141816+05:30",
       "order_id": "ecfe4b20-aaa2-4383-b8e6-5da09ba12c7a",
-      "qty": 10,
+      "qty": "10",
       "rationale": "benzinga analyst reported \"Wells Fargo Raises Palo Alto Networks Price Target to $540\" (score 1.633, source weight 0.98).",
       "reason_source": "template",
       "score": 1.633,
@@ -4064,11 +4120,12 @@
       "client_order_id": "art-147490054-4853",
       "confidence": null,
       "entry_price": 54.335,
+      "last_pnl_pct": 0.44,
       "model": null,
       "notional": 5107.49,
       "opened_at": "2026-12-18T20:10:53.305906+05:30",
       "order_id": "6b846e41-55e0-4956-858e-e3ac82fc737f",
-      "qty": 94,
+      "qty": "94",
       "rationale": "benzinga analyst reported \"BMO Capital Adjusts Price Target on PayPal Holdings to $56 From $59\" (score 1.571, source weight 0.98).",
       "reason_source": "template",
       "score": 1.571,
@@ -4091,11 +4148,12 @@
       "client_order_id": "art-147490914-4849",
       "confidence": null,
       "entry_price": 290.64,
+      "last_pnl_pct": -0.43,
       "model": null,
       "notional": 4940.88,
       "opened_at": "2026-12-18T20:10:49.357409+05:30",
       "order_id": "d7f1ddd9-5581-47b0-abbe-d5ad9411a865",
-      "qty": 17,
+      "qty": "17",
       "rationale": "benzinga other reported \"BTIG Names Snowflake Top Software Stock Pick for 2027\" (score 1.634, source weight 1.02).",
       "reason_source": "template",
       "score": 1.634,
@@ -4118,11 +4176,12 @@
       "client_order_id": "art-147490862-4852",
       "confidence": null,
       "entry_price": 383.13,
+      "last_pnl_pct": 1.38,
       "model": null,
       "notional": 4980.69,
       "opened_at": "2026-12-18T20:10:52.504726+05:30",
       "order_id": "960c2226-08e7-4667-89a2-4356e3f6c7b3",
-      "qty": 13,
+      "qty": "13",
       "rationale": "benzinga analyst reported \"Seaport Global Securities Adjusts Tesla Price Target\" (score 1.571, source weight 0.98).",
       "reason_source": "template",
       "score": 1.571,
@@ -4145,11 +4204,12 @@
       "client_order_id": "art-147490040-4845",
       "confidence": null,
       "entry_price": 347.58,
+      "last_pnl_pct": 0.26,
       "model": null,
       "notional": 4866.12,
       "opened_at": "2026-12-18T20:10:46.130131+05:30",
       "order_id": "f1fd53df-8632-49a0-99de-c0e5d7e5c640",
-      "qty": 14,
+      "qty": "14",
       "rationale": "benzinga other reported \"Luigi Mangione Sentenced for Killing of UnitedHealthcare CEO Brian Thompson\" (score 1.781, source weight 1.02).",
       "reason_source": "template",
       "score": 1.781,
@@ -4172,11 +4232,12 @@
       "client_order_id": "art-147490876-4847",
       "confidence": null,
       "entry_price": 152.04,
+      "last_pnl_pct": -0.22,
       "model": null,
       "notional": 5017.32,
       "opened_at": "2026-12-18T20:10:47.771476+05:30",
       "order_id": "e4f83197-f7d2-4691-a3d3-bc1fcbe2dbea",
-      "qty": 33,
+      "qty": "33",
       "rationale": "benzinga analyst reported \"Mizuho Securities Upgrades Exxon Mobil to Outperform\" (score 1.714, source weight 0.98).",
       "reason_source": "template",
       "score": 1.714,
@@ -4185,7 +4246,7 @@
       "spy_entry": 716.61
     }
   },
-  "updated_at": "2026-12-18T20:10:54.626989+05:30",
+  "updated_at": "2026-12-18T20:30:17.095974+05:30",
   "used_articles": [
     "144435493",
     "144345167",
