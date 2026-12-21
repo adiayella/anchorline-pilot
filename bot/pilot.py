@@ -134,7 +134,13 @@ INBOX_SINCE = os.environ.get("INBOX_SINCE", "14-Dec-2026")
 REPORT_CC = [a.strip() for a in os.environ.get("REPORT_CC", "").split(",") if a.strip()]
 COST_PER_DAY_USD = float(os.environ.get("COST_PER_DAY_USD", "0") or 0)
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"
-SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "anchorline-pilot/2.0 paper-trading research")
+# SEC rejects an empty or generic User-Agent (403), and it wants a contact address in it.
+# An unset variable and an empty one are treated the same: fall back to the descriptive one.
+SEC_CONTACT_EMAIL = "adwaith_ayella@pg27.mesaschool.co"
+SEC_USER_AGENT = (os.environ.get("SEC_USER_AGENT") or "").strip() or (
+    f"anchorline-pilot/2.0 (Anchorline Capital pilot; {SEC_CONTACT_EMAIL})")
+if "@" not in SEC_USER_AGENT:
+    SEC_USER_AGENT = f"{SEC_USER_AGENT} ({SEC_CONTACT_EMAIL})"
 ENABLE_SEC = os.environ.get("ENABLE_SEC", "1") == "1"
 
 # ----------------------------------------------------------------- source trust
@@ -572,7 +578,8 @@ def fetch_sec_8k(symbols: list[str], hours: int = 30) -> list[dict]:
             continue
         url = f"https://data.sec.gov/submissions/CIK{cik:010d}.json"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": SEC_USER_AGENT, "Accept": "application/json"})
+            req = urllib.request.Request(url, headers={"User-Agent": SEC_USER_AGENT,
+                                                       "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=15) as r:
                 recent = json.loads(r.read())["filings"]["recent"]
         except Exception as e:  # noqa: BLE001
@@ -610,7 +617,7 @@ def fetch_sec_8k(symbols: list[str], hours: int = 30) -> list[dict]:
                 "published": when.isoformat(),
                 "symbols": [sym],
             })
-        time.sleep(0.12)   # SEC allows 10 requests a second
+        time.sleep(0.15)   # SEC allows 10 requests a second; stay well under it
     return out
 
 

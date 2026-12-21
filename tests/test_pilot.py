@@ -706,3 +706,31 @@ Anchorline Capital"""
         pilot.apply_conditions(st)
         self.assertEqual(pilot.C["max_position_pct"], 5.0)
         self.assertLessEqual(pilot.C["position_size_pct"], pilot.C["max_position_pct"])
+
+
+class SecUserAgent(unittest.TestCase):
+    """SEC answers 403 to an empty or generic User-Agent, so the agent must carry a contact."""
+
+    def test_the_agent_names_a_contact_address(self):
+        self.assertIn("@", pilot.SEC_USER_AGENT)
+        self.assertIn("anchorline", pilot.SEC_USER_AGENT.lower())
+
+    def test_an_empty_variable_falls_back_instead_of_sending_nothing(self):
+        import importlib
+        os.environ["SEC_USER_AGENT"] = ""
+        try:
+            mod = importlib.reload(pilot)
+            self.assertIn("@", mod.SEC_USER_AGENT)
+        finally:
+            os.environ.pop("SEC_USER_AGENT", None)
+            importlib.reload(pilot)
+
+    def test_a_value_without_a_contact_address_gets_one(self):
+        import importlib
+        os.environ["SEC_USER_AGENT"] = "anchorline-pilot/2.0"
+        try:
+            mod = importlib.reload(pilot)
+            self.assertIn("@", mod.SEC_USER_AGENT)
+        finally:
+            os.environ.pop("SEC_USER_AGENT", None)
+            importlib.reload(pilot)
