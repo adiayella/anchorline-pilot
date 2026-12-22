@@ -667,6 +667,11 @@ Anchorline Capital"""
         self.assertNotIn("effective_from", changes[0])
 
     def test_a_future_dated_change_is_scheduled_not_applied(self):
+        # Freeze the clock at the email's arrival (18 Dec), before its 21 Dec start date;
+        # on the real clock the date has passed and the change is rightly applied at once.
+        real_now = pilot.now_ist
+        pilot.now_ist = lambda: datetime(2026, 12, 18, 20, 40, tzinfo=IST)
+        self.addCleanup(setattr, pilot, "now_ist", real_now)
         st = self.state(max_position_pct=10.0)
         entry = pilot.apply_instruction(st, self.mail())
         self.assertEqual(st["conditions"]["max_position_pct"], 10.0)   # not yet
