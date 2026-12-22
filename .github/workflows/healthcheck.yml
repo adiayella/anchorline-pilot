@@ -5,6 +5,9 @@ name: healthcheck
 # Places no orders and sends no email.
 on:
   workflow_dispatch:
+  push:   # TEMPORARY: lets a push start one check; removed straight after
+    branches: [main]
+    paths: [.github/workflows/healthcheck.yml]
 
 permissions:
   contents: read
@@ -30,4 +33,11 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           EVALUATOR_EMAIL: ${{ vars.EVALUATOR_EMAIL }}
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
-        run: python bot/healthcheck.py
+        shell: bash
+        run: |
+          set -o pipefail
+          rc=0
+          python bot/healthcheck.py 2>&1 | tee hc.txt || rc=$?
+          # one annotation with the OK/FAIL lines, readable from the public checks API
+          echo "::notice title=healthcheck::$(grep -E 'OK|FAIL|SKIP' hc.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          exit $rc
