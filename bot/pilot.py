@@ -46,8 +46,9 @@ ET_TZ = ZoneInfo("America/New_York")
 ALPACA_BASE = os.environ.get("ALPACA_BASE", "https://paper-api.alpaca.markets")
 DATA_BASE = os.environ.get("ALPACA_DATA_BASE", "https://data.alpaca.markets")
 DATA_FEED = os.environ.get("ALPACA_DATA_FEED", "iex")
-KEY_ID = os.environ.get("ALPACA_KEY_ID", "")
-SECRET = os.environ.get("ALPACA_SECRET", "")
+# .strip(): a secret pasted into GitHub often carries a trailing newline, which breaks the header
+KEY_ID = os.environ.get("ALPACA_KEY_ID", "").strip()
+SECRET = os.environ.get("ALPACA_SECRET", "").strip()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_PATH = os.environ.get("STATE_PATH", "state.json")
